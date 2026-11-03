@@ -35,7 +35,7 @@ Each entry: construction, validated behavior, evidence. All associations are cro
 
 ## Explicitly dead / do-not-use
 
-- new_cell (DD-39), income as standalone (DD-36), recv/plcd balance (DD-34), call-quality presence flags (engagement-confounded, DD-32), recv_sms/callfwdv (99%+ zero, DD-25), duplicate column pairs owylis_vce_Mean=mouowylisv_Mean and iwylis pair (DD-34).
+- new_cell (DD-39), income as standalone (DD-36), recv/plcd balance (DD-34), call-quality presence flags (engagement-confounded, DD-32), recv_sms/callfwdv (99%+ zero, DD-25), high-correlation pairs owylis_vce_Mean~mouowylisv_Mean (rho 0.85) and iwylis pair (0.79) - DD-34's 'duplicate' wording corrected in DD-55.
 - ethnic: differentials exist (Z 0.397, H 0.508) but it is a sensitive attribute; excluded from candidate targeting features by choice, kept for fairness audit only.
 
 ## Leakage/uncertainty flags

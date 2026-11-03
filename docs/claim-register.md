@@ -25,7 +25,7 @@ Current-state claims live in the "Canonical synthesis" section of `inferences/in
 | avg6-missing block = new customers | DD-10 (INF-0081) | CORRECTED | DD-50/52: window-rule-consistent pattern (100% missing at m6, 26.1% at m7); 'mass at 4-7mo' misread (min tenure 6); '54% established' = months>=7 incl. window rows; true tail 8.7% |
 | 99-cap artifact suspected | DD-01 (INF-0015) | NEGATIVE-RESULT | DD-51: exact-99 counts match neighbors; refuted |
 | Negative eqpdays = construction artifact | DD-50 (INF-0155) | WEAKENED | DD-52: consistent with construction offset, mechanism unproven |
-| crclscod first char ordinal | DD-42 (INF-0142) | HYPOTHESIS (behavioral) | DD-42 monotone pattern only; semantic basis unverified - do not erase nominal levels |
+| crclscod first char ordinal | DD-42 (INF-0142) | UNRESOLVED nominal semantics | DD-42 monotone pattern is behavioral only; crclscod is NOT the public CreditRating column (DD-58); nominal levels preserved |
 | Window rule explains avg6 missingness | DD-50 (INF-0154) | HYPOTHESIS (supported) | DD-50/52: pattern fits exactly; course doc specifies no availability rule - not proven |
 | Care contact lowers churn | DD-11/12/48 (INF-0008 family) | WEAKENED + OPEN | DD-52: reversed at tenure 5-9mo and change-missing segment; null at hnd_price-missing; self-selection unresolvable cross-sectionally |
 | Overage dose gradient | DD-05/24/27 (INF-0060/0117/0122/0123) | STANDING | synthesis: monotone as share-of-bill, steeper at low revenue; auditor reproduced quartiles exactly |
@@ -33,7 +33,7 @@ Current-state claims live in the "Canonical synthesis" section of `inferences/in
 | Inactive-subscriber flag 0.560 | DD-40 | STANDING | cross-sectional interpretation caveat applies |
 | One mechanism for ~300d/~11mo coincidence | INF-0040 | OPEN | no contract field exists; min-tenure-6 is a source-construction property (DD-58) |
 | Balanced/constructed sample | INF-0002 | SUPPORTED | DD-58: original case documents ~50% calibration construction; market calibration required |
-| Cell2Cell provenance | DD-58 | STANDING (derived) | identical tenure params + source-level negatives; NOT row-identical to public files |
+| Cell2Cell lineage | DD-58 | STRONG LINEAGE EVIDENCE, not identity/provenance | matching moments/ranges/labels; no course attribution; not row-identical to public files; license unknown |
 | Care self-selection | INF-0008 | OPEN | unresolvable cross-sectionally |
 
 ## Robustness-tested claims (the only ones with a dedicated check)
