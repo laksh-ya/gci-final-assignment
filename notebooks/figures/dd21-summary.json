@@ -1,0 +1,160 @@
+{
+ "area": {
+  "NORTHWEST/ROCKY MOUNTAIN AREA": {
+   "churn": 0.569,
+   "n": 4328
+  },
+  "SOUTH FLORIDA AREA": {
+   "churn": 0.534,
+   "n": 3332
+  },
+  "CALIFORNIA NORTH AREA": {
+   "churn": 0.521,
+   "n": 5913
+  },
+  "NORTH FLORIDA AREA": {
+   "churn": 0.52,
+   "n": 4350
+  },
+  "NEW ENGLAND AREA": {
+   "churn": 0.517,
+   "n": 5452
+  },
+  "SOUTHWEST AREA": {
+   "churn": 0.51,
+   "n": 6187
+  },
+  "PHILADELPHIA AREA": {
+   "churn": 0.507,
+   "n": 2446
+  },
+  "NEW YORK CITY AREA": {
+   "churn": 0.5,
+   "n": 11098
+  },
+  "LOS ANGELES AREA": {
+   "churn": 0.498,
+   "n": 6636
+  },
+  "CHICAGO AREA": {
+   "churn": 0.495,
+   "n": 5141
+  },
+  "ATLANTIC SOUTH AREA": {
+   "churn": 0.49,
+   "n": 6132
+  },
+  "DALLAS AREA": {
+   "churn": 0.487,
+   "n": 5426
+  },
+  "CENTRAL/SOUTH TEXAS AREA": {
+   "churn": 0.478,
+   "n": 4299
+  },
+  "GREAT LAKES AREA": {
+   "churn": 0.476,
+   "n": 4649
+  },
+  "HOUSTON AREA": {
+   "churn": 0.475,
+   "n": 4341
+  },
+  "TENNESSEE AREA": {
+   "churn": 0.471,
+   "n": 2737
+  },
+  "OHIO AREA": {
+   "churn": 0.464,
+   "n": 4580
+  },
+  "DC/MARYLAND/VIRGINIA AREA": {
+   "churn": 0.46,
+   "n": 6567
+  },
+  "MIDWEST AREA": {
+   "churn": 0.459,
+   "n": 6346
+  }
+ },
+ "prizm": {
+  "R": {
+   "churn": 0.527,
+   "n": 4895
+  },
+  "T": {
+   "churn": 0.508,
+   "n": 14989
+  },
+  "C": {
+   "churn": 0.491,
+   "n": 17018
+  },
+  "S": {
+   "churn": 0.491,
+   "n": 32097
+  },
+  "U": {
+   "churn": 0.485,
+   "n": 23613
+  }
+ },
+ "cliff_by_area": {
+  "NEW YORK CITY AREA": {
+   "pre": 0.366,
+   "n_pre": 1902,
+   "post": 0.597,
+   "n_post": 2210,
+   "delta_pp": 23.1
+  },
+  "LOS ANGELES AREA": {
+   "pre": 0.361,
+   "n_pre": 1170,
+   "post": 0.602,
+   "n_post": 1271,
+   "delta_pp": 24.1
+  },
+  "DC/MARYLAND/VIRGINIA AREA": {
+   "pre": 0.359,
+   "n_pre": 1280,
+   "post": 0.556,
+   "n_post": 1371,
+   "delta_pp": 19.7
+  },
+  "MIDWEST AREA": {
+   "pre": 0.326,
+   "n_pre": 1074,
+   "post": 0.568,
+   "n_post": 1230,
+   "delta_pp": 24.2
+  },
+  "SOUTHWEST AREA": {
+   "pre": 0.4,
+   "n_pre": 1118,
+   "post": 0.614,
+   "n_post": 1307,
+   "delta_pp": 21.5
+  },
+  "ATLANTIC SOUTH AREA": {
+   "pre": 0.366,
+   "n_pre": 1320,
+   "post": 0.604,
+   "n_post": 1521,
+   "delta_pp": 23.8
+  },
+  "CALIFORNIA NORTH AREA": {
+   "pre": 0.373,
+   "n_pre": 934,
+   "post": 0.594,
+   "n_post": 1196,
+   "delta_pp": 22.1
+  },
+  "NEW ENGLAND AREA": {
+   "pre": 0.376,
+   "n_pre": 884,
+   "post": 0.62,
+   "n_post": 1236,
+   "delta_pp": 24.4
+  }
+ }
+}
