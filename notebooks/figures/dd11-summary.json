@@ -1,0 +1,314 @@
+{
+ "data_events": {
+  "blck_dat_Mean": {
+   "zero_share": 0.988,
+   "churn_zero": 0.496,
+   "pos_terciles": [
+    0.44,
+    0.414,
+    0.43,
+    0.45
+   ],
+   "pos_ns": [
+    307,
+    307,
+    307,
+    307
+   ]
+  },
+  "drop_dat_Mean": {
+   "zero_share": 0.974,
+   "churn_zero": 0.496,
+   "pos_terciles": [
+    0.465,
+    0.451,
+    0.486,
+    0.472
+   ],
+   "pos_ns": [
+    650,
+    650,
+    650,
+    650
+   ]
+  },
+  "unan_dat_Mean": {
+   "zero_share": 0.969,
+   "churn_zero": 0.497,
+   "pos_terciles": [
+    0.458,
+    0.469,
+    0.424,
+    0.463
+   ],
+   "pos_ns": [
+    780,
+    780,
+    780,
+    780
+   ]
+  },
+  "comp_dat_Mean": {
+   "zero_share": 0.866,
+   "churn_zero": 0.501,
+   "pos_terciles": [
+    0.498,
+    0.44,
+    0.441,
+    0.461
+   ],
+   "pos_ns": [
+    3349,
+    3348,
+    3348,
+    3348
+   ]
+  },
+  "datovr_Mean": {
+   "zero_share": 0.86,
+   "churn_zero": 0.5,
+   "pos_terciles": [
+    0.493,
+    0.456,
+    0.449,
+    0.465
+   ],
+   "pos_ns": [
+    3419,
+    3418,
+    3418,
+    3418
+   ]
+  }
+ },
+ "peak_struct": {
+  "peak_dat_Mean": {
+   "zero_share": 0.911,
+   "churn_zero": 0.499,
+   "pos_terciles": [
+    0.506,
+    0.443,
+    0.433,
+    0.463
+   ],
+   "pos_ns": [
+    2236,
+    2235,
+    2235,
+    2236
+   ]
+  },
+  "mou_pead_Mean": {
+   "zero_share": 0.911,
+   "churn_zero": 0.499,
+   "pos_terciles": [
+    0.468,
+    0.466,
+    0.456,
+    0.456
+   ],
+   "pos_ns": [
+    2235,
+    2235,
+    2235,
+    2235
+   ]
+  },
+  "opk_vce_Mean": {
+   "zero_share": 0.093,
+   "churn_zero": 0.578,
+   "pos_terciles": [
+    0.515,
+    0.494,
+    0.478,
+    0.461
+   ],
+   "pos_ns": [
+    22670,
+    22669,
+    22669,
+    22669
+   ]
+  },
+  "opk_dat_Mean": {
+   "zero_share": 0.904,
+   "churn_zero": 0.5,
+   "pos_terciles": [
+    0.483,
+    0.437,
+    0.447,
+    0.462
+   ],
+   "pos_ns": [
+    2402,
+    2401,
+    2401,
+    2402
+   ]
+  },
+  "mou_opkv_Mean": {
+   "zero_share": 0.093,
+   "churn_zero": 0.578,
+   "pos_terciles": [
+    0.525,
+    0.495,
+    0.477,
+    0.452
+   ],
+   "pos_ns": [
+    22671,
+    22671,
+    22671,
+    22671
+   ]
+  },
+  "mou_opkd_Mean": {
+   "zero_share": 0.904,
+   "churn_zero": 0.5,
+   "pos_terciles": [
+    0.458,
+    0.452,
+    0.471,
+    0.447
+   ],
+   "pos_ns": [
+    2405,
+    2404,
+    2404,
+    2405
+   ]
+  }
+ },
+ "care_oddballs": {
+  "ccrndmou_Mean": {
+   "zero_share": 0.557,
+   "churn_zero": 0.518,
+   "pos_terciles": [
+    0.496,
+    0.472,
+    0.461,
+    0.444
+   ],
+   "pos_ns": [
+    11077,
+    11077,
+    11077,
+    11077
+   ]
+  },
+  "cc_mou_Mean": {
+   "zero_share": 0.557,
+   "churn_zero": 0.518,
+   "pos_terciles": [
+    0.492,
+    0.473,
+    0.458,
+    0.448
+   ],
+   "pos_ns": [
+    11077,
+    11077,
+    11077,
+    11077
+   ]
+  },
+  "inonemin_Mean": {
+   "zero_share": 0.13,
+   "churn_zero": 0.549,
+   "pos_terciles": [
+    0.506,
+    0.488,
+    0.487,
+    0.47
+   ],
+   "pos_ns": [
+    21744,
+    21744,
+    21743,
+    21744
+   ]
+  },
+  "threeway_Mean": {
+   "zero_share": 0.734,
+   "churn_zero": 0.507,
+   "pos_terciles": [
+    0.493,
+    0.452,
+    0.484,
+    0.43
+   ],
+   "pos_ns": [
+    6641,
+    6640,
+    6640,
+    6640
+   ]
+  }
+ },
+ "network_cols": {
+  "owylis_vce_Mean": {
+   "zero_share": 0.13,
+   "churn_zero": 0.553,
+   "pos_terciles": [
+    0.514,
+    0.488,
+    0.482,
+    0.464
+   ],
+   "pos_ns": [
+    21750,
+    21749,
+    21749,
+    21750
+   ]
+  },
+  "mouowylisv_Mean": {
+   "zero_share": 0.13,
+   "churn_zero": 0.553,
+   "pos_terciles": [
+    0.515,
+    0.486,
+    0.485,
+    0.463
+   ],
+   "pos_ns": [
+    21750,
+    21749,
+    21749,
+    21749
+   ]
+  },
+  "iwylis_vce_Mean": {
+   "zero_share": 0.305,
+   "churn_zero": 0.538,
+   "pos_terciles": [
+    0.499,
+    0.485,
+    0.473,
+    0.451
+   ],
+   "pos_ns": [
+    17385,
+    17385,
+    17384,
+    17385
+   ]
+  },
+  "mou_rvce_Mean": {
+   "zero_share": 0.127,
+   "churn_zero": 0.554,
+   "pos_terciles": [
+    0.508,
+    0.496,
+    0.484,
+    0.46
+   ],
+   "pos_ns": [
+    21830,
+    21829,
+    21829,
+    21829
+   ]
+  }
+ }
+}

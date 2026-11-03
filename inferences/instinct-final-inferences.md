@@ -166,6 +166,16 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **The post-cliff plateau is not flat.** After the 300-day cliff (0.61 at 325d) churn dips to 0.52-0.53 at 400-600d, then re-ascends to 0.60 by 1000d and 0.66 near 1275d (thin n past 1000). Equipment-age risk has a second, slower gradient beyond the cliff.
 
+### DD-11 (3 Nov 2026) - the untouched data-family pack. Notebook: `notebooks/instinct-deep-dive-11.ipynb`
+
+Worked through 19 previously untouched columns in four groups (data events, peak/off-peak structure, care-call details, who-you-call network columns), each as zero-vs-positive split + positive quartiles with per-bucket n.
+
+**Presence beats intensity, everywhere.** The reusable pattern across this family: a ZERO in an everyday activity column marks elevated churn (opk_vce/mou_opkv zero 0.578, mou_rvce zero 0.554, owylis zero 0.553, inonemin zero 0.549, iwylis zero 0.538, ccrndmou zero 0.518), while positive users descend shallowly to 0.44-0.47 across quartiles. Same shape in every group - looks like one shared engagement-breadth factor, not 19 independent signals. Composite/redundancy test is DD-12.
+
+**Care-call volume is not a complaint signal.** Zero care-callers churn MORE (0.518) than the heaviest care-callers (0.444). In this data, calling customer care reads as engagement.
+
+**Data-side event columns are dead ends.** blck/drop/unan_dat are 97-99% zero; their positive tails churn slightly below baseline on small n - the large spreads from the DD-10 coverage audit were thin-tail artifacts. Logged as a negative result.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
