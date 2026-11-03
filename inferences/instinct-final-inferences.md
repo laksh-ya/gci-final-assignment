@@ -264,6 +264,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Lifetime totals are inverted-U (observation).** Low totals churn 0.42-0.47, mid-high 0.52-0.53, top 0.46-0.47 - likely tenure composition; conditional check queued.
 
+### DD-23 (3 Nov 2026) - lifetime totals conditional on tenure. Notebook: `notebooks/instinct-deep-dive-23.ipynb`
+
+**The inverted-U was composition.** Within months 12-24 and 24-48, lifetime-total octile curves are flat to declining (24-48 totrev: 0.567 at Q1 to 0.459 at Q8). At fixed tenure, more accumulated value marks lower churn, not higher. The months 0-6 panel is noisy with thin top octiles (flagged, not logged as signal). Marginal inverted-U shapes on lifetime accumulators should not be read as behavior.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
