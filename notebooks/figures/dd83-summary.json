@@ -1,0 +1,58 @@
+{
+ "dormancy_taxonomy": {
+  "totmou_zero_too": {
+   "n": 23,
+   "churn": 0.7826
+  },
+  "totmou_low_q1": null,
+  "totmou_high": null,
+  "totmou_quartiles": {
+   "0.25": 572.0,
+   "0.5": 2336.0,
+   "0.75": 5536.0
+  },
+  "churn_by_totmou_quartile": {
+   "size": {
+    "(-0.001, 572.0]": 404,
+    "(572.0, 2336.0]": 404,
+    "(2336.0, 5536.0]": 403,
+    "(5536.0, 105123.467]": 404
+   },
+   "mean": {
+    "(-0.001, 572.0]": 0.7277,
+    "(572.0, 2336.0]": 0.8267,
+    "(2336.0, 5536.0]": 0.8114,
+    "(5536.0, 105123.467]": 0.8267
+   }
+  }
+ },
+ "zu_with_care": {
+  "n": 55,
+  "churn": 0.6
+ },
+ "zu_ovr": {
+  "n": 0
+ },
+ "hndmiss_profile": {
+  "n": 847,
+  "churn": 0.3672,
+  "eqpdays_med": 52.0,
+  "months_med": 18.0,
+  "hnd_webcap_miss_share": 0.0012,
+  "refurb_R_share": 0.046,
+  "new_cell_Y_share": 0.1913,
+  "overlap_change_missing": 0.0083,
+  "churn_by_month_band": {
+   "size": {
+    "6_12": 227,
+    "13_24": 327,
+    "25+": 293
+   },
+   "mean": {
+    "6_12": 0.4317,
+    "13_24": 0.3823,
+    "25+": 0.3003
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "care_any": {
+  "months_covered": 31,
+  "gap_min": -0.1489,
+  "gap_max": 0.0543,
+  "gap_sign_changes": 1,
+  "gap_by_third": {
+   "m6_15": -0.0138,
+   "m16_26": -0.0497,
+   "m27_36": -0.0831
+  }
+ },
+ "subs_departed": {
+  "months_covered": 30,
+  "gap_min": 0.0028,
+  "gap_max": 0.2115,
+  "gap_sign_changes": 0,
+  "gap_by_third": {
+   "m6_15": 0.1156,
+   "m16_26": 0.0606,
+   "m27_36": 0.0375
+  }
+ },
+ "lowrev_q20": {
+  "months_covered": 30,
+  "gap_min": -0.0087,
+  "gap_max": 0.1624,
+  "gap_sign_changes": 6,
+  "gap_by_third": {
+   "m6_15": 0.0416,
+   "m16_26": 0.0215,
+   "m27_36": 0.0627
+  }
+ },
+ "webcap_missing": {
+  "months_covered": 27,
+  "gap_min": 0.0139,
+  "gap_max": 0.2206,
+  "gap_sign_changes": 0,
+  "gap_by_third": {
+   "m6_15": 0.0899,
+   "m16_26": 0.0767,
+   "m27_36": 0.1311
+  }
+ }
+}

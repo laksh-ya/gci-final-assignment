@@ -120,3 +120,7 @@ Post-resume batch (21:26-21:29): DD-66..70, kernel ~25s total, elapsed ~3 min on
 | DD-77 | 3 Nov 2026 | care selection probe (months x usage support) | -0.020 std; 69% cells care-lower; INF-0008 stays open | INF-0196 | figures/dd77-summary.json |
 | DD-78 | 3 Nov 2026 | association stability by exact month | overage gap +0.08 early -> -0.08 at m32-36; e300 gap 0 at m11 -> 0.15-0.24 at m24-36 | INF-0197 | figures/dd78-summary.json |
 | DD-79 | 3 Nov 2026 | dormancy deep-dive | ~0.80 at every tenure band; distinct from other flags | INF-0198 | figures/dd79-summary.json |
+
+| DD-80 | 3 Nov 2026 | headline factors by exact month (stability completion) | all factors tenure-regime-dependent; lowrev unstable | INF-0199 | figures/dd80-summary.json |
+| DD-81 | 3 Nov 2026 | inside the m11 peak | same axes at higher level; not a different phenomenon | INF-0200 | figures/dd81-summary.json |
+| DD-83 | 3 Nov 2026 | dormancy taxonomy + hnd_price_missing profile | dormancy-with-care 0.60 (n=55); price-missing = fresh handsets | INF-0201 | figures/dd83-summary.json |

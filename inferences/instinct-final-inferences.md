@@ -531,6 +531,18 @@ Care gap under (months x usage-quintile) common support (94 cells): standardized
 
 Zero-usage churn is ~0.80 at EVERY tenure band (6-12: 0.799; 37+: 0.821) - the dormancy gap is not a tenure artifact. Zero-usage share is 0.5-2.4% across months (rises slowly with tenure). Overlap with other adverse flags is small (change-missing 6.3%, webcap-missing 20.8%, zone 15.4%, avg6-missing 4.5% of dormant rows) - dormancy is largely a distinct adverse condition; dormant + another flag churns 0.82-0.89 vs 0.79 dormant-only. Observed conditional; dormancy/churn timing cannot be separated cross-sectionally.
 
+### DD-80 (3 Nov 2026) - remaining headline factors by exact month. Notebook: `notebooks/instinct-deep-dive-80.ipynb`
+
+Per-month support-gated contrasts (n>=150/arm), mean gap per tenure third: care_any drifts more protective with tenure (-0.014 m6-15 -> -0.083 m27-36); subs_departed positive in every covered month but declining (0.116 -> 0.038); webcap-missing positive in every covered month (0.077-0.131, no sign change); lowrev_q20 flips sign 6 times (noise-level, treat as unstable). Combined with DD-78: no headline binary factor has a constant column-wide gap; all are tenure-regime-dependent.
+
+### DD-81 (3 Nov 2026) - inside the month-11 peak. Notebook: `notebooks/instinct-deep-dive-81.ipynb`
+
+m11 churners vs non-churners separate on the SAME axes as elsewhere, at higher level: change_mou median -15.3 vs -4.3 (declining momentum), mou_Mean median 374 vs 433, zero-usage share 2.2% vs 0.6%; equipment medians identical (320 vs 318). At calm m8 the directions match (change_mou -12.3 vs -4.5) though early-tenure churners use MORE (median 507 vs 450). Observed cell contrasts: the peak is not a different phenomenon in kind - usage-momentum decline separates churners at m11 too.
+
+### DD-83 (3 Nov 2026) - dormancy taxonomy + hnd_price_missing profile. Notebook: `notebooks/instinct-deep-dive-83.ipynb`
+
+Dormancy taxonomy: only 23 zero-usage rows have zero lifetime usage; dormant rows with the LOWEST lifetime-usage quartile churn 0.728 vs 0.81-0.83 for higher-history dormant rows; dormant-with-care-contact (n=55) churn 0.60 (tiny n, selection); no dormant row has overage (mechanical). hnd_price_missing block (n=847, churn 0.367): median eqpdays 52 days with median tenure 18 months - fresh handsets on established accounts (99.9% webcap present, 4.6% refurb, 0.8% change-missing overlap). The protective reading is consistent with recently-replaced equipment; why price is unrecorded for swaps is unknown (insurance/bundle hypothesis, unlabeled).
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
