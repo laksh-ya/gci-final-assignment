@@ -376,6 +376,10 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **The first character is the ordinal axis** (A 0.511, B 0.522, C 0.469, D 0.437, E 0.399, all n >= 4k). Within every spend quartile the level ordering survives with roughly parallel curves - credit class and spend look additive, not redundant. The INF-0044 tail extremes (D5 0.19, A2 0.62) hold direction but the rarest levels (ZF, S, V, TP) are n <= 6 and unquotable. Second character matters only through 'A' vs digits on modest n.
 
+### DD-44 (3 Nov 2026) - area re-check with new flags. Notebook: `notebooks/instinct-deep-dive-44.ipynb`
+
+**Every new flag generalizes geographically.** Zone churn exceeds area base by +11-19pp in all 8 largest areas (LA 0.687 hottest). webcap-missing +5-10pp everywhere; inactive-subscriber +5-8pp everywhere. The change-missing flag is extreme (0.51-0.96) but per-area n is 37-188, and Southwest is the one area where it does not lift (0.514 vs base 0.510) - heterogeneity worth one line, not a refutation.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
