@@ -308,6 +308,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Profile: older, lower-engagement, not dormant.** Missing rows: median tenure 25 vs 16 months, eqpdays 459 vs 341, mou 198 vs 356, revenue 32 vs 48 - but zero-usage share 0.0. Hypothesis (untestable here, no avg3/avg6 columns): reactivation after a usage-history gap broke the prior-3-month base.
 
+### DD-32 (3 Nov 2026) - call-quality axis. Notebook: `notebooks/instinct-deep-dive-32.ipynb`
+
+**Negative/weak result, logged as such.** Raw presence flags look backwards (any drop 0.487 vs none 0.539) because zero-activity rows cannot record drops - an engagement confound. Proper rates (per attempt) give only a mild top-decile rise for drop_rate (0.488 to 0.545), flat block/unanswered rates, and a mild inverse completion-rate gradient (0.535 to 0.472). Inside the double-flag zone, drop_blk presence does not moderate (0.626 vs 0.649). Call quality is at most a second-order driver; do not build a quality narrative from this data.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
