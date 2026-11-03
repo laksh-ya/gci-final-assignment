@@ -392,6 +392,16 @@ Triggered by independent audit counterevidence (preserved in `docs/audit/`, hash
 
 **Residual open equipment questions.** The month-10 within-month gap (+0.20) and the broad late-tenure elevation remain real associations with unclear mechanism (handset replacement selection vs contract timing vs construction). The ~11-month/~300-day coincidence (INF-0040) stays open.
 
+### DD-54 (3 Nov 2026) - unified all-column nonlinear + missingness-aware screen. Notebook: `notebooks/instinct-deep-dive-54.ipynb`
+
+Gap item from the original brief. All 77 numeric columns screened with missing-as-stratum (no median fill): decile churn range on present rows, Spearman monotonicity, non-monotone flag, missing-vs-present churn gap. Full table `figures/dd54_screen.csv`, chart `dd54_screen.png`, summary `dd54-summary.json`.
+
+**Ranks reproduce the auditor's quick screen** (months 0.288, eqpdays 0.237, hnd_price 0.214, mou_Mean 0.146, totmrc 0.132) - cross-implementation agreement. The voice-volume cluster (complete/comp_vce/peak_vce/attempt/plcd_vce/mou_cvce/mou_peav/opk_vce, ranges 0.120-0.128) ranks as ~8 near-identical entries - one redundant factor, consistent with INF-0009's correlation clusters. Non-monotone profiles: months and eqpdays (expected from DD-53 boundaries), totmrc/adjrev/totrev (low-spend steepening, DD-27), mou_opkv_Mean, change_mou (U-shape, DD-52), totcalls.
+
+**Missingness separation ranking.** The four known flags dominate: change_mou/change_rev missing gap +0.268 (0.761 vs 0.493), hnd_price missing -0.130 (0.367), avg6 family -0.096 (0.402 window-rule block). All demographic missingness gaps are small (<=0.028: adults, lor, income, numbcars, truck/rv/forgntvl) - consistent with DD-03's demographic negative result. No NEW high-gap missingness pattern exists beyond the four documented.
+
+**Caveats.** 77-column screen: ranks are descriptive leads, extremes selected across a large family; decile ranges are unadjusted and inherit the DD-53 composition lesson (months/eqpdays rank 1-2 partly because they are each other's composition); categorical columns are not in this screen (covered by DD-41/42); hnd_webcap is categorical in the raw file, so its missing flag does not appear here.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)

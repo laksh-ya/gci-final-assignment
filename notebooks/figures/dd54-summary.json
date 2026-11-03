@@ -1,0 +1,308 @@
+{
+ "n_cols_screened": 77,
+ "top30": [
+  {
+   "col": "months",
+   "miss_share": 0.0,
+   "decile_range": 0.288,
+   "decile_spearman": -0.103,
+   "nonlinear": true
+  },
+  {
+   "col": "eqpdays",
+   "miss_share": 0.0,
+   "decile_range": 0.2368,
+   "decile_spearman": 0.636,
+   "nonlinear": true
+  },
+  {
+   "col": "hnd_price",
+   "miss_share": 0.0085,
+   "decile_range": 0.2144,
+   "decile_spearman": -0.976,
+   "nonlinear": false
+  },
+  {
+   "col": "mou_Mean",
+   "miss_share": 0.0036,
+   "decile_range": 0.1465,
+   "decile_spearman": -0.976,
+   "nonlinear": false
+  },
+  {
+   "col": "totmrc_Mean",
+   "miss_share": 0.0036,
+   "decile_range": 0.1316,
+   "decile_spearman": -0.879,
+   "nonlinear": true
+  },
+  {
+   "col": "avg3mou",
+   "miss_share": 0.0,
+   "decile_range": 0.1285,
+   "decile_spearman": -0.988,
+   "nonlinear": false
+  },
+  {
+   "col": "mou_opkv_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1278,
+   "decile_spearman": -0.988,
+   "nonlinear": true
+  },
+  {
+   "col": "complete_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1273,
+   "decile_spearman": -0.964,
+   "nonlinear": false
+  },
+  {
+   "col": "peak_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1265,
+   "decile_spearman": -0.964,
+   "nonlinear": false
+  },
+  {
+   "col": "comp_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1265,
+   "decile_spearman": -0.964,
+   "nonlinear": false
+  },
+  {
+   "col": "attempt_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1247,
+   "decile_spearman": -0.952,
+   "nonlinear": false
+  },
+  {
+   "col": "plcd_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1236,
+   "decile_spearman": -0.964,
+   "nonlinear": false
+  },
+  {
+   "col": "mou_cvce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1233,
+   "decile_spearman": -1.0,
+   "nonlinear": false
+  },
+  {
+   "col": "mou_peav_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1232,
+   "decile_spearman": -0.988,
+   "nonlinear": false
+  },
+  {
+   "col": "opk_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.1204,
+   "decile_spearman": -0.964,
+   "nonlinear": false
+  },
+  {
+   "col": "adjrev",
+   "miss_share": 0.0,
+   "decile_range": 0.1199,
+   "decile_spearman": 0.345,
+   "nonlinear": true
+  },
+  {
+   "col": "totrev",
+   "miss_share": 0.0,
+   "decile_range": 0.118,
+   "decile_spearman": 0.394,
+   "nonlinear": true
+  },
+  {
+   "col": "avg3qty",
+   "miss_share": 0.0,
+   "decile_range": 0.1147,
+   "decile_spearman": -0.952,
+   "nonlinear": false
+  },
+  {
+   "col": "change_mou",
+   "miss_share": 0.0089,
+   "decile_range": 0.0987,
+   "decile_spearman": -0.842,
+   "nonlinear": true
+  },
+  {
+   "col": "avg6mou",
+   "miss_share": 0.0284,
+   "decile_range": 0.0945,
+   "decile_spearman": -0.964,
+   "nonlinear": false
+  },
+  {
+   "col": "mou_rvce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0939,
+   "decile_spearman": -1.0,
+   "nonlinear": false
+  },
+  {
+   "col": "mouowylisv_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0926,
+   "decile_spearman": -0.85,
+   "nonlinear": false
+  },
+  {
+   "col": "owylis_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.09,
+   "decile_spearman": -0.983,
+   "nonlinear": false
+  },
+  {
+   "col": "recv_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0889,
+   "decile_spearman": -0.983,
+   "nonlinear": false
+  },
+  {
+   "col": "unan_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0832,
+   "decile_spearman": -0.967,
+   "nonlinear": false
+  },
+  {
+   "col": "iwylis_vce_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0831,
+   "decile_spearman": -1.0,
+   "nonlinear": false
+  },
+  {
+   "col": "mouiwylisv_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0806,
+   "decile_spearman": -1.0,
+   "nonlinear": false
+  },
+  {
+   "col": "inonemin_Mean",
+   "miss_share": 0.0,
+   "decile_range": 0.0775,
+   "decile_spearman": -0.95,
+   "nonlinear": false
+  },
+  {
+   "col": "avg6qty",
+   "miss_share": 0.0284,
+   "decile_range": 0.0763,
+   "decile_spearman": -0.939,
+   "nonlinear": false
+  },
+  {
+   "col": "totcalls",
+   "miss_share": 0.0,
+   "decile_range": 0.0746,
+   "decile_spearman": 0.37,
+   "nonlinear": true
+  }
+ ],
+ "missingness_top15": [
+  {
+   "col": "change_mou",
+   "miss_share": 0.0089,
+   "churn_missing": 0.7609,
+   "churn_present": 0.4932,
+   "miss_gap": 0.2677
+  },
+  {
+   "col": "change_rev",
+   "miss_share": 0.0089,
+   "churn_missing": 0.7609,
+   "churn_present": 0.4932,
+   "miss_gap": 0.2677
+  },
+  {
+   "col": "hnd_price",
+   "miss_share": 0.0085,
+   "churn_missing": 0.3672,
+   "churn_present": 0.4967,
+   "miss_gap": 0.1295
+  },
+  {
+   "col": "avg6qty",
+   "miss_share": 0.0284,
+   "churn_missing": 0.4023,
+   "churn_present": 0.4983,
+   "miss_gap": 0.096
+  },
+  {
+   "col": "avg6mou",
+   "miss_share": 0.0284,
+   "churn_missing": 0.4023,
+   "churn_present": 0.4983,
+   "miss_gap": 0.096
+  },
+  {
+   "col": "avg6rev",
+   "miss_share": 0.0284,
+   "churn_missing": 0.4023,
+   "churn_present": 0.4983,
+   "miss_gap": 0.096
+  },
+  {
+   "col": "adults",
+   "miss_share": 0.2302,
+   "churn_missing": 0.5172,
+   "churn_present": 0.4892,
+   "miss_gap": 0.028
+  },
+  {
+   "col": "lor",
+   "miss_share": 0.3019,
+   "churn_missing": 0.5136,
+   "churn_present": 0.4879,
+   "miss_gap": 0.0257
+  },
+  {
+   "col": "income",
+   "miss_share": 0.2544,
+   "churn_missing": 0.5143,
+   "churn_present": 0.4892,
+   "miss_gap": 0.0251
+  },
+  {
+   "col": "truck",
+   "miss_share": 0.0173,
+   "churn_missing": 0.4786,
+   "churn_present": 0.4959,
+   "miss_gap": 0.0173
+  },
+  {
+   "col": "rv",
+   "miss_share": 0.0173,
+   "churn_missing": 0.4786,
+   "churn_present": 0.4959,
+   "miss_gap": 0.0173
+  },
+  {
+   "col": "forgntvl",
+   "miss_share": 0.0173,
+   "churn_missing": 0.4786,
+   "churn_present": 0.4959,
+   "miss_gap": 0.0173
+  },
+  {
+   "col": "numbcars",
+   "miss_share": 0.4937,
+   "churn_missing": 0.5023,
+   "churn_present": 0.4891,
+   "miss_gap": 0.0132
+  }
+ ]
+}
