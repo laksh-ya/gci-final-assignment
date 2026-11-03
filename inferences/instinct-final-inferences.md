@@ -292,7 +292,7 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 ### DD-29 (3 Nov 2026) - statistical audit of headline claims. Notebook: `notebooks/instinct-deep-dive-29.ipynb`
 
-**Every headline claim clears a Wilson 95% CI check.** Double-flag zone 0.631 [0.622, 0.639] vs base 0.4956 [0.4925, 0.4987] - intervals disjoint. eqpdays 300-400 0.592 [0.585, 0.599]. Worst low-revenue + top-overage cell 0.603 [0.581, 0.625], n=1,892. The large deltas are not small-n artifacts.
+**Sampling uncertainty is small for every headline claim - with a selection caveat.** These cells were chosen as extremes across dozens of searched cells, so the intervals below quantify sampling uncertainty only, not the exploratory-selection effect; DD-38 addresses that with split-half replication. Intervals: Double-flag zone 0.631 [0.622, 0.639] vs base 0.4956 [0.4925, 0.4987] - intervals disjoint. eqpdays 300-400 0.592 [0.585, 0.599]. Worst low-revenue + top-overage cell 0.603 [0.581, 0.625], n=1,892. The large deltas are not small-n artifacts.
 
 **Composite gradient is construction-robust.** An 8-flag adverse composite built with different flags than DD-18 still produces a monotone gradient (0.474 at 0 flags, n=8,889, to 0.630 at 6 flags, n=365). The 7-flag tail has n=8 (CI 0.22-0.78) - tail extremes in any such composite are statistically meaningless and should not be quoted.
 
@@ -337,6 +337,20 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 ### DD-37 (3 Nov 2026) - billing-adjustment axis. Notebook: `notebooks/instinct-deep-dive-37.ipynb`
 
 **Zone-conditional pattern.** Revenue-adjustment share deciles: mildly elevated in the middle (0.52), then a sharp drop at the top (0.423 at ~25% of lifetime revenue adjusted). But the low-churn association is absent inside the double-flag zone (0.635 vs zone 0.630) and strong outside it (0.379 vs 0.488). Minutes-adjustment share is noisy/opposite. Composition of the high-adjustment group (high-value accounts with corrected bills?) not inspected - no mechanism claim. rev_Mean vs avgrev correlate 0.75: current-window and lifetime-average revenue are related but distinct.
+
+## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
+
+### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
+
+The coarse-bin view (DD-01/INF-0029) looked like a pure threshold (zero 0.465, any overage ~0.50-0.52 flat); the fine-bin recheck (DD-05/INF-0060) found flatness only below 50 minutes; the positive-quartile view (DD-24/INF-0117) is monotone 0.473 to 0.526; the share-of-bill construction (DD-27/INF-0122) is cleanly monotone 0.456 to 0.562; and the gradient steepens at low revenue bases (DD-27/INF-0123, worst cells 0.59). Current account: overage associates with churn as a dose gradient that is weak at coarse binning and strongest when scaled as share of the bill and at low revenue bases. The earlier 'threshold not dose' wording is retained in place but read as a granularity artifact, not the current claim.
+
+### Missingness: one current account
+
+Demographic-field missingness does not separate churn (DD-03/INF-0047: 0.489/0.517/0.479 across 0/1/2 missing demographics). Operational-field missingness is strongly separating: change_mou/change_rev absent (n=891) churns 0.761 (DD-30/31), hnd_webcap absent (n=10,189) churns 0.592 (DD-36). The DD-03 negative result is about demographic fields only; it does not generalize to operational fields.
+
+### Uncertainty accounting
+
+Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were selected as extremes across dozens of searched cells, so their CIs overstate confidence (exploratory selection / multiplicity). DD-38 adds a split-half replication treatment.
 
 ## Open questions (agent chat, issue #3)
 

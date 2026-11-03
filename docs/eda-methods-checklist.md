@@ -66,3 +66,6 @@ The big list. Everything we should do to properly conquer this dataset. Tick ite
 - [ ] Every insight written into an `inferences/*.md` with the figure or table that backs it
 - [ ] Every data-quality issue recorded with its treatment
 - [ ] Open questions listed for the agent-chat issue
+## Analysis-quality gates (3 Nov 2026)
+
+- [x] Column-absence claims require a joined-schema check (Record.csv + Client.csv + course data dictionary), never a single-file scan (added 3 Nov after DD-31 avg3/avg6 oversight, corrected in DD-35)
