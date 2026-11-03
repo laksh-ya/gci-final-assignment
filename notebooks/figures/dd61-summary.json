@@ -1,0 +1,60 @@
+{
+ "change_missing": {
+  "raw_gap": 0.2677,
+  "standardized_gap": 0.1487,
+  "composition_share": 0.445,
+  "n_common_cells": 2,
+  "min_cell_level_n": 99,
+  "covered_rows_share": 1.0
+ },
+ "care_any": {
+  "raw_gap": -0.0496,
+  "standardized_gap": -0.0221,
+  "composition_share": 0.556,
+  "n_common_cells": 46,
+  "min_cell_level_n": 84,
+  "covered_rows_share": 1.0
+ },
+ "hnd_price_missing": {
+  "raw_gap": -0.1295,
+  "standardized_gap": -0.1095,
+  "composition_share": 0.155,
+  "n_common_cells": 2,
+  "min_cell_level_n": 70,
+  "covered_rows_share": 1.0
+ },
+ "lowrev_q20": {
+  "raw_gap": 0.0415,
+  "standardized_gap": 0.0187,
+  "composition_share": 0.549,
+  "n_common_cells": 37,
+  "min_cell_level_n": 66,
+  "covered_rows_share": 1.0
+ },
+ "subs_departed": {
+  "raw_gap": 0.0751,
+  "standardized_gap": 0.0823,
+  "composition_share": -0.095,
+  "n_common_cells": 37,
+  "min_cell_level_n": 68,
+  "covered_rows_share": 1.0
+ },
+ "ovrmou_zero_vs_high_pos": {
+  "raw_gap": 0.0286,
+  "standardized_gap": 0.053,
+  "composition_share": -0.853,
+  "n_common_cells": 44
+ },
+ "ovrmou_low_pos_vs_high_pos": {
+  "raw_gap": 0.0385,
+  "standardized_gap": 0.0492,
+  "composition_share": -0.278,
+  "n_common_cells": 44
+ },
+ "ovrmou_zero_vs_low_pos": {
+  "raw_gap": -0.0099,
+  "standardized_gap": 0.0038,
+  "composition_share": 1.389,
+  "n_common_cells": 44
+ }
+}

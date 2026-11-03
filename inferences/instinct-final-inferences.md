@@ -431,6 +431,18 @@ Gap item. Per numeric column: IQR-fence exceedance share + trim-sensitivity of t
 
 **The screen headlines are NOT outlier-driven.** months, eqpdays, hnd_price, mou_Mean, totmrc_Mean all keep >= 0.7 of their range after trimming the outer 2% of values. Only two columns fail: actvsubs (ratio 0.006 - but that is a small-integer discreteness artifact: trimming deletes the distinct values, not outliers) and avg6qty (0.696, borderline). Heaviest genuine tails: change_rev (26% outside IQR fences - percent-change outliers are real and extreme), roam_Mean 19%, plcd_dat_Mean 15%, callwait 14%, cc_mou 14%, datovr 14%, change_mou 14%. Consequence for the decision table: change_*/roam/callwait need a winsorized VIEW for any fine-grained use, but their DD-54 ranges stand as-is; no screen conclusion flips on outlier grounds.
 
+### DD-61 (3 Nov 2026) - joint descriptive standardization over common (months x eqpdays) support. Notebook: `notebooks/instinct-deep-dive-61.ipynb`
+
+Gap item (direct standardization, no model). Grid: exact months 6-23 + 24+ pooled x eqpdays bands [<300, 300-400, 400+]; common-support cells need both levels n>=50. Raw gap vs within-cell weighted gap (`dd61_standardization.png`, `dd61-summary.json`).
+
+**What survives standardization:** the overage dose gradient STRENGTHENS (zero-vs-high 0.029 raw -> 0.053 standardized; low-vs-high 0.039 -> 0.049) - tenure/equipment composition was SUPPRESSING it; the coarse zero-vs-any threshold appearance was composition (zero-vs-low: -0.010 -> +0.004). subs_departed survives (0.075 -> 0.082).
+
+**What shrinks:** care_any loses 56% of its raw association (-0.050 -> -0.022 over 46 common cells) - consistent with DD-52's reversal finding; low-revenue quintile loses 55% (0.042 -> 0.019).
+
+**Thin-support flags (honest coverage):** change_missing only has 2 common cells (891 rows cluster in the grid); its raw +0.268 -> +0.149 over those cells, but the 'composition 44.5%' describes a small matched subset - the block mostly sits off the common support, so no full-sample standardized claim is made. Same caveat, milder, for hnd_price_missing (2 cells, -0.130 -> -0.110).
+
+**Caveats.** Conditioning is on the tenure/equipment grid only; other confounding remains; restricted common support changes the described population. These are descriptive standardizations, not causal adjustments.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
