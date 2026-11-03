@@ -138,6 +138,16 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **The demographic block is a near-total negative result.** Income bands: 0.481-0.500. Adults in household: 0.479-0.495. Number of kid age bands: 0.495-0.500. prizm_social_one: 0.485-0.527. Dwelling type, HHstatin, foreign travel: all within 0.48-0.52. Whatever drives churn in this dataset, it is usage behavior, equipment economics, tenure structure and credit class - not who the customer is demographically. Only exception: households with kids aged 0-2 churn slightly more (0.519 vs 0.495, n=4,012).
 
+### DD-08 (3 Nov 2026) - credit-class pack. Notebook: `notebooks/instinct-deep-dive-08.ipynb`
+
+**asl_flag inverts the naive read.** Accounts WITH a spending limit churn LESS (0.409 vs 0.510), at every usage quintile. A spending limit is a safer-segment marker, not distress. Their credit-tier mix also differs (Y skews T2, N skews T3), so part of the pass-1 Cramer's V was composition.
+
+**The eqpdays cliff is a mid-market phenomenon.** Cliff delta: +0.21/+0.21/+0.22 in credit tiers T1/T2/T3 but only +0.087 in T4 - the highest-churn tier is already churning before the boundary. Credit class and the equipment cliff are additive, not the same signal.
+
+**The totmrc octile-1 anomaly from DD-05 is resolved: it is a cohort, not a price effect.** O1 customers use far less (189 vs 514 mou), carry older equipment (549 vs 392 days) and cheaper handsets ($73 vs $102), are longer-tenured, and are 77% T3 credit tier (AA/A codes). It is the silent-churner archetype sitting on legacy cheap plans. Within T4 the octile still churns 0.612 vs 0.527.
+
+**Tier ordering holds at every usage-decline quintile** - credit class and usage decline stack independently.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
