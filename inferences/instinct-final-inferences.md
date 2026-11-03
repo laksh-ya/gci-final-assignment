@@ -302,6 +302,12 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **change_* values are explosively tailed.** Median -6.25%, but range -3,875% to +31,219% (percent vs a small 3-month base). Any modeling or binning of change_* needs clipping or rank-transform.
 
+### DD-31 (3 Nov 2026) - profiling the 891 missing-change rows. Notebook: `notebooks/instinct-deep-dive-31.ipynb`
+
+**The flag is robust everywhere except the oldest band.** Within the double-flag zone missing rows churn 0.879 vs 0.630 (n=33, small); within eqpdays 300-400 0.839 vs 0.536; outside 0.747 vs 0.467. Within tenure bands: 0.85-0.88 for 9-36 months, vanishing at 36+ (0.49 vs 0.47).
+
+**Profile: older, lower-engagement, not dormant.** Missing rows: median tenure 25 vs 16 months, eqpdays 459 vs 341, mou 198 vs 356, revenue 32 vs 48 - but zero-usage share 0.0. Hypothesis (untestable here, no avg3/avg6 columns): reactivation after a usage-history gap broke the prior-3-month base.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

@@ -1,0 +1,102 @@
+{
+ "profile": {
+  "months": {
+   "missing_median": 25.0,
+   "present_median": 16.0
+  },
+  "eqpdays": {
+   "missing_median": 459.0,
+   "present_median": 341.0
+  },
+  "mou_Mean": {
+   "missing_median": 198.42,
+   "present_median": 356.5
+  },
+  "rev_Mean": {
+   "missing_median": 31.95,
+   "present_median": 48.3
+  },
+  "totmrc_Mean": {
+   "missing_median": 26.66,
+   "present_median": 44.99
+  },
+  "ovrmou_Mean": {
+   "missing_median": 0.0,
+   "present_median": 3.0
+  },
+  "custcare_Mean": {
+   "missing_median": 0.0,
+   "present_median": 0.0
+  },
+  "hnd_price": {
+   "missing_median": 79.99,
+   "present_median": 99.99
+  }
+ },
+ "zero_usage": {
+  "missing": 0.0,
+  "present": 0.0001
+ },
+ "overall": {
+  "n_missing": 891,
+  "churn_missing": 0.7609,
+  "n_present": 99109,
+  "churn_present": 0.4932
+ },
+ "double-flag zone": {
+  "n_missing": 33,
+  "churn_missing": 0.8788,
+  "n_present": 12102,
+  "churn_present": 0.6302
+ },
+ "eqpdays 300-400": {
+  "n_missing": 87,
+  "churn_missing": 0.8391,
+  "n_present": 8806,
+  "churn_present": 0.5358
+ },
+ "outside eqp zone": {
+  "n_missing": 771,
+  "churn_missing": 0.7471,
+  "n_present": 78201,
+  "churn_present": 0.4672
+ },
+ "within_tenure": [
+  {
+   "m_band": "(0, 9]",
+   "n_miss": "49.0",
+   "churn_miss": "0.8571",
+   "churn_pres": "0.3164"
+  },
+  {
+   "m_band": "(9, 12]",
+   "n_miss": "59.0",
+   "churn_miss": "0.8475",
+   "churn_pres": "0.5813"
+  },
+  {
+   "m_band": "(12, 18]",
+   "n_miss": "206.0",
+   "churn_miss": "0.8835",
+   "churn_pres": "0.5241"
+  },
+  {
+   "m_band": "(18, 24]",
+   "n_miss": "130.0",
+   "churn_miss": "0.8846",
+   "churn_pres": "0.503"
+  },
+  {
+   "m_band": "(24, 36]",
+   "n_miss": "345.0",
+   "churn_miss": "0.6928",
+   "churn_pres": "0.4963"
+  },
+  {
+   "m_band": "(36, 80]",
+   "n_miss": "102.0",
+   "churn_miss": "0.4902",
+   "churn_pres": "0.4726"
+  }
+ ]
+}
