@@ -400,6 +400,12 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Care-contacted rows churn less in four of five adverse segments** (zone 0.639 to 0.595 heavy-care; webcap-missing 0.609 to 0.535; inactive-sub 0.584 to 0.522; heavy-overage-lowrev 0.622 to 0.520). The exception: change-missing rows, where heavy care sits at 0.870 (n=138). Strictly cross-sectional - cannot separate a care effect from selection into calling.
 
+### DD-50 (3 Nov 2026) - semantic/source checks against the course data dictionary. Notebook: `notebooks/instinct-deep-dive-50.ipynb`
+
+**The avg6-missing mechanism is largely RESOLVED.** Minimum tenure in the data is 6 months. avg6-missing is 100% at months=6 and 26% at months=7 - 91% of the block is mechanical window-rule missingness (a 6-month average needs >6 months of history). Its low aggregate churn is mostly tenure composition: months 6-7 churn 0.38 anyway, and within month 7 the missing rows churn slightly HIGHER than present (0.377 vs 0.317). The established tail (months 8+, ~246 rows) churns 0.42-0.86, confirming DD-10's anomalous subset. Net: is_new_customer as a protective feature is further weakened - the window rule, not newness, explains the block; the residual established-tail anomaly is the real signal.
+
+**Other source checks.** 133 rows have negative eqpdays (-1 to -5 days, churn 0.353) - construction artifact for newly-issued equipment, matching PROCESSED.md's documented fix. avg3mou is never NaN anywhere (its missing-looking rows are zeros). Doc semantics recorded verbatim: asl_flag = 'Account spending limit'; new_cell = 'New cell phone user' (consistent with DD-39's null result); months = 'Total number of months in service'.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
