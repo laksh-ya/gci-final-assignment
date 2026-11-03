@@ -92,6 +92,18 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **Construction check clean:** handset older than service in only 5.15% of rows, churn 0.478 vs 0.497 - no anomaly (`dd02_eqpdays_vs_service.png`).
 
+### DD-03 (3 Nov 2026) - categorical drivers, risk-pool profile, 2D interactions, missingness. Notebook: `notebooks/instinct-deep-dive-03.ipynb` (raw joined frame, raw column names)
+
+**crclscod (credit class) is the strongest categorical by far.** 38 levels with n>=30 spread churn from 0.19 (D5) to 0.62 (A2) (`dd03_crclscod_full.png`). The biggest levels (AA 36.6k rows, A 17.0k, BA 12.7k) sit mid-high at 0.50-0.53. The pass-1 Cramer's V of 0.081 understates how wide the tails go. Per the course doc this is a nominal credit-class code - treat as risk-tier proxy, no ordering.
+
+**The silent-churner interaction is real in 2D.** Lowest-usage deciles x biggest usage-decline deciles reach 0.60-0.71 churn (hottest cell: mou decile 2 x change decile 1 = 0.709, n=911). Usage decline raises churn at every usage level, not just the bottom (`dd03_2d_interactions.png`). And the eqpdays 300-400 band is the hottest band at EVERY usage decile (0.54-0.70) while 200-300 is the coolest (0.34-0.39) - the equipment cliff is not a usage-level confound.
+
+**Negative results logged visibly:** demographic missingness does not separate churn (0/1/2 missing -> 0.489/0.517/0.479); income-missing adds only +0.03-0.05 uniformly across equipment bands. Custcare call intensity does NOT raise churn at any tenure band - the 3+-calls bin churns the same or less than the zero-call bin; the highest-churn tenure is 11-36 months at every custcare level. Complaint volume alone is not the churn driver it looked like in pass 1.
+
+**Direction-only observations (thin cells, flagged):** roaming share climbs 0.487 -> 0.707 but the top bins hold n=544 and n=140; household active-line share falls 0.604 -> 0.485 with the most-alarming bucket at n=1,678.
+
+**Correction to pass-1 claims:** the earlier "custcare contacts look risky" association is weakened by the tenure-split view (INF-0048); the missingness-signal hypothesis is dead (INF-0047).
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

@@ -1,0 +1,257 @@
+{
+ "cat_crclscod": {
+  "E4": 0.306,
+  "D4": 0.372,
+  "E": 0.407,
+  "EA": 0.41,
+  "Z4": 0.411,
+  "DA": 0.449,
+  "D": 0.449,
+  "CA": 0.469,
+  "ZA": 0.503,
+  "AA": 0.506,
+  "A": 0.517,
+  "BA": 0.521,
+  "B": 0.524,
+  "G": 0.539,
+  "A2": 0.616
+ },
+ "cat_ethnic": {
+  "C": 0.316,
+  "P": 0.374,
+  "Z": 0.397,
+  "N": 0.488,
+  "S": 0.491,
+  "G": 0.496,
+  "U": 0.5,
+  "F": 0.504,
+  "H": 0.508,
+  "I": 0.512,
+  "J": 0.516,
+  "R": 0.532,
+  "D": 0.533,
+  "B": 0.553,
+  "O": 0.581
+ },
+ "cat_area": {
+  "MIDWEST AREA": 0.459,
+  "DC/MARYLAND/VIRGINIA AREA": 0.46,
+  "OHIO AREA": 0.464,
+  "TENNESSEE AREA": 0.471,
+  "HOUSTON AREA": 0.475,
+  "GREAT LAKES AREA": 0.476,
+  "CENTRAL/SOUTH TEXAS AREA": 0.478,
+  "DALLAS AREA": 0.487,
+  "PHILADELPHIA AREA": 0.507,
+  "SOUTHWEST AREA": 0.51,
+  "NEW ENGLAND AREA": 0.517,
+  "NORTH FLORIDA AREA": 0.52,
+  "CALIFORNIA NORTH AREA": 0.521,
+  "SOUTH FLORIDA AREA": 0.534,
+  "NORTHWEST/ROCKY MOUNTAIN AREA": 0.569
+ },
+ "cat_hnd_webcap": {
+  "UNKW": 0.366,
+  "WCMB": 0.471,
+  "WC": 0.563
+ },
+ "cat_marital": {
+  "S": 0.475,
+  "M": 0.489,
+  "A": 0.49,
+  "B": 0.497,
+  "U": 0.513
+ },
+ "cat_truck": {
+  "1.0": 0.492,
+  "0.0": 0.497
+ },
+ "cat_rv": {
+  "0.0": 0.496,
+  "1.0": 0.497
+ },
+ "cat_ownrent": {
+  "O": 0.487,
+  "R": 0.519
+ },
+ "cat_creditcd": {
+  "Y": 0.49,
+  "N": 0.508
+ },
+ "crclscod_n_levels_ge30": 38,
+ "crclscod_extremes": {
+  "low3": {
+   "D5": 0.193,
+   "C5": 0.296,
+   "E4": 0.306
+  },
+  "high3": {
+   "EM": 0.579,
+   "Y": 0.593,
+   "A2": 0.616
+  }
+ },
+ "low_mou_pool": {
+  "n": 9965,
+  "churn": 0.5886,
+  "rest_churn": 0.4853,
+  "profile": {
+   "mou_Mean": {
+    "pool_mean": 18.7,
+    "rest_mean": 568.549
+   },
+   "rev_Mean": {
+    "pool_mean": 27.061,
+    "rest_mean": 62.238
+   },
+   "ovrmou_Mean": {
+    "pool_mean": 1.137,
+    "rest_mean": 45.51
+   },
+   "drop_blk_Mean": {
+    "pool_mean": 0.777,
+    "rest_mean": 11.07
+   },
+   "custcare_Mean": {
+    "pool_mean": 0.124,
+    "rest_mean": 1.975
+   },
+   "eqpdays": {
+    "pool_mean": 567.387,
+    "rest_mean": 372.515
+   },
+   "months": {
+    "pool_mean": 21.914,
+    "rest_mean": 18.493
+   },
+   "income": {
+    "pool_mean": 6.006,
+    "rest_mean": 5.756
+   },
+   "change_mou": {
+    "pool_mean": -1.697,
+    "rest_mean": -15.275
+   },
+   "totcalls": {
+    "pool_mean": 926.535,
+    "rest_mean": 3093.034
+   }
+  }
+ },
+ "pool_churner_vs_stayer_top12": [
+  [
+   "avgmou",
+   0.324
+  ],
+  [
+   "avgqty",
+   0.306
+  ],
+  [
+   "totmou",
+   0.271
+  ],
+  [
+   "adjmou",
+   0.268
+  ],
+  [
+   "avgrev",
+   0.268
+  ],
+  [
+   "mou_Mean",
+   -0.229
+  ],
+  [
+   "totrev",
+   0.217
+  ],
+  [
+   "adjrev",
+   0.209
+  ],
+  [
+   "lor",
+   -0.205
+  ],
+  [
+   "avg6mou",
+   0.2
+  ],
+  [
+   "avg6qty",
+   0.194
+  ],
+  [
+   "mou_cvce_Mean",
+   -0.183
+  ]
+ ],
+ "hottest_mouxchange": {
+  "mou_decile": 2,
+  "change_decile": 1,
+  "churn": 0.709,
+  "n": 911
+ },
+ "churn_by_miss_count": {
+  "0": 0.489,
+  "1": 0.517,
+  "2": 0.479
+ },
+ "income_missing_x_eqpdays": {
+  "income present": {
+   "0.0": 0.388,
+   "1.0": 0.408,
+   "2.0": 0.361,
+   "3.0": 0.583,
+   "4.0": 0.523,
+   "5.0": 0.558
+  },
+  "income missing": {
+   "0.0": 0.435,
+   "1.0": 0.443,
+   "2.0": 0.407,
+   "3.0": 0.621,
+   "4.0": 0.562,
+   "5.0": 0.585
+  }
+ },
+ "custcare_x_tenure": {
+  "0-11 mo": {
+   "0": 0.447,
+   "(0-.5]": 0.433,
+   "(.5-1.5]": 0.429,
+   "(1.5-3]": 0.421,
+   "3+": 0.412
+  },
+  "11-36 mo": {
+   "0": 0.542,
+   "(0-.5]": 0.528,
+   "(.5-1.5]": 0.508,
+   "(1.5-3]": 0.482,
+   "3+": 0.473
+  },
+  "36+ mo": {
+   "0": 0.501,
+   "(0-.5]": 0.418,
+   "(.5-1.5]": 0.476,
+   "(1.5-3]": 0.367,
+   "3+": 0.386
+  }
+ },
+ "roam_share_churn": {
+  "(-0.01, 0.001]": 0.487,
+  "(0.001, 0.02]": 0.487,
+  "(0.02, 0.05]": 0.538,
+  "(0.05, 0.1]": 0.542,
+  "(0.1, 0.25]": 0.608,
+  "(0.25, 1.01]": 0.707
+ },
+ "hh_active_share_churn": {
+  "<=1/3": 0.604,
+  "1/3-2/3": 0.557,
+  "2/3-99%": 0.526,
+  "100%": 0.485
+ }
+}
