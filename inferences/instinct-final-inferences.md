@@ -132,6 +132,12 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **Mild/flat:** multi-device households churn less (0.514 at 1 phone -> ~0.43 at 5-7); new_cell flat.
 
+### DD-07 (3 Nov 2026) - crclscod x area confound + demographic pack. Notebook: `notebooks/instinct-deep-dive-07.ipynb`
+
+**crclscod and area are independent, and crclscod wins.** Splitting crclscod into global churn quartile tiers: the tier gradient (0.28-0.30 low -> 0.51-0.54 high) survives inside each of the 6 biggest areas, monotone everywhere. Area adds only 0.03-0.10 spread within tiers, mostly in the low-credit tiers. Credit class is the primary categorical driver; geography is a small second layer (`dd07_crc_x_area.png`).
+
+**The demographic block is a near-total negative result.** Income bands: 0.481-0.500. Adults in household: 0.479-0.495. Number of kid age bands: 0.495-0.500. prizm_social_one: 0.485-0.527. Dwelling type, HHstatin, foreign travel: all within 0.48-0.52. Whatever drives churn in this dataset, it is usage behavior, equipment economics, tenure structure and credit class - not who the customer is demographically. Only exception: households with kids aged 0-2 churn slightly more (0.519 vs 0.495, n=4,012).
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
