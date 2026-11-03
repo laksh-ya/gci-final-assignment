@@ -1,0 +1,291 @@
+{
+  "shapes": {
+    "Client": [
+      100000,
+      50
+    ],
+    "Record": [
+      100000,
+      51
+    ]
+  },
+  "column_groups": {
+    "record_numeric": 51,
+    "record_mean_cols": 46,
+    "record_categorical": [],
+    "client_numeric": 29,
+    "client_categorical": [
+      "new_cell",
+      "crclscod",
+      "asl_flag",
+      "prizm_social_one",
+      "area",
+      "dualband",
+      "refurb_new",
+      "hnd_webcap",
+      "ownrent",
+      "dwlltype",
+      "marital",
+      "infobase",
+      "HHstatin",
+      "dwllsize",
+      "ethnic",
+      "kid0_2",
+      "kid3_5",
+      "kid6_10",
+      "kid11_15",
+      "kid16_17",
+      "creditcd"
+    ]
+  },
+  "join": {
+    "client_id_unique": true,
+    "record_id_unique": true,
+    "merge_counts": {
+      "both": 100000,
+      "left_only": 0,
+      "right_only": 0
+    },
+    "analysis_rows": 100000
+  },
+  "constant_cols": [],
+  "near_constant_cols": [],
+  "missingness": {
+    "numbcars": 49.366,
+    "dwllsize": 38.308,
+    "HHstatin": 37.923,
+    "ownrent": 33.706,
+    "dwlltype": 31.909,
+    "lor": 30.19,
+    "income": 25.436,
+    "adults": 23.019,
+    "infobase": 22.079,
+    "hnd_webcap": 10.189,
+    "prizm_social_one": 7.388,
+    "avg6qty": 2.839,
+    "avg6rev": 2.839,
+    "avg6mou": 2.839,
+    "kid3_5": 1.732,
+    "ethnic": 1.732,
+    "kid0_2": 1.732,
+    "marital": 1.732,
+    "forgntvl": 1.732,
+    "creditcd": 1.732,
+    "kid16_17": 1.732,
+    "truck": 1.732,
+    "kid6_10": 1.732,
+    "kid11_15": 1.732,
+    "rv": 1.732,
+    "change_mou": 0.891,
+    "change_rev": 0.891,
+    "hnd_price": 0.847,
+    "datovr_Mean": 0.357,
+    "ovrrev_Mean": 0.357,
+    "vceovr_Mean": 0.357,
+    "ovrmou_Mean": 0.357,
+    "da_Mean": 0.357,
+    "mou_Mean": 0.357,
+    "totmrc_Mean": 0.357,
+    "rev_Mean": 0.357,
+    "roam_Mean": 0.357,
+    "area": 0.04,
+    "refurb_new": 0.001,
+    "models": 0.001,
+    "phones": 0.001,
+    "dualband": 0.001,
+    "eqpdays": 0.001
+  },
+  "zero_inflated_top": {
+    "callfwdv_Mean": 99.6,
+    "recv_sms_Mean": 99.1,
+    "blck_dat_Mean": 98.8,
+    "drop_dat_Mean": 97.4,
+    "unan_dat_Mean": 96.9,
+    "forgntvl": 92.6,
+    "peak_dat_Mean": 91.1,
+    "mou_pead_Mean": 91.1,
+    "opk_dat_Mean": 90.4,
+    "mou_opkd_Mean": 90.4
+  },
+  "categoricals": {
+    "new_cell": 3,
+    "crclscod": 54,
+    "asl_flag": 2,
+    "prizm_social_one": 5,
+    "area": 19,
+    "dualband": 4,
+    "refurb_new": 2,
+    "hnd_webcap": 3,
+    "ownrent": 2,
+    "dwlltype": 2,
+    "marital": 5,
+    "infobase": 2,
+    "HHstatin": 6,
+    "dwllsize": 15,
+    "ethnic": 17,
+    "kid0_2": 2,
+    "kid3_5": 2,
+    "kid6_10": 2,
+    "kid11_15": 2,
+    "kid16_17": 2,
+    "creditcd": 2
+  },
+  "churn_rate": 0.4956,
+  "top_effect_sizes": [
+    {
+      "feature": "eqpdays",
+      "cohens_d": 0.227,
+      "pct_diff": 15.913
+    },
+    {
+      "feature": "hnd_price",
+      "cohens_d": -0.207,
+      "pct_diff": -11.643
+    },
+    {
+      "feature": "totmrc_Mean",
+      "cohens_d": -0.137,
+      "pct_diff": -6.779
+    },
+    {
+      "feature": "mou_Mean",
+      "cohens_d": -0.114,
+      "pct_diff": -11.027
+    },
+    {
+      "feature": "mou_cvce_Mean",
+      "cohens_d": -0.104,
+      "pct_diff": -11.4
+    },
+    {
+      "feature": "complete_Mean",
+      "cohens_d": -0.104,
+      "pct_diff": -10.687
+    },
+    {
+      "feature": "comp_vce_Mean",
+      "cohens_d": -0.103,
+      "pct_diff": -10.64
+    },
+    {
+      "feature": "avg3mou",
+      "cohens_d": -0.099,
+      "pct_diff": -9.688
+    },
+    {
+      "feature": "mou_opkv_Mean",
+      "cohens_d": -0.098,
+      "pct_diff": -13.129
+    },
+    {
+      "feature": "attempt_Mean",
+      "cohens_d": -0.097,
+      "pct_diff": -10.082
+    }
+  ],
+  "high_corr_pairs": 60,
+  "high_corr_examples": [
+    "rev_Mean ~ avg3rev: 0.958",
+    "rev_Mean ~ avg6rev: 0.906",
+    "mou_Mean ~ avg3mou: 0.983",
+    "mou_Mean ~ avg3qty: 0.916",
+    "mou_Mean ~ avg6mou: 0.946",
+    "ovrmou_Mean ~ ovrrev_Mean: 0.998",
+    "ovrmou_Mean ~ vceovr_Mean: 0.976",
+    "ovrrev_Mean ~ vceovr_Mean: 0.977",
+    "unan_vce_Mean ~ plcd_vce_Mean: 0.906",
+    "unan_vce_Mean ~ attempt_Mean: 0.906"
+  ],
+  "segments": {
+    "tenure": {
+      "<=1y": 0.468,
+      "1-2y": 0.518,
+      "2-3y": 0.5,
+      "3-4y": 0.481,
+      "4-5y": 0.438,
+      "5y+": 0.5
+    },
+    "eqpdays": {
+      "<=0.5y": 0.418,
+      "0.5-1y": 0.47,
+      "1-1.5y": 0.537,
+      "1.5-2y": 0.541,
+      "2y+": 0.579
+    },
+    "rev_deciles": {
+      "D1": 0.541,
+      "D2": 0.517,
+      "D3": 0.503,
+      "D4": 0.477,
+      "D5": 0.471,
+      "D6": 0.498,
+      "D7": 0.483,
+      "D8": 0.49,
+      "D9": 0.478,
+      "D10": 0.492
+    },
+    "change_mou": {
+      "big drop (Q1)": 0.534,
+      "mild drop (Q2)": 0.493,
+      "mild growth (Q3)": 0.481,
+      "growth (Q4)": 0.465
+    },
+    "overage": {
+      "0": 0.49,
+      "0-5": 0.468,
+      "5-20": 0.483,
+      "20-100": 0.505,
+      "100+": 0.527
+    },
+    "custcare": {
+      "0": 0.518,
+      "0-1": 0.494,
+      "1-3": 0.462,
+      "3-10": 0.453,
+      "10+": 0.429
+    }
+  },
+  "negative_values": {
+    "rev_Mean": 5,
+    "totmrc_Mean": 23,
+    "change_mou": 53651,
+    "change_rev": 56150,
+    "avg6rev": 3,
+    "eqpdays": 133
+  },
+  "outliers_3iqr": {
+    "eqpdays": 0.15,
+    "hnd_price": 0.0,
+    "totmrc_Mean": 0.55,
+    "mou_Mean": 1.12,
+    "mou_cvce_Mean": 1.54,
+    "complete_Mean": 1.32,
+    "comp_vce_Mean": 1.32,
+    "avg3mou": 1.16,
+    "mou_opkv_Mean": 3.1,
+    "attempt_Mean": 1.37
+  },
+  "encoding_cardinality": {
+    "new_cell": 3,
+    "crclscod": 54,
+    "asl_flag": 2,
+    "prizm_social_one": 5,
+    "area": 19,
+    "dualband": 4,
+    "refurb_new": 2,
+    "hnd_webcap": 3,
+    "ownrent": 2,
+    "dwlltype": 2,
+    "marital": 5,
+    "infobase": 2,
+    "HHstatin": 6,
+    "dwllsize": 15,
+    "ethnic": 17,
+    "kid0_2": 2,
+    "kid3_5": 2,
+    "kid6_10": 2,
+    "kid11_15": 2,
+    "kid16_17": 2,
+    "creditcd": 2
+  }
+}
