@@ -1,0 +1,44 @@
+{
+ "ethnic_Z": {
+  "n": 4425,
+  "churn": 0.3971,
+  "rest": 0.5002,
+  "std_gap": -0.0802,
+  "cells": 35,
+  "min_Z_cell_n": 46
+ },
+ "string_hygiene": {
+  "hnd_webcap": {
+   "whitespace_rows": 0,
+   "sentinel_levels": {
+    "UNKW": 235
+   },
+   "case_collisions": 0
+  }
+ },
+ "unit_sanity": {
+  "rev_Mean_vs_totmrc_Mean": {
+   "rev_mean": 58.72,
+   "totmrc_mean": 46.18
+  },
+  "mou_Mean_minutes_scale": {
+   "mean": 513.6,
+   "p99": 2422.3950000000004
+  },
+  "months_range": [
+   6,
+   61
+  ],
+  "eqpdays_vs_months": {
+   "share_eqp_gt_31x_months": 0.05145
+  },
+  "change_mou_pct_range": [
+   -3875.0,
+   31219.2
+  ],
+  "hnd_price_dollars": [
+   9.989997864,
+   499.9899902
+  ]
+ }
+}

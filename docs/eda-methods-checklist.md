@@ -16,8 +16,8 @@ The big list. Everything we should do to properly conquer this dataset. Tick ite
 - [x] Sentinel values masquerading as data (-1, 0, 999, blanks) (DD-51 (99 refuted), DD-50 (negatives), DD-25 zero spikes)
 - [x] Impossible values (negative revenue/minutes, age > 100, etc.) (DD-01/INF-0004 + DD-50)
 - [x] Outliers: IQR fences and z-scores on key numerics; decide cap/keep per column (DD-60 fence shares + trim-sensitivity; decisions in docs/preprocessing-decisions.md)
-- [ ] Unit sanity checks (minutes vs revenue magnitudes, days vs months)
-- [ ] String hygiene on categoricals (whitespace, case, "Unknown"/"NA" levels)
+- [x] Unit sanity checks (minutes vs revenue magnitudes, days vs months) (DD-63)
+- [x] String hygiene on categoricals (whitespace, case, "Unknown"/"NA" levels) (DD-63: clean; UNKW sentinel n=235)
 
 ## 3. Univariate analysis
 - [x] Distributions of every numeric: histogram + KDE, skew/kurtosis (instinct-eda univariate pass)

@@ -373,7 +373,7 @@ Decile churn: -48: 0.520, -18: 0.510, -7: 0.488, -2.5: 0.477, -0.7: 0.482, 0 (ma
 
 Triggered by independent audit counterevidence (preserved in `docs/audit/`, hashes verified, every number reproduced here exactly).
 
-**Support structure (the crux).** 0 rows have months<=9 AND eqpdays>=300 (equipment age cannot exceed tenure in days; min months at eqpdays>=300 is 10). Share with eqpdays>=300: month 10 = 34.8%, month 11 = 76.1%, month 12 = 75.0%. The coarse `eqpdays >= 300` group is therefore mostly months 11-12, and any unconditional above/below-300 comparison is largely a tenure comparison.
+**Support structure (the crux).** 0 rows have months<=9 AND eqpdays>=300 (min months at eqpdays>=300 is 10). NOTE (DD-63 correction): the bound is EMPIRICAL in the 6-12-month window, not a general mechanical rule - 5.1% of all rows have eqpdays > 31 x months (handset older than the account, e.g. refurb replacements). The composition argument itself only needs the 6-12 window, so the conclusion stands. Share with eqpdays>=300: month 10 = 34.8%, month 11 = 76.1%, month 12 = 75.0%. The coarse `eqpdays >= 300` group is therefore mostly months 11-12, and any unconditional above/below-300 comparison is largely a tenure comparison.
 
 **Exact-month within-strata table (decisive).**
 
@@ -449,6 +449,14 @@ Gap item (direct standardization, no model). Grid: exact months 6-23 + 24+ poole
 
 **ethnic (18 levels):** the DD-59 range of 0.184 was small-level noise: largest levels N 0.489 (n=33,389), H 0.508 (n=13,623), S 0.491 (n=12,747), U 0.500 (n=10,945); the extreme is Z 0.397 at n=4,425. The top-2 contrast (N vs H) is raw -0.020 -> standardized -0.029 over 37 cells - a ~2-3pp gap, not a story. The Z-level dip is the only notable cell and would need its own support check before any claim.
 
+### DD-63 (3 Nov 2026) - ethnic-Z cell + string hygiene + unit sanity. Notebook: `notebooks/instinct-deep-dive-63.ipynb`
+
+**ethnic Z survives standardization.** n=4,425, churn 0.397 vs rest 0.500; within-grid standardized gap -0.080 over 35 cells (min Z cell n=46). A real protective-direction cell; the code's semantics are unresolved (do not narrate ethnicity; note it as a marker only).
+
+**String hygiene: clean.** No whitespace or case-collision issues in any object column; the only sentinel level is hnd_webcap 'UNKW' (235 rows), kept as explicit level. Checklist item closed.
+
+**Unit sanity: mostly sane, two findings.** rev_Mean 58.7 > totmrc_Mean 46.2 (consistent with overage/extras on top of recurring charge); mou_Mean mean 514 min, p99 2,422 (sane); months range is 6-61 (not 6-60 - decision table corrected); change_mou spans -3,875% to +31,219% (division-by-small-base outliers - supports the winsorized-view decision); hnd_price $9.99-$499.99 (sane dollars). Finding: 5.1% of rows have eqpdays > 31 x months - handsets older than their account exist, so 'equipment age bounded by tenure' is window-local only (DD-53 wording corrected in both places).
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
@@ -461,7 +469,7 @@ Demographic-field missingness does not separate churn (DD-03/INF-0047: 0.489/0.5
 
 ### Equipment age and tenure: one current account (DD-53, post independent audit)
 
-The unconditional 300-day equipment step (+0.23 raw; [270,300) 0.371 -> [300,330) 0.597) is LARGELY TENURE COMPOSITION, not a sharp local equipment cliff: equipment age cannot exceed tenure in days (0 rows months<=9 & eqpdays>=300), and the eqpdays>=300 share jumps 34.8% -> 76.1% between months 10 and 11, exactly on the tenure boundary. The tenure-11 boundary is the primary structure (within eqpdays<300: m9 0.288 -> m10 0.332 -> m11 0.645). What survives as equipment-age association: a within-month gap at month 10 (+0.20, n=1,502 vs 2,811), small gaps at months 12-13 (+0.04-0.06), and a broad noisy elevation from ~320 days at tenure>=24 (+0.07-0.09, n 339-537/bin). Direct standardization over common support (months 10-43): raw gap 0.169, within-month weighted 0.110 (34% composition, residual concentrated at month 10). Every earlier stratified 'cliff' claim that did not condition on exact months (usage, price, refurb, credit, PRIZM, new_cell, handset-count, tenure-band) is superseded - see the claim register and the corrected log rows. The double-flag zone churns 0.631 (n=12,135; months 6-12 inclusive x eqpdays [300,400] inclusive) but is now read as mostly the tenure-11 boundary plus the month-10 interaction. Mechanism for the ~11-month/~300-day coincidence (contract vs construction) remains open (INF-0040); the month-10 interaction mechanism is also unexplained.
+The unconditional 300-day equipment step (+0.23 raw; [270,300) 0.371 -> [300,330) 0.597) is LARGELY TENURE COMPOSITION, not a sharp local equipment cliff: in the critical 6-12-month window equipment age is bounded by tenure (0 rows months<=9 & eqpdays>=300; but 5.1% of all rows have eqpdays > 31 x months, so the bound is window-local, not universal - DD-63), and the eqpdays>=300 share jumps 34.8% -> 76.1% between months 10 and 11, exactly on the tenure boundary. The tenure-11 boundary is the primary structure (within eqpdays<300: m9 0.288 -> m10 0.332 -> m11 0.645). What survives as equipment-age association: a within-month gap at month 10 (+0.20, n=1,502 vs 2,811), small gaps at months 12-13 (+0.04-0.06), and a broad noisy elevation from ~320 days at tenure>=24 (+0.07-0.09, n 339-537/bin). Direct standardization over common support (months 10-43): raw gap 0.169, within-month weighted 0.110 (34% composition, residual concentrated at month 10). Every earlier stratified 'cliff' claim that did not condition on exact months (usage, price, refurb, credit, PRIZM, new_cell, handset-count, tenure-band) is superseded - see the claim register and the corrected log rows. The double-flag zone churns 0.631 (n=12,135; months 6-12 inclusive x eqpdays [300,400] inclusive) but is now read as mostly the tenure-11 boundary plus the month-10 interaction. Mechanism for the ~11-month/~300-day coincidence (contract vs construction) remains open (INF-0040); the month-10 interaction mechanism is also unexplained.
 
 ### Uncertainty accounting
 
