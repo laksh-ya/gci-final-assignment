@@ -1,0 +1,95 @@
+{
+ "fragile_lt_0.7": [
+  {
+   "col": "actvsubs",
+   "fence_share": 0.012,
+   "range_full": 0.0355,
+   "range_trim1": 0.0002,
+   "range_ratio": 0.006
+  },
+  {
+   "col": "avg6qty",
+   "fence_share": 0.0528,
+   "range_full": 0.0763,
+   "range_trim1": 0.0531,
+   "range_ratio": 0.696
+  }
+ ],
+ "heaviest_tails": [
+  {
+   "col": "change_rev",
+   "fence_share": 0.2605,
+   "range_full": 0.0641
+  },
+  {
+   "col": "roam_Mean",
+   "fence_share": 0.1898,
+   "range_full": 0.0388
+  },
+  {
+   "col": "truck",
+   "fence_share": 0.1888,
+   "range_full": NaN
+  },
+  {
+   "col": "plcd_dat_Mean",
+   "fence_share": 0.1498,
+   "range_full": 0.0432
+  },
+  {
+   "col": "callwait_Mean",
+   "fence_share": 0.1431,
+   "range_full": 0.0538
+  },
+  {
+   "col": "cc_mou_Mean",
+   "fence_share": 0.1426,
+   "range_full": 0.0671
+  },
+  {
+   "col": "datovr_Mean",
+   "fence_share": 0.1372,
+   "range_full": 0.0333
+  },
+  {
+   "col": "change_mou",
+   "fence_share": 0.1361,
+   "range_full": 0.0987
+  },
+  {
+   "col": "ccrndmou_Mean",
+   "fence_share": 0.1346,
+   "range_full": 0.0718
+  },
+  {
+   "col": "comp_dat_Mean",
+   "fence_share": 0.1339,
+   "range_full": 0.0429
+  },
+  {
+   "col": "mou_cdat_Mean",
+   "fence_share": 0.1339,
+   "range_full": 0.0408
+  },
+  {
+   "col": "custcare_Mean",
+   "fence_share": 0.1271,
+   "range_full": 0.0744
+  },
+  {
+   "col": "ovrmou_Mean",
+   "fence_share": 0.1157,
+   "range_full": 0.0481
+  },
+  {
+   "col": "vceovr_Mean",
+   "fence_share": 0.1156,
+   "range_full": 0.0461
+  },
+  {
+   "col": "ovrrev_Mean",
+   "fence_share": 0.1136,
+   "range_full": 0.0475
+  }
+ ]
+}

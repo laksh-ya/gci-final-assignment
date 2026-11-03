@@ -15,7 +15,7 @@ The big list. Everything we should do to properly conquer this dataset. Tick ite
 - [x] Missingness per column (count + %), patterns of missingness (MAR/MNAR hints) (instinct-eda + DD-30/31/36/47 (4-pattern structure))
 - [x] Sentinel values masquerading as data (-1, 0, 999, blanks) (DD-51 (99 refuted), DD-50 (negatives), DD-25 zero spikes)
 - [x] Impossible values (negative revenue/minutes, age > 100, etc.) (DD-01/INF-0004 + DD-50)
-- [ ] Outliers: IQR fences and z-scores on key numerics; decide cap/keep per column
+- [x] Outliers: IQR fences and z-scores on key numerics; decide cap/keep per column (DD-60 fence shares + trim-sensitivity; decisions in docs/preprocessing-decisions.md)
 - [ ] Unit sanity checks (minutes vs revenue magnitudes, days vs months)
 - [ ] String hygiene on categoricals (whitespace, case, "Unknown"/"NA" levels)
 

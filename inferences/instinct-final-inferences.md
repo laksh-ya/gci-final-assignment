@@ -425,6 +425,12 @@ All 23 object-dtype columns: level counts, churn per level, range across levels 
 
 **Unified-screen summary (DD-54 + DD-59, all 100 raw columns).** Numeric side: months 0.288 / eqpdays 0.237 / hnd_price 0.214 lead, voice-volume cluster one factor. Categorical side: crclscod 0.309 / ethnic 0.184 / webcap 0.121 lead. Same caveats on both: descriptive marginals, selection across ~100 columns, unadjusted - composition can manufacture a range (DD-53 lesson). dualband and ethnic are the only top-15 entries not yet covered by a dedicated dive.
 
+### DD-60 (3 Nov 2026) - per-column outlier sensitivity. Notebook: `notebooks/instinct-deep-dive-60.ipynb`
+
+Gap item. Per numeric column: IQR-fence exceedance share + trim-sensitivity of the DD-54 decile range (1%-trimmed range / full range; <0.7 = outlier-driven).
+
+**The screen headlines are NOT outlier-driven.** months, eqpdays, hnd_price, mou_Mean, totmrc_Mean all keep >= 0.7 of their range after trimming the outer 2% of values. Only two columns fail: actvsubs (ratio 0.006 - but that is a small-integer discreteness artifact: trimming deletes the distinct values, not outliers) and avg6qty (0.696, borderline). Heaviest genuine tails: change_rev (26% outside IQR fences - percent-change outliers are real and extreme), roam_Mean 19%, plcd_dat_Mean 15%, callwait 14%, cc_mou 14%, datovr 14%, change_mou 14%. Consequence for the decision table: change_*/roam/callwait need a winsorized VIEW for any fine-grained use, but their DD-54 ranges stand as-is; no screen conclusion flips on outlier grounds.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
