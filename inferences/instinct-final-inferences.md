@@ -396,6 +396,10 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Four nearly-disjoint pipeline holes, non-additive.** Max pairwise co-occurrence 0.16%. Protective-direction flags (avg6, hnd_price) lower churn only when no adverse flag is present (0.486 to 0.379); alongside an adverse flag the lift stands (0.603 to 0.708, thin n). Adverse count: 0.486 to 0.603 to 0.632. Rows with both signs (n=160) churn 0.700. Adverse dominates protective when they collide.
 
+### DD-48 (3 Nov 2026) - care contact x adverse segments. Notebook: `notebooks/instinct-deep-dive-48.ipynb`
+
+**Care-contacted rows churn less in four of five adverse segments** (zone 0.639 to 0.595 heavy-care; webcap-missing 0.609 to 0.535; inactive-sub 0.584 to 0.522; heavy-overage-lowrev 0.622 to 0.520). The exception: change-missing rows, where heavy care sits at 0.870 (n=138). Strictly cross-sectional - cannot separate a care effect from selection into calling.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

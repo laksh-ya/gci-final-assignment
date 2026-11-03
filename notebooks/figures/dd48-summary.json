@@ -1,0 +1,94 @@
+{
+ "care_x_flags": [
+  [
+   "zone",
+   "no care",
+   "7292",
+   "0.6392"
+  ],
+  [
+   "zone",
+   "any care",
+   "4843",
+   "0.6184"
+  ],
+  [
+   "zone",
+   "heavy care",
+   "2486",
+   "0.5953"
+  ],
+  [
+   "change_missing",
+   "no care",
+   "593",
+   "0.7521"
+  ],
+  [
+   "change_missing",
+   "any care",
+   "298",
+   "0.7785"
+  ],
+  [
+   "change_missing",
+   "heavy care",
+   "138",
+   "0.8696"
+  ],
+  [
+   "webcap_missing",
+   "no care",
+   "7073",
+   "0.6094"
+  ],
+  [
+   "webcap_missing",
+   "any care",
+   "3116",
+   "0.551"
+  ],
+  [
+   "webcap_missing",
+   "heavy care",
+   "1259",
+   "0.5353"
+  ],
+  [
+   "inactive_sub",
+   "no care",
+   "7587",
+   "0.5844"
+  ],
+  [
+   "inactive_sub",
+   "any care",
+   "6389",
+   "0.5315"
+  ],
+  [
+   "inactive_sub",
+   "heavy care",
+   "3205",
+   "0.522"
+  ],
+  [
+   "heavy_overage_lowrev",
+   "no care",
+   "1033",
+   "0.6215"
+  ],
+  [
+   "heavy_overage_lowrev",
+   "any care",
+   "859",
+   "0.5809"
+  ],
+  [
+   "heavy_overage_lowrev",
+   "heavy care",
+   "381",
+   "0.5197"
+  ]
+ ]
+}
