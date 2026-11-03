@@ -290,6 +290,12 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **One customer per row, cleanly.** 100,000 unique Customer_IDs in both files; no multi-record customers; max 1 record per customer. No exact duplicate rows when Record + Client columns are considered jointly. 223 groups of rows share every Record feature and the churn label but differ in at least one Client attribute - coincidental collisions of rounded aggregates, not duplicated customers. All prior per-row analyses are customer-level analyses.
 
+### DD-29 (3 Nov 2026) - statistical audit of headline claims. Notebook: `notebooks/instinct-deep-dive-29.ipynb`
+
+**Every headline claim clears a Wilson 95% CI check.** Double-flag zone 0.631 [0.622, 0.639] vs base 0.4956 [0.4925, 0.4987] - intervals disjoint. eqpdays 300-400 0.592 [0.585, 0.599]. Worst low-revenue + top-overage cell 0.603 [0.581, 0.625], n=1,892. The large deltas are not small-n artifacts.
+
+**Composite gradient is construction-robust.** An 8-flag adverse composite built with different flags than DD-18 still produces a monotone gradient (0.474 at 0 flags, n=8,889, to 0.630 at 6 flags, n=365). The 7-flag tail has n=8 (CI 0.22-0.78) - tail extremes in any such composite are statistically meaningless and should not be quoted.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
