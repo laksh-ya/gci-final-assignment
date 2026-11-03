@@ -156,6 +156,16 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **Composite risk index:** stacking 7 binary flags gives a clean 0.308 (0 flags, n=3,248) -> 0.739 (6 flags, n=207) gradient. Descriptive only - flags were chosen on the same data, so this is in-sample separation, not validated prediction.
 
+### DD-10 (3 Nov 2026) - coverage audit + avg6 block + volume partials + plateau zoom. Notebook: `notebooks/instinct-deep-dive-10.ipynb`
+
+**Coverage audit:** 25 never-examined columns, all in the data/voice detail family. The data-side details (blck_dat, drop_dat, unan_dat, peak_dat, mou_pead, opk_*) carry more churn spread (0.13-0.18) than voice-side equivalents - next dive.
+
+**avg6-missing block is two populations.** The bulk (mass at 4-7 months, eqpdays 184d) is genuinely new accounts churning low (0.38-0.40). But 54% of the block is >6 months old, and avg6-missing at 12-48 months tenure churns HIGH (0.63-0.66). "is_new_customer" fits the bulk; for established customers a missing 6-month window reads anomalous and marks elevated churn. The pass-1 hypothesis is only half right.
+
+**Volume partials flip sign.** Within current-usage deciles, historical-usage tercile gradients run opposite directions at the low and high ends: mismatch in either direction (fading OR ramping) marks higher churn - the instability finding (INF-0061) reproduced through a second, independent construction. Extreme cells thin.
+
+**The post-cliff plateau is not flat.** After the 300-day cliff (0.61 at 325d) churn dips to 0.52-0.53 at 400-600d, then re-ascends to 0.60 by 1000d and 0.66 near 1275d (thin n past 1000). Equipment-age risk has a second, slower gradient beyond the cliff.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

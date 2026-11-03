@@ -1,0 +1,179 @@
+{
+ "untouched_cols": [
+  "da_Mean",
+  "vceovr_Mean",
+  "datovr_Mean",
+  "drop_dat_Mean",
+  "blck_vce_Mean",
+  "blck_dat_Mean",
+  "unan_dat_Mean",
+  "plcd_dat_Mean",
+  "comp_vce_Mean",
+  "comp_dat_Mean",
+  "ccrndmou_Mean",
+  "cc_mou_Mean",
+  "inonemin_Mean",
+  "threeway_Mean",
+  "mou_rvce_Mean",
+  "owylis_vce_Mean",
+  "mouowylisv_Mean",
+  "iwylis_vce_Mean",
+  "mouiwylisv_Mean",
+  "peak_dat_Mean",
+  "mou_pead_Mean",
+  "opk_vce_Mean",
+  "opk_dat_Mean",
+  "mou_opkv_Mean",
+  "mou_opkd_Mean"
+ ],
+ "top_untouched_by_spread": [
+  [
+   "blck_dat_Mean",
+   0.179
+  ],
+  [
+   "drop_dat_Mean",
+   0.166
+  ],
+  [
+   "unan_dat_Mean",
+   0.165
+  ],
+  [
+   "peak_dat_Mean",
+   0.164
+  ],
+  [
+   "mou_pead_Mean",
+   0.164
+  ],
+  [
+   "mou_opkd_Mean",
+   0.159
+  ],
+  [
+   "opk_dat_Mean",
+   0.159
+  ],
+  [
+   "datovr_Mean",
+   0.134
+  ],
+  [
+   "comp_dat_Mean",
+   0.132
+  ],
+  [
+   "mou_opkv_Mean",
+   0.128
+  ]
+ ],
+ "avg6_block_profile": {
+  "months": {
+   "block": 7.56,
+   "rest": 19.16
+  },
+  "eqpdays": {
+   "block": 183.89,
+   "rest": 398.01
+  },
+  "mou_Mean": {
+   "block": 622.7,
+   "rest": 510.42
+  },
+  "rev_Mean": {
+   "block": 62.03,
+   "rest": 58.62
+  },
+  "totcalls": {
+   "block": 1065.43,
+   "rest": 2930.08
+  },
+  "change_mou": {
+   "block": -10.98,
+   "rest": -14.02
+  },
+  "hnd_price": {
+   "block": 124.8,
+   "rest": 101.21
+  }
+ },
+ "block_x_tenure": {
+  "avg6 present": [
+   NaN,
+   0.475,
+   0.518,
+   0.496,
+   0.44
+  ],
+  "avg6 missing": [
+   0.384,
+   0.395,
+   0.633,
+   0.661,
+   0.143
+  ]
+ },
+ "block_months_le6_share": 0.456,
+ "mou_x_avg6_partial": {
+  "avg6 low": [
+   0.579,
+   0.512,
+   0.497,
+   0.48,
+   0.505,
+   0.614,
+   0.444,
+   0.7,
+   1.0,
+   1.0
+  ],
+  "avg6 mid": [
+   0.774,
+   0.648,
+   0.601,
+   0.517,
+   0.488,
+   0.47,
+   0.476,
+   0.457,
+   0.536,
+   0.588
+  ],
+  "avg6 high": [
+   0.784,
+   0.633,
+   0.745,
+   0.627,
+   0.619,
+   0.578,
+   0.506,
+   0.473,
+   0.471,
+   0.441
+  ]
+ },
+ "plateau": {
+  "(300, 350]": 0.61,
+  "(350, 400]": 0.573,
+  "(400, 450]": 0.531,
+  "(450, 500]": 0.523,
+  "(500, 550]": 0.542,
+  "(550, 600]": 0.536,
+  "(600, 650]": 0.533,
+  "(650, 700]": 0.547,
+  "(700, 750]": 0.543,
+  "(750, 800]": 0.562,
+  "(800, 850]": 0.572,
+  "(850, 900]": 0.589,
+  "(900, 950]": 0.598,
+  "(950, 1000]": 0.6,
+  "(1000, 1050]": 0.593,
+  "(1050, 1100]": 0.609,
+  "(1100, 1150]": 0.595,
+  "(1150, 1200]": 0.612,
+  "(1200, 1250]": 0.631,
+  "(1250, 1300]": 0.662,
+  "(1300, 1350]": 0.631
+ }
+}
