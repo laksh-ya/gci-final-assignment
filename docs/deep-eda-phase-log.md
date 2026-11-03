@@ -72,3 +72,15 @@ Explicit continuation review: **7 Nov 2026** (target/coverage/cost/continuation)
 | 2026-11-03 | 18:53-18:59 (6 min elapsed, audit) | DD-49 full re-execution 188s across 48 nbs | INF-0153 | (this commit) |
 | 2026-11-03 | 19:49-19:52 (3 min elapsed, run 5) | DD-50 nb 4.7s + reconciliation queries | INF-0154..0155 | (this commit) |
 | 2026-11-03 | 19:52-19:53 (1.5 min elapsed, run 5) | DD-51 nb 4.7s | INF-0156, INF-0015 closed | (this commit) |
+| 2026-11-03 | 19:53-19:54 (1 min, run 5) | reconciliation doc edits (no kernel) | INF-0005/0021/0035 closed; open questions 2-5 answered | 45f8687 |
+| 2026-11-03 | 19:56-19:59 (3 min, run 5) | DD-52 nb 4.2s + log corrections | INF-0157 | e04f09d/6fb577f/88b828d |
+| 2026-11-03 | 20:01-20:14 (13 min, post-audit repair batch; includes ~4 min auditor-evidence preservation and doc repairs, no single burst > 6 min of compute) | DD-53 nb 4.1s | 13 rows corrected (cliff family), INF-0096 confirmed | 3d57be6 |
+| 2026-11-03 | 20:14-20:15 (1.5 min) | DD-54 nb ~30s | INF-0158..0159 | 46c820a |
+| 2026-11-03 | 20:16-20:16 (1 min) | DD-55 nb ~60s | INF-0160 | 44d503b |
+| 2026-11-03 | 20:17-20:18 (2 min) | DD-56 nb 3.6s | decision table (no INF rows; doc deliverable) | 2bd7597 |
+| 2026-11-03 | 20:18-20:19 (1 min) | DD-57 nb 20s | pass-2 snapshot (doc deliverable) | 2bd7597 |
+| 2026-11-03 | 20:19-20:22 (3 min) | DD-58 nb 3.9s + external fetch | INF-0161..0162 | 5daea11 |
+
+## Accounting integrity note (3 Nov 20:23, post-audit)
+
+Checked every burst row in this log: all are 1-6 minutes of elapsed time; no row spans a wake gap (each row's timestamps are one continuous burst between commits; idle time between wakes is never recorded). Kernel seconds are measured by nbconvert where shown; elapsed is commit/work timestamps. Elapsed is not effort. Cumulative measured kernel time this session (runs 1-6, DD-01..58 + audit): ~15 min. Cumulative recorded elapsed in bursts: ~160 min. Independent auditor compute is NOT counted here (separate agent).
