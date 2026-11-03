@@ -286,6 +286,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Same base-dependence, third construction.** The overage gradient steepens at low revenue quintiles (revQ1 zero 0.545 to P4 0.594; revQ5 0.434 to 0.465). Worst cells: low-revenue + heavy overage, 0.59. The DD-16 pattern reproduces again.
 
+### DD-28 (3 Nov 2026) - entity integrity. Notebook: `notebooks/instinct-deep-dive-28.ipynb`
+
+**One customer per row, cleanly.** 100,000 unique Customer_IDs in both files; no multi-record customers; max 1 record per customer. No exact duplicate rows when Record + Client columns are considered jointly. 223 groups of rows share every Record feature and the churn label but differ in at least one Client attribute - coincidental collisions of rounded aggregates, not duplicated customers. All prior per-row analyses are customer-level analyses.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

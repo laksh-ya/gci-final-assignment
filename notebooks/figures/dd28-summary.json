@@ -1,0 +1,10 @@
+{
+ "record_rows": 100000,
+ "unique_record_ids": 100000,
+ "dup_record_rows": 0,
+ "multi_record_customers": 0,
+ "max_records_per_customer": 1,
+ "client_rows": 100000,
+ "dup_client_rows": 0,
+ "exact_dup_rows_minus_id": 523
+}
