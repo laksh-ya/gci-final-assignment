@@ -1,0 +1,47 @@
+{
+ "hnd_missing": 847,
+ "churn_hnd_missing": 0.3672,
+ "price_x_eb": {
+  "0-300": {
+   "cheap": 0.5061,
+   "mid": 0.4119,
+   "expensive": 0.3462
+  },
+  "300-400": {
+   "cheap": 0.6337,
+   "mid": 0.5954,
+   "expensive": 0.5694
+  },
+  "400+": {
+   "cheap": 0.5636,
+   "mid": 0.5074,
+   "expensive": 0.5375
+  }
+ },
+ "price_x_eb_n": {
+  "0-300": {
+   "cheap": 5001,
+   "mid": 17668,
+   "expensive": 16665
+  },
+  "300-400": {
+   "cheap": 4606,
+   "mid": 7726,
+   "expensive": 8455
+  },
+  "400+": {
+   "cheap": 23429,
+   "mid": 7600,
+   "expensive": 7883
+  }
+ },
+ "tercile_medians": {
+  "cheap": 29.98999023,
+  "mid": 99.98999023,
+  "expensive": 149.9899902
+ },
+ "refurb_price": {
+  "R_median": 59.98999023,
+  "N_median": 129.9899902
+ }
+}

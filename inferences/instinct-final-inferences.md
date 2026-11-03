@@ -386,6 +386,12 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **da_Mean is dead:** 48.8% zero, mild presence gap (0.484 vs 0.507), flat positive octiles.
 
+### DD-46 (3 Nov 2026) - handset economics. Notebook: `notebooks/instinct-deep-dive-46.ipynb`
+
+**Price is a level shifter, not a cliff moderator.** Cheap handsets ($30 median) churn more at every band (0.506/0.634/0.564 across 0-300/300-400/400+); expensive ($150) sit lower everywhere (0.346/0.569/0.538). The window jump is absolutely larger for expensive (+0.22) than cheap (+0.13) but from a much lower base.
+
+**Missing-flag directions now span both signs:** hnd_price missing (847 rows) churns 0.367 - protective-direction, like avg6-missing, opposite to change-missing and webcap-missing. Refurb handsets are cheaper (median $60 vs $130) - the DD-17 refurb pattern is partly price composition.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
