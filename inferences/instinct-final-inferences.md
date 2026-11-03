@@ -372,6 +372,10 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Segment marginals are weak (U 0.485, R 0.527, missing 0.516) but cliff amplitude is uniform: +0.18 to +0.22 from the 0-300 band to 300-400 in every segment. The equipment association does not belong to any social-segment composition; rural rows sit slightly hotter at every band.
 
+### DD-42 (3 Nov 2026) - crclscod anatomy. Notebook: `notebooks/instinct-deep-dive-42.ipynb`
+
+**The first character is the ordinal axis** (A 0.511, B 0.522, C 0.469, D 0.437, E 0.399, all n >= 4k). Within every spend quartile the level ordering survives with roughly parallel curves - credit class and spend look additive, not redundant. The INF-0044 tail extremes (D5 0.19, A2 0.62) hold direction but the rarest levels (ZF, S, V, TP) are n <= 6 and unquotable. Second character matters only through 'A' vs digits on modest n.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
