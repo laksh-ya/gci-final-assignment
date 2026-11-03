@@ -338,6 +338,27 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Zone-conditional pattern.** Revenue-adjustment share deciles: mildly elevated in the middle (0.52), then a sharp drop at the top (0.423 at ~25% of lifetime revenue adjusted). But the low-churn association is absent inside the double-flag zone (0.635 vs zone 0.630) and strong outside it (0.379 vs 0.488). Minutes-adjustment share is noisy/opposite. Composition of the high-adjustment group (high-value accounts with corrected bills?) not inspected - no mechanism claim. rev_Mean vs avgrev correlate 0.75: current-window and lifetime-average revenue are related but distinct.
 
+### avg6-missing block: exact reconciliation of DD-10 / DD-45 / DD-50 (DD-52)
+
+Exact joined-data counts, superset of all three dives' claims. All prior numbers reconcile:
+
+- Block n = 2,839; mean tenure 7.56 months (DD-10's ~7.6 correct), median 7.0.
+- Tenure split: months=6 n=1,295 (45.6%), months=7 n=1,298 (45.7%), months>=8 n=246 (8.7%).
+- Overall block churn 0.402 (DD-45 correct) = tenure-weighted mixture: 0.384 (mo 6) / 0.377 (mo 7) / 0.634 (mo 8+).
+- DD-10's '54% > 6 months' is exact (54.4% are months >= 7) but its implication was wrong: 45.7% of the block is months=7, where 26.1% of ALL month-7 rows are missing avg6 - so most of DD-10's 'established' share is the same window-pattern missingness, not an anomalous tail. The genuinely anomalous established tail is months>=8, only 8.7% of the block.
+- DD-10's 'mass at 4-7 months' was a histogram misread: minimum tenure in the data is 6; no rows below 6 exist. Corrected.
+- DD-10's high-churn tail is exact: months 12-48 in the block churn 0.658 (n=158); months 8+ churn 0.634 (n=246). DD-50's per-month 0.42-0.86 is the same tail by month.
+- Status of the window-rule explanation: the concentration (100% at month 6, 26% at month 7) is consistent with a 6-month-history requirement, but this is a hypothesis supported by the pattern - the course document gives no rule for avg6 window availability, so the mechanism is not proven. The older-tail subset additionally suggests a second, small population.
+
+Per-month (n >= 20):
+
+| months | n | churn |
+| --- | --- | --- |
+| 6 | 1295 | 0.3838 |
+| 7 | 1298 | 0.3767 |
+| 8 | 33 | 0.4242 |
+| 11 | 25 | 0.8000 |
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
@@ -413,7 +434,7 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
-2. ~~Are `avg6*` missingness and `months < 6` the same rows?~~ ANSWERED (DD-50): minimum tenure in the data is 6 months; avg6-missing is 100% at months=6 and 26% at months=7 (window-rule mechanical), with a small anomalous established tail (months 8+, high churn).
+2. ~~Are `avg6*` missingness and `months < 6` the same rows?~~ ANSWERED, hypothesis level (DD-50/DD-52): minimum tenure in the data is 6 months; avg6-missing is 100% at months=6 and 26% at months=7 - exactly where a 6-month-history requirement would concentrate it, though the doc specifies no such rule, so the mechanism is supported, not proven. A small anomalous established tail (months 8+, high churn) remains unexplained.
 3. ~~Is `crclscod` ordinal or nominal?~~ ANSWERED (DD-42): first character behaves ordinally (A 0.511 -> E 0.399), additive with spend; treat as ordinal-on-first-char with rare levels pooled.
 4. ~~The 99-spikes in call metrics: cap artifact or real?~~ ANSWERED (DD-51): refuted - counts at 99 match neighbors, maxima far exceed it; bin-width illusion.
 5. ~~Do new customers churn more?~~ ANSWERED (DD-45/DD-50): the avg6-missing block churns 0.402 on aggregate but that is window-rule missingness + tenure composition, not newness protection; is_new_customer remains a hypothesis with a high-churn established tail.
