@@ -21,10 +21,10 @@ Method: surface-similarity over log claim text (token Jaccard, stopwords removed
 Standing rows (status not corrected/weakened): 176 of 195.
 Sensitivity across thresholds: thr 0.5: 176 clusters (0 multi, largest 1); thr 0.4: 176 clusters (0 multi, largest 1); thr 0.3: 174 clusters (2 multi, largest 2); thr 0.25: 170 clusters (5 multi, largest 3).
 
-The ONLY detectable duplicate family in the full log is the 13-member equipment-cliff family - and all 13 are already marked corrected (superseded by DD-53); they are one claim restated across history, preserved as audit trail, not 13 claims. Among standing rows, surface-similarity detects no claim-level duplication down to Jaccard 0.25.
+The only duplicate family DETECTED BY THIS LEXICAL HEURISTIC in the full log is the 13-member equipment-cliff family - all 13 already marked corrected. Among standing rows, the heuristic detects no claim-level duplication down to Jaccard 0.25. Detection is not proof: token overlap cannot establish semantic distinctness, so 'only one duplicate family' and any distinct-claim count are unsupported by this method.
 
 Distinct-claim accounting (bounds, not verdicts):
 - Log rows: 195 (history, includes superseded).
 - Standing rows: 176 (superseded 19 removed by status).
 - Detected duplicate claims among standing rows by this diagnostic: 0 detected (method limit: token overlap cannot prove semantic distinctness; differently-worded duplicates would pass).
-- Best current estimate of distinct standing claims: ~176; toward any '1000 inferences' count this is the honest defensible number, not 195.
+- Standing rows: 176. Semantic distinctness is NOT established by the lexical heuristic - no count of 'unique validated inferences' toward the 1000 target is claimed from this analysis.

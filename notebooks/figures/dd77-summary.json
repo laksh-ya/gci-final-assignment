@@ -1,0 +1,26 @@
+{
+ "care_std_months_x_usage": {
+  "cells": 94,
+  "std_gap": -0.0204,
+  "raw_gap": -0.0496
+ },
+ "per_cell": {
+  "share_cells_care_lower": 0.691,
+  "worst_cell": 0.1078,
+  "best_cell": -0.1569
+ },
+ "care_bands_engaged": {
+  "size": {
+   "0": 18790,
+   "1": 8873,
+   "2": 4917,
+   "3+": 17262
+  },
+  "mean": {
+   "0": 0.4948,
+   "1": 0.478,
+   "2": 0.4598,
+   "3+": 0.4384
+  }
+ }
+}
