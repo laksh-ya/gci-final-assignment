@@ -316,6 +316,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **The signal lives in mass points, not gradients.** Zero-peak-usage rows churn 0.571 vs ~0.48 for any peak usage; zero-voice rows 0.565; rows with any completed data (13.4%) churn 0.460 vs 0.501. voice_share piles up at exactly 1.0, and its apparent within-decile gradient is tie-ordering noise - the honest reading is that absence of an entire usage mode is what associates with churn, echoing the DD-11 presence-flag factor.
 
+### DD-34 (3 Nov 2026) - incoming/outgoing balance and special call types. Notebook: `notebooks/instinct-deep-dive-34.ipynb`
+
+**Balance is flat; absence is the signal.** Received-share deciles sit at 0.48-0.50 across the full range - the secondary-SIM-via-balance hypothesis fails. Rows with no voice activity at all (n=8,070) churn 0.574. Every special-call-type presence flag shows the same engagement-confounded direction. Two column pairs are exact duplicates (owylis_vce_Mean = mouowylisv_Mean, iwylis pair) - redundancy worth recording for any feature selection.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
