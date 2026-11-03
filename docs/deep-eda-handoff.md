@@ -5,7 +5,7 @@ One-page state of the FA deep-EDA for the 7 Nov review gate. Everything below li
 ## Coverage (evidence-linked)
 - Methods checklist: **44/48 ticked, 4 open** - docs/eda-methods-checklist.md. Every tick carries a DD reference; verified by re-reading each line after the auditor's false-tick finding.
 - The 4 open items are all modeling-stage by construction (shortlisted-feature VIF, leakage temporal audit, split strategy, class-imbalance handling) and each line says so explicitly. They are not EDA gaps and not owner blockers; they activate when the report/modeling stage begins.
-- Deep dives: DD-01..64 (61 executable notebooks + 2 doc-only) + instinct-eda base = 257 notebooks. Reproducibility: DD-01..52 from prior audit; DD-53..63 audited today (11/11 clean-dir PASS from pristine HEAD; 11 JSON summaries exact match, 4 CSVs byte-match, 5 PNGs pixel-match) - docs/audit/repro-audit-dd53-63.md. DD-64 executed in-repo (audit extension for it pending next cycle).
+- Deep dives: DD-01..64 (61 executable notebooks + 2 doc-only) + instinct-eda base = 63 notebooks. Reproducibility: DD-01..52 from prior audit; DD-53..63 audited today (11/11 clean-dir PASS from pristine HEAD; 11 JSON summaries exact match, 4 CSVs byte-match, 5 PNGs pixel-match) - docs/audit/repro-audit-dd53-63.md. DD-64 executed in-repo (audit extension for it pending next cycle).
 - Independent auditor artifacts preserved: docs/audit/independent_recompute.py, recompute_output.txt, audit_report.md.
 
 ## Inference log counts (unique rows, inferences/instinct-inference-log.csv)
