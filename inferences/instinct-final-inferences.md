@@ -214,6 +214,14 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **The bill-shock U is a small-account phenomenon.** Revenue instability at low/mid revenue base: both tails bad (-50..-25%: 0.599 low-base, 0.587 mid; >+50%: 0.606 low-base). At high revenue base the curve is nearly flat (0.46-0.52). High-value accounts absorb bill swings; small accounts do not. One thin cell (rev low-base <-50%, n=10) excluded.
 
+### DD-17 (3 Nov 2026) - hardware attribute family. Notebook: `notebooks/instinct-deep-dive-17.ipynb`
+
+**Refurbished handsets skip the safe zone entirely.** Refurb churns higher than new in every pre-cliff band (0.476 vs 0.372 at 0-100d; 0.521 vs 0.350 at 200-300d) and the two converge after the cliff (~0.57-0.60). The low-churn pre-cliff dip belongs to new handsets only - descriptively, a refurbished handset is already in the risky regime from day one.
+
+**Device count marks stickiness.** phones 1 to 4+: 0.514 to 0.454; models 1 to 4+: 0.514 to 0.443. Multi-device households stay - same direction as the multi-subscriber findings.
+
+**Negative/odd:** new_cell flat (0.49 everywhere). hnd_webcap WC 0.563 vs WCMB 0.471. dualband T 0.422 vs Y 0.487 (adequate n both).
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
