@@ -320,6 +320,12 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Balance is flat; absence is the signal.** Received-share deciles sit at 0.48-0.50 across the full range - the secondary-SIM-via-balance hypothesis fails. Rows with no voice activity at all (n=8,070) churn 0.574. Every special-call-type presence flag shows the same engagement-confounded direction. Two column pairs are exact duplicates (owylis_vce_Mean = mouowylisv_Mean, iwylis pair) - redundancy worth recording for any feature selection.
 
+### DD-35 (3 Nov 2026) - CORRECTION and reactivation test. Notebook: `notebooks/instinct-deep-dive-35.ipynb`
+
+**Correction: avg3/avg6 columns exist in Client.csv** (avg3mou/avg3rev/avg3qty, avg6*, totcalls/totmou, adjrev/adjmou/adjqty). DD-31's claim that the dataset lacks them was wrong (I looked only in Record.csv).
+
+**The reactivation hypothesis fails.** Missing-change rows have near-normal avg3 bases (median 296 vs 358 present; only 44/891 have a missing-or-zero base). They sit far below their own 6-month base (current 198 vs avg6 342): real decliners whose change_* value is absent for an unknown pipeline reason. The broader bad-avg3-base set (n=1,761) also churns 0.752. The flag's cause is opaque but its signal is confirmed.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

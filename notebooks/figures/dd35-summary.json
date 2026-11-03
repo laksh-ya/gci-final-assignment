@@ -1,0 +1,56 @@
+{
+ "profile": {
+  "avg3mou": {
+   "missing_median": 296.0,
+   "present_median": 358.0,
+   "missing_zero_share": 0.0494,
+   "present_zero_share": 0.0173
+  },
+  "avg6mou": {
+   "missing_median": 342.0,
+   "present_median": 363.0,
+   "missing_zero_share": 0.0079,
+   "present_zero_share": 0.0072
+  },
+  "avg3rev": {
+   "missing_median": 40.0,
+   "present_median": 48.0,
+   "missing_zero_share": 0.0,
+   "present_zero_share": 0.0
+  },
+  "avg6rev": {
+   "missing_median": 49.0,
+   "present_median": 50.0,
+   "missing_zero_share": 0.0,
+   "present_zero_share": 0.0
+  },
+  "avg3qty": {
+   "missing_median": 108.0,
+   "present_median": 126.0,
+   "missing_zero_share": 0.0494,
+   "present_zero_share": 0.0182
+  },
+  "totcalls": {
+   "missing_median": 1835.0,
+   "present_median": 1822.0,
+   "missing_zero_share": 0.0,
+   "present_zero_share": 0.0002
+  },
+  "totmou": {
+   "missing_median": 4938.0,
+   "present_median": 5193.0,
+   "missing_zero_share": 0.0,
+   "present_zero_share": 0.0002
+  }
+ },
+ "overlap": {
+  "change_missing_n": 891,
+  "avg3_bad_n": 1761,
+  "both": 44
+ },
+ "churn_avg3_bad": 0.7524,
+ "missing_decline": {
+  "mou_now_median": 198.42,
+  "avg6mou_median": 342.0
+ }
+}
