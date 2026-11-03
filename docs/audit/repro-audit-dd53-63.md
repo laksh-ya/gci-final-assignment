@@ -23,3 +23,5 @@ Method: git archive HEAD -> /tmp/audit-dd clean dir; jupyter nbconvert --execute
 Result: 11/11 notebooks clean-dir reproducible; combined coverage DD-01..63 (prior audit covered 52).
 
 DD-64 extension (21:13 IST): clean-dir EXEC PASS; dd64-summary.json + dd64_normalization.csv BYTE-MATCH; dd64_experiments.png BYTE-MATCH. Combined coverage now DD-01..64 (all 63 tracked notebooks).
+
+Addendum (21:18 IST): after review-driven figure revisions, DD-60/61/64 re-executed and DD-65 added; clean-dir re-audit of DD-60/61/64/65: all PASS, all 7 regenerated artifacts (3 PNG + 4 JSON) BYTE-MATCH committed versions. Full coverage: DD-01..65, 64 tracked notebooks.
