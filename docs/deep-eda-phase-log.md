@@ -91,4 +91,9 @@ Checked every burst row in this log: all are 1-6 minutes of elapsed time; no row
 | DD-62 | 3 Nov 2026 | Ethnic + dualband standardized checks | Ethnic range = noise; dualband -0.037 modest; Z cell flagged for support check | INF-0165-0166 | figures/dd62-*.png |
 | DD-63 | 3 Nov 2026 | Ethnic-Z support + string hygiene + unit sanity | Z survives (-0.080, n=4,425); hygiene clean; eqpdays>31xmonths in 5.1% (DD-53 bound corrected to window-local); months range 6-61 | INF-0167-0169 | figures/dd63-summary.json |
 
+| DD-64 | 3 Nov 2026 | Candidate normalization/encoding/missingness experiments (information-loss measured, raw preserved) | complete-case rejected (73.3% row loss, -2.7pp bias); median+indicator 1.16% cells/0.116 corr shift; 171 one-hot dims; top-1% |z| mass 8.85%->6.10% winsorized | INF-0170-0172 | figures/dd64-*.png/csv/json |
 | DD-65 | 3 Nov 2026 | Temporal/leakage audit (descriptive part): window definitions + change_* recompute consistency + months floor + post-outcome name screen | change_rev strongly consistent (0.939); change_mou rank-consistent (0.863); avg6-missing window-rule supported; no post-outcome features; definitive temporal audit impossible on snapshot | INF-0175-0177 | figures/dd65-summary.json |
+
+## Accounting integrity note (3 Nov 21:21, evening)
+
+Evening bursts (20:25-21:20 IST, post-audit-close): DD-59..65 + review-driven figure corrections + clean-dir audits. Measured kernel ~2.5 min (nbconvert per-notebook 4-8s + re-executions + audit runs). Recorded elapsed in bursts ~25 min; idle time between wakes never counted. Day totals: measured kernel ~18 min; recorded elapsed bursts ~185 min (~3.1 h). 86 commits on 2026-11-03. Elapsed is not effort; pre-12:40 analysis excluded per standing rule.
