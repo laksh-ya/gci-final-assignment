@@ -380,6 +380,12 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Every new flag generalizes geographically.** Zone churn exceeds area base by +11-19pp in all 8 largest areas (LA 0.687 hottest). webcap-missing +5-10pp everywhere; inactive-subscriber +5-8pp everywhere. The change-missing flag is extreme (0.51-0.96) but per-area n is 37-188, and Southwest is the one area where it does not lift (0.514 vs base 0.510) - heterogeneity worth one line, not a refutation.
 
+### DD-45 (3 Nov 2026) - the two missing blocks + da_Mean. Notebook: `notebooks/instinct-deep-dive-45.ipynb`
+
+**Missing-data flags are not one phenomenon.** avg6-missing (2,839 rows; median tenure 7 months; 46% at <=6 months) churns 0.402 - directionally substantiating PROCESSED.md's is_new_customer hypothesis (recent customers rarely churn within 31-60 days of observation). change-missing-only (813 rows) churns 0.755; the 78-row intersection 0.821. Newness and broken-history are different rows with opposite signs.
+
+**da_Mean is dead:** 48.8% zero, mild presence gap (0.484 vs 0.507), flat positive octiles.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

@@ -15,7 +15,7 @@ User target (3 Nov 2026, 12:40 IST): "100 hours at least", "1000 inferences" - t
 |---|---|---|---|---|
 | 2026-11-03 | 12:40:17-12:52:48 (12.5 min elapsed active session) | pass-1 nb 57.7s + extension 59.1s + DD-01 nb 7.4s = 124s | INF-0001..0033 (33 rows) | 0a39802, 2a5c684, 032e74f, a726cb5, 07b510f, dbe2799, 65f0895 |
 
-Cumulative measured kernel execution: ~379 s. Cumulative elapsed active session: ~103 min. Inference rows: 146 (1 marked corrected; 145 unique standing rows) (plus 2 status corrections).
+Cumulative measured kernel execution: ~384 s. Cumulative elapsed active session: ~105 min. Inference rows: 148 (1 marked corrected; 147 unique standing rows) (plus 2 status corrections).
 
 Note: analysis of the FA dataset done BEFORE the 12:40 repo request (the checklist-run profile) is not counted in this phase at all.
 
@@ -64,3 +64,4 @@ Explicit continuation review: **7 Nov 2026** (target/coverage/cost/continuation)
 | 2026-11-03 | 17:51-17:52 (1.5 min elapsed, sustained batch, run 3) | DD-42 nb 4.9s | INF-0144 | (this commit) |
 | 2026-11-03 | 17:52-17:53 (1 min elapsed, sustained batch, run 3) | DD-43 docs consolidation (no kernel) | INF-0145 | (this commit) |
 | 2026-11-03 | 17:53-17:54 (1.5 min elapsed, sustained batch, run 3) | DD-44 nb 5.0s | INF-0146 | (this commit) |
+| 2026-11-03 | 18:48-18:49 (1.5 min elapsed, sustained batch, run 4) | DD-45 nb 4.6s | INF-0147..0148 | (this commit) |
