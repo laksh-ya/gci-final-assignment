@@ -519,6 +519,18 @@ The m11 peak persists within eqpdays<300 (m10 0.332 -> m11 0.646) - equipment co
 
 rev_Mean best reconciles as totmrc + ovrrev + roam (median ratio 0.978) - ovrrev already contains vceovr+datovr (adding them double-counts: 0.835). Identity imperfect (53% within 10%): unobserved components (taxes/fees) exist. Mean call duration 2.63 min median (sane). **Zero-usage rows (n=1,615) churn 0.798 vs 0.490** - median tenure 18 months, median revenue $17: dormancy is the strongest single-column observed conditional churn gap recorded (cross-sectional; dormancy likely intervenes on churn timing rather than preceding it cleanly).
 
+### DD-77 (3 Nov 2026) - care-contact selection probe (INF-0008). Notebook: `notebooks/instinct-deep-dive-77.ipynb`
+
+Care gap under (months x usage-quintile) common support (94 cells): standardized -0.020 vs raw -0.050 (59% composition, consistent with DD-61's 56%). Direction is not uniform: care-lower in 69% of cells, but cells range -0.157 to +0.108. Among engaged rows (mou >= median), care-intensity bands show a monotone observed gradient: 0 calls 0.495 -> 3+ calls 0.438. Selection cannot be eliminated cross-sectionally - these bound the engagement-composition share only; INF-0008 stays open.
+
+### DD-78 (3 Nov 2026) - association stability across exact months. Notebook: `notebooks/instinct-deep-dive-78.ipynb`
+
+**The overage-any gap is not uniform across the contract cycle (support-gated per-month contrasts, n>=200/arm):** +0.07..+0.09 at months 6-9, ~0 at months 10-12, drifting negative from month 26, reaching -0.07..-0.085 at months 32-36. **The eqpdays>=300 gap by month:** ~0 at m11, 0.03-0.10 at m12-21, rising to 0.15-0.24 at m24-36. Per-month observed contrasts, not curve-shape claims; both associations are tenure-regime-dependent, not constant columns-wide effects. Sampling caveat (INF-0192) applies to levels; within-month contrasts are less exposed to it (same-month arms share the month stratum).
+
+### DD-79 (3 Nov 2026) - dormancy deep-dive. Notebook: `notebooks/instinct-deep-dive-79.ipynb`
+
+Zero-usage churn is ~0.80 at EVERY tenure band (6-12: 0.799; 37+: 0.821) - the dormancy gap is not a tenure artifact. Zero-usage share is 0.5-2.4% across months (rises slowly with tenure). Overlap with other adverse flags is small (change-missing 6.3%, webcap-missing 20.8%, zone 15.4%, avg6-missing 4.5% of dormant rows) - dormancy is largely a distinct adverse condition; dormant + another flag churns 0.82-0.89 vs 0.79 dormant-only. Observed conditional; dormancy/churn timing cannot be separated cross-sectionally.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)

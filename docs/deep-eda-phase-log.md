@@ -116,3 +116,7 @@ Post-resume batch (21:26-21:29): DD-66..70, kernel ~25s total, elapsed ~3 min on
 | DD-75 | 3 Nov 2026 | month-10/11 anomaly probe | m11 peak persists within eqpdays<300; no compositional smoking gun; case-control magnitude caveat logged | INF-0191-0192 | figures/dd75-summary.json |
 | DD-76 | 3 Nov 2026 | accounting identities + zero-usage profile | rev = totmrc+ovrrev+roam (ovrrev contains vce/datovr); zero-usage churn 0.798 | INF-0193-0195 | figures/dd76-summary.json |
 | - | 3 Nov 2026 | Wording corrections per Main review (DD-66/67/69/70/71: diagnostic-scope, no-independence-proof, no-elimination, window-interpretation, support-qualified) | 5 log rows + final-inferences corrected in place | INF-0178/0179/0182/0185/0186 | (doc-only) |
+
+| DD-77 | 3 Nov 2026 | care selection probe (months x usage support) | -0.020 std; 69% cells care-lower; INF-0008 stays open | INF-0196 | figures/dd77-summary.json |
+| DD-78 | 3 Nov 2026 | association stability by exact month | overage gap +0.08 early -> -0.08 at m32-36; e300 gap 0 at m11 -> 0.15-0.24 at m24-36 | INF-0197 | figures/dd78-summary.json |
+| DD-79 | 3 Nov 2026 | dormancy deep-dive | ~0.80 at every tenure band; distinct from other flags | INF-0198 | figures/dd79-summary.json |
