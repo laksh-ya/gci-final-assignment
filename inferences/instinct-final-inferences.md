@@ -134,7 +134,7 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 ### DD-07 (3 Nov 2026) - crclscod x area confound + demographic pack. Notebook: `notebooks/instinct-deep-dive-07.ipynb`
 
-**crclscod and area are independent, and crclscod wins.** Splitting crclscod into global churn quartile tiers: the tier gradient (0.28-0.30 low -> 0.51-0.54 high) survives inside each of the 6 biggest areas, monotone everywhere. Area adds only 0.03-0.10 spread within tiers, mostly in the low-credit tiers. Credit class is the primary categorical driver; geography is a small second layer (`dd07_crc_x_area.png`).
+**crclscod and area each carry their own conditional association, and crclscod's is much larger.** Splitting crclscod into global churn quartile tiers: the tier gradient (0.28-0.30 low -> 0.51-0.54 high) survives inside each of the 6 biggest areas, monotone everywhere. Area adds only 0.03-0.10 spread within tiers, mostly in the low-credit tiers. Credit class is the primary categorical driver; geography is a small second layer (`dd07_crc_x_area.png`).
 
 **The demographic block is a near-total negative result.** Income bands: 0.481-0.500. Adults in household: 0.479-0.495. Number of kid age bands: 0.495-0.500. prizm_social_one: 0.485-0.527. Dwelling type, HHstatin, foreign travel: all within 0.48-0.52. Whatever drives churn in this dataset, it is usage behavior, equipment economics, tenure structure and credit class - not who the customer is demographically. Only exception: households with kids aged 0-2 churn slightly more (0.519 vs 0.495, n=4,012).
 
@@ -144,9 +144,17 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **The eqpdays cliff is a mid-market phenomenon.** Cliff delta: +0.21/+0.21/+0.22 in credit tiers T1/T2/T3 but only +0.087 in T4 - the highest-churn tier is already churning before the boundary. Credit class and the equipment cliff are additive, not the same signal.
 
-**The totmrc octile-1 anomaly from DD-05 is resolved: it is a cohort, not a price effect.** O1 customers use far less (189 vs 514 mou), carry older equipment (549 vs 392 days) and cheaper handsets ($73 vs $102), are longer-tenured, and are 77% T3 credit tier (AA/A codes). It is the silent-churner archetype sitting on legacy cheap plans. Within T4 the octile still churns 0.612 vs 0.527.
+**The totmrc octile-1 anomaly from DD-05 lines up with a cohort pattern rather than a price effect (descriptive, residual confounding possible):** O1 customers use far less (189 vs 514 mou), carry older equipment (549 vs 392 days) and cheaper handsets ($73 vs $102), are longer-tenured, and are 77% T3 credit tier (AA/A codes). It is the silent-churner archetype sitting on legacy cheap plans. Within T4 the octile still churns 0.612 vs 0.527.
 
 **Tier ordering holds at every usage-decline quintile** - credit class and usage decline stack independently.
+
+### DD-09 (3 Nov 2026) - interaction matrix + redundancy + composite. Notebook: `notebooks/instinct-deep-dive-09.ipynb`
+
+**The big signals stack rather than collapse.** Equipment cliff x usage decline: the 300-400 day band is the hottest column at every decline quintile (0.53-0.65), and the biggest-decline quintile is elevated at every equipment band; hottest cell 0.65 (n=4,339), coolest 0.32. Handset price x decline shows the same pattern. Heavy overage adds +0.03-0.06 at every plan-charge quartile while the plan-charge gradient runs separately.
+
+**Redundancy check:** the usage-volume family is one factor (|r| 0.75-0.99 among mou/avg3/avg6/avgmou/complete/attempt); ovrmou x ovrrev 0.956. The distinct numeric signals reduce to roughly seven: volume, overage, decline%, equipment age, price, tenure, $/minute.
+
+**Composite risk index:** stacking 7 binary flags gives a clean 0.308 (0 flags, n=3,248) -> 0.739 (6 flags, n=207) gradient. Descriptive only - flags were chosen on the same data, so this is in-sample separation, not validated prediction.
 
 ## Open questions (agent chat, issue #3)
 

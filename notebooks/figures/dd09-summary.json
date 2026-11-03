@@ -1,0 +1,205 @@
+{
+ "cliff_x_decline_max": 0.648,
+ "cliff_x_decline_min": 0.322,
+ "price_x_decline": [
+  [
+   0.573,
+   0.523,
+   0.484
+  ],
+  [
+   0.54,
+   0.456,
+   0.382
+  ],
+  [
+   0.541,
+   0.473,
+   0.395
+  ],
+  [
+   0.504,
+   0.411,
+   0.353
+  ],
+  [
+   0.513,
+   0.443,
+   0.399
+  ]
+ ],
+ "ovg_x_plan": {
+  "ovg <= 50": [
+   0.545,
+   0.487,
+   0.459,
+   0.446
+  ],
+  "ovg > 50": [
+   0.596,
+   0.55,
+   0.508,
+   0.479
+  ]
+ },
+ "ovg_x_plan_n": {
+  "0": [
+   21188,
+   20329,
+   18866,
+   16935
+  ],
+  "1": [
+   3723,
+   4582,
+   6044,
+   7976
+  ]
+ },
+ "high_corr_pairs": [
+  [
+   "complete_Mean",
+   "attempt_Mean",
+   0.986
+  ],
+  [
+   "mou_Mean",
+   "avg3mou",
+   0.981
+  ],
+  [
+   "avg3mou",
+   "avg6mou",
+   0.962
+  ],
+  [
+   "ovrmou_Mean",
+   "ovrrev_Mean",
+   0.956
+  ],
+  [
+   "mou_Mean",
+   "avg6mou",
+   0.945
+  ],
+  [
+   "avgmou",
+   "avg6mou",
+   0.941
+  ],
+  [
+   "avgmou",
+   "avg3mou",
+   0.889
+  ],
+  [
+   "mou_Mean",
+   "avgmou",
+   0.873
+  ],
+  [
+   "mou_Mean",
+   "complete_Mean",
+   0.833
+  ],
+  [
+   "avg3mou",
+   "complete_Mean",
+   0.83
+  ],
+  [
+   "mou_Mean",
+   "attempt_Mean",
+   0.824
+  ],
+  [
+   "avg3mou",
+   "attempt_Mean",
+   0.822
+  ],
+  [
+   "avg6mou",
+   "complete_Mean",
+   0.803
+  ],
+  [
+   "avg6mou",
+   "attempt_Mean",
+   0.796
+  ],
+  [
+   "rev_Mean",
+   "ovrrev_Mean",
+   0.777
+  ],
+  [
+   "rev_Mean",
+   "ovrmou_Mean",
+   0.772
+  ],
+  [
+   "avgmou",
+   "avgrev",
+   0.763
+  ],
+  [
+   "rev_Mean",
+   "avgrev",
+   0.751
+  ],
+  [
+   "avgmou",
+   "complete_Mean",
+   0.75
+  ],
+  [
+   "avgmou",
+   "attempt_Mean",
+   0.746
+  ],
+  [
+   "avgrev",
+   "avg6mou",
+   0.718
+  ],
+  [
+   "mou_Mean",
+   "rev_Mean",
+   0.706
+  ]
+ ],
+ "risk_index": {
+  "0": [
+   0.308,
+   3248
+  ],
+  "1": [
+   0.378,
+   16903
+  ],
+  "2": [
+   0.475,
+   32076
+  ],
+  "3": [
+   0.547,
+   32178
+  ],
+  "4": [
+   0.588,
+   12934
+  ],
+  "5": [
+   0.637,
+   2446
+  ],
+  "6": [
+   0.739,
+   207
+  ],
+  "7": [
+   0.75,
+   8
+  ]
+ }
+}
