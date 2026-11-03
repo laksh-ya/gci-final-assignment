@@ -356,6 +356,12 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Headline cells survive both treatments.** (a) Split-half replication: all 8 headline cells agree across random halves within 1.6pp (zone 0.623/0.639, change-missing 0.765/0.757, worst overage cell 0.607/0.599). (b) Extreme-multiplicity intervals (Bonferroni-style z=3.67 for ~500 searched cells): every headline cell remains disjoint from base [0.490, 0.501] - zone [0.615, 0.647], eqpdays band [0.579, 0.604], change-missing [0.705, 0.809], low-rev+heavy-overage [0.561, 0.644], any-data [0.444, 0.476], zero-voice [0.554, 0.594]. Stated limit: split-half measures sampling stability on one generative dataset; no temporal holdout is possible (no date column), so true out-of-time generalization remains untested.
 
+### DD-39 (3 Nov 2026) - new_cell and multi-handset accounts. Notebook: `notebooks/instinct-deep-dive-39.ipynb`
+
+**new_cell is a dead marker** (Y 0.490 vs N 0.497; same eqpdays medians; cliff present in both).
+
+**Multi-handset accounts change the shape of the equipment association.** Churn falls monotonically with handset count (1 phone 0.514, 4+ phones 0.42-0.44; models identical pattern), and the 300-350d cliff is dampened for phones >= 3 (peak 0.530 vs 0.618 for fewer). Descriptively: the equipment-window association concentrates in single/few-line accounts; multi-line households behave differently across the whole eqpdays range.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
