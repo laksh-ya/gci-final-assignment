@@ -76,7 +76,7 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 ## Master-checklist reconciliation (3 Nov, pass 1 + extension)
 
-**Checklist truth pass (3 Nov, post-audit): the old '41 of 47' count was stale. Reconciled against the actual checklist (48 items): 36 ticked with evidence pointers, 12 genuinely open.** Open items: per-column outlier fences/treatment, unit sanity, string hygiene, formal statistical tests, VIF, and the 7-item preprocessing-decision family (scaling/encoding/missing-strategy/outliers/leakage/split/class-imbalance). These 12 are the substantive gap queue, not oversights.
+**Checklist truth pass (3 Nov, post-audit): the old '41 of 47' count was stale. Reconciled against the actual checklist (48 items): 36 ticked with evidence pointers, 12 genuinely open.** (Updated 21:17 IST: now 45/48 ticked with evidence links after DD-60/61/62/63/64/65; the 3 remaining open items - shortlisted-feature VIF, split strategy, class-imbalance - are modeling-stage by construction. Leakage's descriptive part is DD-65.) Open items: per-column outlier fences/treatment, unit sanity, string hygiene, formal statistical tests, VIF, and the 7-item preprocessing-decision family (scaling/encoding/missing-strategy/outliers/leakage/split/class-imbalance). These 12 are the substantive gap queue, not oversights.
 6. Class-imbalance handling (decision - depends on calibration choice).
 
 ### DD-02 (3 Nov 2026) - the ~10-month boundary, robustness + source definitions. Notebook: `notebooks/instinct-deep-dive-02.ipynb`
@@ -429,7 +429,7 @@ All 23 object-dtype columns: level counts, churn per level, range across levels 
 
 Gap item. Per numeric column: IQR-fence exceedance share + trim-sensitivity of the DD-54 decile range (1%-trimmed range / full range; <0.7 = outlier-driven).
 
-**The screen headlines are NOT outlier-driven.** months, eqpdays, hnd_price, mou_Mean, totmrc_Mean all keep >= 0.7 of their range after trimming the outer 2% of values. Only two columns fail: actvsubs (ratio 0.006 - but that is a small-integer discreteness artifact: trimming deletes the distinct values, not outliers) and avg6qty (0.696, borderline). Heaviest genuine tails: change_rev (26% outside IQR fences - percent-change outliers are real and extreme), roam_Mean 19%, plcd_dat_Mean 15%, callwait 14%, cc_mou 14%, datovr 14%, change_mou 14%. Consequence for the decision table: change_*/roam/callwait need a winsorized VIEW for any fine-grained use, but their DD-54 ranges stand as-is; no screen conclusion flips on outlier grounds.
+**The screen headlines show LOW trim-sensitivity.** months, eqpdays, hnd_price, mou_Mean, totmrc_Mean all keep >= 0.7 of their decile churn-range after trimming the outer 2% of values (a sensitivity statement, not a proof about outlier causation in either direction). Only two columns are highly trim-sensitive: actvsubs (ratio 0.006 - a small-integer discreteness artifact: trimming deletes the distinct values, not outliers) and avg6qty (0.696, borderline). Heaviest genuine tails: change_rev (26% outside IQR fences - percent-change outliers are real and extreme), roam_Mean 19%, plcd_dat_Mean 15%, callwait 14%, cc_mou 14%, datovr 14%, change_mou 14%. Consequence for the decision table: change_*/roam/callwait need a winsorized VIEW for any fine-grained use, but their DD-54 ranges stand as-is; no screen conclusion flips on outlier grounds.
 
 ### DD-61 (3 Nov 2026) - joint descriptive standardization over common (months x eqpdays) support. Notebook: `notebooks/instinct-deep-dive-61.ipynb`
 
@@ -451,7 +451,7 @@ Gap item (direct standardization, no model). Grid: exact months 6-23 + 24+ poole
 
 ### DD-63 (3 Nov 2026) - ethnic-Z cell + string hygiene + unit sanity. Notebook: `notebooks/instinct-deep-dive-63.ipynb`
 
-**ethnic Z survives standardization.** n=4,425, churn 0.397 vs rest 0.500; within-grid standardized gap -0.080 over 35 cells (min Z cell n=46). A real protective-direction cell; the code's semantics are unresolved (do not narrate ethnicity; note it as a marker only).
+**ethnic Z survives standardization.** n=4,425, churn 0.397 vs rest 0.500; within-grid standardized gap -0.080 over 35 cells (min Z cell n=46). An observed protective-direction conditional association; the code's semantics are unresolved (do not narrate ethnicity; note it as a marker only).
 
 **String hygiene: clean.** No whitespace or case-collision issues in any object column; the only sentinel level is hnd_webcap 'UNKW' (235 rows), kept as explicit level. Checklist item closed.
 
@@ -466,6 +466,14 @@ Measures the DD-56 decision-table trade-offs instead of just recommending them. 
 **Encoding.** 21 categorical columns, 171 total one-hot dimensions - modest; no dimensionality problem at this scale. Between-level churn variance and frequency-encoding rank fidelity measured per column (dd64-summary.json) for whoever encodes later.
 
 **Normalization.** Median top-1% share of |z| mass: 8.85% raw vs 6.10% winsorized(p1/p99) across 100 numerics; worst columns in dd64_normalization.csv. Z-score is usable but outlier-dominated columns (change_*, avg6*) stay heavy-tailed after scaling - winsorized-z halves the dominance; both variants preserved as candidates, per the no-commit rule.
+
+### DD-65 (3 Nov 2026) - temporal/leakage audit, descriptive part. Notebook: `notebooks/instinct-deep-dive-65.ipynb`
+
+**Checked now (data-understanding).** (1) docx window definitions (DD-50 verbatim): churn = 31-60d after observation; avg3/avg6 = previous 3/6 months; change_* = percent vs prior-3-month average - by construction every feature window ends at or before observation. (2) Recompute consistency: change_rev vs 100*(rev_Mean-avg3rev)/avg3rev: spearman 0.939, median abs diff 1.8pp - strong consistency with the documented definition; change_mou vs 100*(mou_Mean-avg3mou)/avg3mou: spearman 0.863, pearson 0.11 (extreme percent outliers dominate pearson), median abs diff 68pp - rank-consistent, not exact (window alignment/rounding unknown). (3) months>=6 floor gives every row 6 months of history; avg6-missingness is 8.3% at months 6-12 vs 0.2-0.4% above 12 - consistent with the partial-window rule (supports DD-50/52 window hypothesis). (4) Post-outcome column-name screen: no feature named like an outcome (only the target 'churn' itself).
+
+**Not checkable from a snapshot.** The dataset has no row-level dates, so a definitive per-row temporal audit (did any feature actually postdate the observation?) cannot be run; definitional + recompute consistency is the ceiling for this data.
+
+**Remains modeling-stage.** Split-fitting leakage, target-encoding leakage, feature-selection leakage - all require the modeling stage.
 
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 

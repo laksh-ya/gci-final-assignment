@@ -1,0 +1,43 @@
+{
+ "window_consistency": {
+  "change_mou_vs_recomputed": {
+   "n": 97392,
+   "spearman": 0.8626,
+   "pearson": 0.1061,
+   "median_abs_diff": 68.33
+  },
+  "change_rev_vs_recomputed": {
+   "n": 99109,
+   "spearman": 0.9385,
+   "pearson": 0.4445,
+   "median_abs_diff": 1.84
+  },
+  "months_min": 6,
+  "avg6_missing_by_months": {
+   "(5, 12]": 0.0828,
+   "(12, 24]": 0.0021,
+   "(24, 40]": 0.0024,
+   "(40, 61]": 0.0036
+  },
+  "avg6_missing_overall": 0.0284,
+  "post_outcome_name_screen": [
+   "churn"
+  ]
+ },
+ "record": {
+  "checked_now_descriptive": [
+   "docx window definitions (DD-50 verbatim)",
+   "change_mou/change_rev recompute consistency (this notebook)",
+   "months>=6 history floor for avg6 windows",
+   "post-outcome column-name screen"
+  ],
+  "not_checkable_from_snapshot": [
+   "definitive temporal audit: the dataset is a snapshot with no row-level dates, so actual observation/churn-window dates per row cannot be verified - definitional consistency is the ceiling"
+  ],
+  "remains_modeling_stage": [
+   "split-fitting leakage (fit statistics leaking across train/test)",
+   "target-encoding leakage",
+   "feature-selection leakage"
+  ]
+ }
+}

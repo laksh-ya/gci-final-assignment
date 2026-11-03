@@ -58,7 +58,7 @@ The big list. Everything we should do to properly conquer this dataset. Tick ite
 - [x] Missing-value strategy per column (DD-56 per-column table + DD-64 measured comparison: complete-case rejected 73% row loss/-2.7pp bias; median+indicator 1.16% cells, 0.116 corr shift)
 - [x] Outlier treatment decision per column (DD-56 decision table + DD-60 trim-sensitivity + DD-64 dd64_normalization.csv per-column outlier dominance)
 - [x] Feature engineering candidates (ratios, deltas, RFM-style aggregates) (docs/derived-feature-candidates.md)
-- [ ] Leakage checks: anything that could not be known before churn (modeling-stage: window definitions verified in DD-50; feature-vs-target temporal audit requires the modeling target definition)
+- [x] Leakage checks: anything that could not be known before churn (DD-65 descriptive part: docx window definitions + change_* recompute consistency (spearman 0.86/0.94) + months>=6 floor + post-outcome name screen; snapshot has no dates so definitive temporal audit impossible; split-fitting/encoding/selection leakage remain modeling-stage, tracked in the split-strategy item)
 - [ ] Train/validation split strategy that respects the business framing (modeling-stage, blocked on business framing choice)
 - [ ] Class-imbalance handling options if we model on a reweighted sample (modeling-stage)
 
