@@ -84,3 +84,9 @@ Explicit continuation review: **7 Nov 2026** (target/coverage/cost/continuation)
 ## Accounting integrity note (3 Nov 20:23, post-audit)
 
 Checked every burst row in this log: all are 1-6 minutes of elapsed time; no row spans a wake gap (each row's timestamps are one continuous burst between commits; idle time between wakes is never recorded). Kernel seconds are measured by nbconvert where shown; elapsed is commit/work timestamps. Elapsed is not effort. Cumulative measured kernel time this session (runs 1-6, DD-01..58 + audit): ~15 min. Cumulative recorded elapsed in bursts: ~160 min. Independent auditor compute is NOT counted here (separate agent).
+
+| DD-59 | 3 Nov 2026 | Categorical screen (unified context): all object columns, level-frequency, churn-by-level, top-2 contrast | Screen range mostly small-level noise; no dominant categorical missed | INF-0157-0159 | figures/dd59-*.png, dd59_screen_cat.csv |
+| DD-60 | 3 Nov 2026 | Outlier trim-sensitivity: headline effects recomputed at p1/p99 and p0.5/p99.5 winsorization | Headline directions robust; change_rev heaviest tail; change_mou percent outliers flagged | INF-0160-0161 | figures/dd60-*.png, dd60_outlier_sensitivity.csv |
+| DD-61 | 3 Nov 2026 | Joint months x eqpdays standardization of headline effects (common support, no model) | Overage gradient strengthens 0.029->0.053 (was composition-suppressed); care/lowrev halve; subs_departed survives | INF-0162-0164 | figures/dd61-*.png, dd61-summary.json |
+| DD-62 | 3 Nov 2026 | Ethnic + dualband standardized checks | Ethnic range = noise; dualband -0.037 modest; Z cell flagged for support check | INF-0165-0166 | figures/dd62-*.png |
+| DD-63 | 3 Nov 2026 | Ethnic-Z support + string hygiene + unit sanity | Z survives (-0.080, n=4,425); hygiene clean; eqpdays>31xmonths in 5.1% (DD-53 bound corrected to window-local); months range 6-61 | INF-0167-0169 | figures/dd63-summary.json |
