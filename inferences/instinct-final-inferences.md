@@ -312,6 +312,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Negative/weak result, logged as such.** Raw presence flags look backwards (any drop 0.487 vs none 0.539) because zero-activity rows cannot record drops - an engagement confound. Proper rates (per attempt) give only a mild top-decile rise for drop_rate (0.488 to 0.545), flat block/unanswered rates, and a mild inverse completion-rate gradient (0.535 to 0.472). Inside the double-flag zone, drop_blk presence does not moderate (0.626 vs 0.649). Call quality is at most a second-order driver; do not build a quality narrative from this data.
 
+### DD-33 (3 Nov 2026) - peak/off-peak and voice/data mix. Notebook: `notebooks/instinct-deep-dive-33.ipynb`
+
+**The signal lives in mass points, not gradients.** Zero-peak-usage rows churn 0.571 vs ~0.48 for any peak usage; zero-voice rows 0.565; rows with any completed data (13.4%) churn 0.460 vs 0.501. voice_share piles up at exactly 1.0, and its apparent within-decile gradient is tie-ordering noise - the honest reading is that absence of an entire usage mode is what associates with churn, echoing the DD-11 presence-flag factor.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
