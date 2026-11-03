@@ -112,6 +112,16 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **Flat/negative results:** peak-voice share is flat vs churn (0.468-0.497); data share nearly flat; feature engagement is protective (call-waiting zero 0.514 vs heavy 0.463). Call completion mildly U-shaped (lowest-completion bin 0.571, n=2,237).
 
+### DD-05 (3 Nov 2026) - per-call rates (confound check) + revenue/bill structure. Notebook: `notebooks/instinct-deep-dive-05.ipynb`
+
+**The DD-04 inversion was a volume confound - and a small quality signal survives.** Per-attempt drop rates flatten the story to 0.465-0.531 across sextiles (n=15,307 each): only the top sextile lifts. Per-placed unanswered rates: 0.481-0.508. Network quality matters, but only at the top tail; most of the raw-count signal was usage volume.
+
+**Price-per-unit beats spend level as the churn axis.** Effective $/minute (rev_Mean/mou_Mean) is monotone: 0.445 (<$0.05/min) -> 0.555 (>$1/min), every bin n>=5,200. Meanwhile plan charge (totmrc) is non-monotone: octile 1 peaks at 0.569, the TOP octile is LOWEST at 0.427. Together: high-spend customers stay (commitment), customers paying a high price PER MINUTE leave (price sensitivity). These are different people.
+
+**Overage dose only matters at the extreme:** flat 0.465-0.495 from 0 to 50 minutes, lift to 0.522 only at 50+ (n=22,209) - refines DD-01's threshold-not-dose. **Bill instability both ways elevates churn:** change_rev biggest-drop decile 0.520, biggest-increase 0.513, stable mid 0.456-0.497.
+
+**Usage-decline replicated independently:** avg3mou/avg6mou < 0.6 -> churn 0.592 (n=5,545), monotone toward 0.476 at stability. change_mou's signal is not an artifact of its formula.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
