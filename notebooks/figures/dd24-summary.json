@@ -1,0 +1,85 @@
+{
+ "overage_family": {
+  "da_Mean": {
+   "zero_share": 0.484,
+   "churn_zero": 0.506,
+   "n_pos": 51232,
+   "pos_quartiles": [
+    0.492,
+    0.496,
+    0.471,
+    0.478
+   ]
+  },
+  "ovrmou_Mean": {
+   "zero_share": 0.426,
+   "churn_zero": 0.49,
+   "n_pos": 57040,
+   "pos_quartiles": [
+    0.473,
+    0.488,
+    0.507,
+    0.526
+   ]
+  },
+  "ovrrev_Mean": {
+   "zero_share": 0.426,
+   "churn_zero": 0.49,
+   "n_pos": 57091,
+   "pos_quartiles": [
+    0.474,
+    0.488,
+    0.506,
+    0.525
+   ]
+  },
+  "vceovr_Mean": {
+   "zero_share": 0.471,
+   "churn_zero": 0.486,
+   "n_pos": 52508,
+   "pos_quartiles": [
+    0.484,
+    0.492,
+    0.509,
+    0.528
+   ]
+  },
+  "roam_Mean": {
+   "zero_share": 0.686,
+   "churn_zero": 0.498,
+   "n_pos": 30993,
+   "pos_quartiles": [
+    0.474,
+    0.473,
+    0.487,
+    0.517
+   ]
+  }
+ },
+ "ovr_x_revdir": {
+  "rev down >10%|ovr=False": {
+   "churn": 0.515,
+   "n": 3193
+  },
+  "rev down >10%|ovr=True": {
+   "churn": 0.513,
+   "n": 17976
+  },
+  "flat|ovr=False": {
+   "churn": 0.486,
+   "n": 37476
+  },
+  "flat|ovr=True": {
+   "churn": 0.479,
+   "n": 25279
+  },
+  "rev up >10%|ovr=False": {
+   "churn": 0.486,
+   "n": 1559
+  },
+  "rev up >10%|ovr=True": {
+   "churn": 0.511,
+   "n": 13626
+  }
+ }
+}
