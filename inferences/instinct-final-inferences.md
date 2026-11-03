@@ -256,6 +256,14 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **The 300-day boundary step is geographically universal.** Every one of the 8 largest areas steps +19.7 to +24.4pp across the boundary (884-2,210 rows per cell). The association is not a regional network artifact.
 
+### DD-22 (3 Nov 2026) - lifetime totals vs current rates. Notebook: `notebooks/instinct-deep-dive-22.ipynb`
+
+**Decline-vs-baseline is the active ingredient, whatever the baseline window.** Current/lifetime, current/6-month and 3mo/6mo ratios all show the same curve: steep decline from the lowest decile (0.61-0.66 churn) to a flat ~0.45-0.48 plateau, mild uptick at the very top. The window choice changes strength, not shape.
+
+**Lifetime and 6-month baselines are partially distinct.** Corr 0.455; each modulates churn within the other's quintiles. Worst large cell: below both baselines (0.63, n=13,321). Best: at-or-above both (0.45-0.48).
+
+**Lifetime totals are inverted-U (observation).** Low totals churn 0.42-0.47, mid-high 0.52-0.53, top 0.46-0.47 - likely tenure composition; conditional check queued.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
