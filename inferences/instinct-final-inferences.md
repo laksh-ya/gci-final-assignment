@@ -334,6 +334,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Second large missing-data flag.** hnd_webcap missing (n=10,189) churns 0.592; web-capable (WCMB) 0.471 vs voice-only-ish WC 0.563. Credit class marginal: EA 0.410 vs AA 0.506 (consistent with DD-15's non-compositional result - this is the marginal association, not the zone explanation). Kids, marital, dwelling, vehicles: all within a few pp.
 
+### DD-37 (3 Nov 2026) - billing-adjustment axis. Notebook: `notebooks/instinct-deep-dive-37.ipynb`
+
+**Zone-conditional pattern.** Revenue-adjustment share deciles: mildly elevated in the middle (0.52), then a sharp drop at the top (0.423 at ~25% of lifetime revenue adjusted). But the low-churn association is absent inside the double-flag zone (0.635 vs zone 0.630) and strong outside it (0.379 vs 0.488). Minutes-adjustment share is noisy/opposite. Composition of the high-adjustment group (high-value accounts with corrected bills?) not inspected - no mechanism claim. rev_Mean vs avgrev correlate 0.75: current-window and lifetime-average revenue are related but distinct.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
