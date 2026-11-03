@@ -8,24 +8,24 @@ One-page state of the FA deep-EDA for the 7 Nov review gate. Everything below li
 - Deep dives: DD-01..65 = 65 labels; labels 43 and 49 are doc-only, so 63 numbered notebooks + base instinct-eda.ipynb = 64 notebooks total. Reproducibility: DD-01..52 prior audit; DD-53..64 clean-dir PASS (11 JSON exact, 4 CSV byte-match, 5 PNG pixel-match, DD-64 byte-match) - docs/audit/repro-audit-dd53-63.md; DD-65 and the DD-60/61/64 figure revisions audited in the same pass (see audit doc addendum).
 - Independent auditor artifacts preserved: docs/audit/independent_recompute.py, recompute_output.txt, audit_report.md.
 
-## Inference log reconciliation (one source: inferences/instinct-inference-log.csv, verified 21:13 IST)
+## Inference log reconciliation (one source: inferences/instinct-inference-log.csv, verified 21:19 IST)
 
 Denominator definitions (state which one a claim uses):
-- **Log rows = 174**: every INF entry ever written; audit history, includes superseded claims. IDs contiguous INF-0001..INF-0174, no duplicates, no gaps (computed).
-- **Standing rows = 155**: rows whose status is not corrected or weakened (174 - 19 superseded-as-stated).
-- **Currently asserted = 147** (status=current): 108 descriptive-finding + 22 observation + 12 negative-result + 1 hypothesis + 2 moderation + 2 correction-notice rows (class=corrected, status=current; they assert the correction itself).
+- **Log rows = 177**: every INF entry ever written; audit history, includes superseded claims. IDs contiguous INF-0001..INF-0177, no duplicates, no gaps (computed).
+- **Standing rows = 158**: rows whose status is not corrected or weakened (177 - 19 superseded-as-stated).
+- **Currently asserted = 150** (status=current): 110 descriptive-finding + 22 observation + 13 negative-result + 1 hypothesis + 2 moderation + 2 corrected = 150.
 
-Class (what kind of claim) and status (lifecycle) are independent dimensions; both sum to 174 exactly:
+Class (what kind of claim) and status (lifecycle) are independent dimensions; both sum to 177 exactly:
 
 | class | current | corrected | weakened | closed | open | hypothesis | row total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| descriptive-finding | 108 | 15 | 0 | 0 | 0 | 1 | 124 |
+| descriptive-finding | 110 | 15 | 0 | 0 | 0 | 1 | 126 |
 | observation | 22 | 0 | 0 | 0 | 0 | 0 | 22 |
-| negative-result | 12 | 3 | 0 | 1 | 0 | 0 | 16 |
+| negative-result | 13 | 3 | 0 | 1 | 0 | 0 | 17 |
 | hypothesis | 1 | 0 | 1 | 3 | 2 | 0 | 7 |
 | moderation | 2 | 0 | 0 | 0 | 0 | 1 | 3 |
-| corrected (notice rows) | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| column total | 147 | 18 | 1 | 4 | 2 | 2 | 174 |
+| corrected | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| column total | 150 | 18 | 1 | 4 | 2 | 2 | 177 |
 
 Supersession: 19 rows (18 corrected + 1 weakened) no longer stand as originally stated; each names its correcting dive. ID uniqueness establishes row identity only; it does NOT prove claim-level de-duplication (two rows could state the same claim under different IDs) - no claim-level duplicate audit has been run and none is claimed.
 
@@ -54,8 +54,8 @@ Supersession: 19 rows (18 corrected + 1 weakened) no longer stand as originally 
 ## Measured effort vs the 100h/1000-inference framing
 - Measured kernel time (nbconvert): ~15 min through DD-58 + ~1 min today (DD-59..64).
 - Recorded elapsed work bursts: ~165 min cumulative (commit-timestamp bursts, each <= 6 min, none spanning wake gaps; idle time never counted).
-- Unique inference rows: 174 log rows / 155 standing / 147 currently asserted (definitions above).
-- **Shortfall: the user's explicitly requested 100 hours / 1000-inference minimum is NOT fulfilled** - measured effort is ~3h elapsed work bursts (~16-17 min kernel compute) and 174 log rows. We do not reframe this as met. Our saturation judgment (ours, not the user's): the known descriptive question space is covered, so additional rows would be slicing for count rather than new understanding. Whether to accept descriptive-scope saturation, commission specific further questions, or require more hours regardless is the user's decision - flagged for the 7 Nov gate.
+- Unique inference rows: 177 log rows / 158 standing / 150 currently asserted (definitions above).
+- **Shortfall: the user's explicitly requested 100 hours / 1000-inference minimum is NOT fulfilled** - measured effort is ~3h elapsed work bursts (~16-17 min kernel compute) and 177 log rows. We do not reframe this as met. Our saturation judgment (ours, not the user's): the known descriptive question space is covered, so additional rows would be slicing for count rather than new understanding. Whether to accept descriptive-scope saturation, commission specific further questions, or require more hours regardless is the user's decision - flagged for the 7 Nov gate.
 
 ## Scope statement
 Descriptive scope is saturated by our judgment (not the user's) without modeling: every checklist item is either done-with-evidence (45/48) or explicitly modeling-stage (3/48). The remaining productive work is report synthesis (owner's stage) plus the parked owner decisions (business angle A/B/C, AI-use survey answers) which are NOT prerequisites for EDA completeness. If a reviewer finds a descriptive gap not covered here, it reopens the queue - the queue is closed only in the sense that no known descriptive item remains.
