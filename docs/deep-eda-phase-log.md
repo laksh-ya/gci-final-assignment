@@ -1,11 +1,24 @@
 # Deep-EDA phase log
 
-User target (3 Nov 2026): "100 hours at least", "1000 inferences" - tracked as ambition, never as a completion claim. Two separate clocks are kept:
+User target (3 Nov 2026, 12:40 IST): "100 hours at least", "1000 inferences" - tracked as ambition, never as a completion claim.
 
-- **Elapsed**: wall-clock between phase start and now.
-- **Actual work**: summed active analysis time per cycle (notebook runs + inspection + write-up). Wall-clock waiting is never counted.
+## Accounting rules (corrected 3 Nov 12:55 after review)
 
-| Cycle start (IST) | Investigation | Actual work (min) | New inferences | Commit |
+- **Measured durations only.** Kernel execution times and git/commit timestamps are real. Anything else is an estimate and is labeled as one.
+- **No human-equivalent minutes.** Agent active-session elapsed time is reported as elapsed, never as "effort hours".
+- **No overlapping time summed.** Parallel tool calls are not additive.
+- Earlier "~35 min / ~20 min actual work" entries were subjective estimates and have been replaced by the measured figures below. Kernel execution is the only hard floor; my reading/writing time between tool calls is real but not separately instrumented - disclosed, not counted.
+
+## Measured record
+
+| Date (IST) | Window (elapsed, from timestamps) | Measured kernel execution | New inferences | Commits |
 |---|---|---|---|---|
-| 2026-11-03 12:40 | EDA pass 1 + extension (inventory, tests, executed preprocessing) | ~35 | INF-0001..0022 | a726cb5, 07b510f |
-| 2026-11-03 12:51 | DD-01: confounds, subgroups, trend shapes (16 cells, executed, figures personally inspected) | ~20 | INF-0023..0033 | (this commit) |
+| 2026-11-03 | 12:40:17-12:52:48 (12.5 min elapsed active session) | pass-1 nb 57.7s + extension 59.1s + DD-01 nb 7.4s = 124s | INF-0001..0033 (33 rows) | 0a39802, 2a5c684, 032e74f, a726cb5, 07b510f, dbe2799, 65f0895 |
+
+Cumulative measured kernel execution: 124 s. Cumulative elapsed active session: 12.5 min. Inference rows: 33 (validated 18, hypothesis 5, negative-result 2, observation 8).
+
+Note: analysis of the FA dataset done BEFORE the 12:40 repo request (the checklist-run profile) is not counted in this phase at all.
+
+## Review gate
+
+Explicit continuation review: **7 Nov 2026** (target/coverage/cost/continuation), per Main - the phase does not run indefinitely on a subjective productivity judgment.
