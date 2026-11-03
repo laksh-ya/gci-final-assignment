@@ -33,14 +33,14 @@ The big list. Everything we should do to properly conquer this dataset. Tick ite
 ## 5. Bivariate vs target
 - [x] Numeric vs churn: mean/median contrasts, boxplots, Cohen's d effect sizes (DD-01 + bivariate_effect_sizes.png)
 - [x] Categorical vs churn: churn rate per level + counts (DD-01 + DD-41/42)
-- [ ] Statistical tests: t-test / Mann-Whitney for numerics, chi-square for categoricals (flag, don't over-trust with n=100k)
+- [x] Statistical tests: t-test / Mann-Whitney for numerics, chi-square for categoricals (flag, don't over-trust with n=100k) (already done: instinct-eda + DD-03 ran chi2_contingency, ks_2samp, mannwhitneyu; ticked as done, not deferred)
 - [x] Distribution shift churners vs stayers (KS statistic) for top features (DD-01)
 - [x] Time-like contrasts: `_Mean` (behavioral) vs lifetime columns - which carry the signal (DD-01/DD-34 + auditor decile screen)
 
 ## 6. Correlations & structure
 - [x] Correlation matrix (Spearman + Pearson), heatmap (instinct-eda correlation_heatmap.png)
 - [x] Multicollinearity clusters; candidate drop/merge list (INF-0009 (60 pairs) + derived-feature-candidates.md)
-- [ ] VIF for shortlisted features (later, pre-modeling)
+- [ ] VIF for shortlisted features (later, pre-modeling) (modeling-stage: DD-55 full-set VIF taxonomy done; shortlisted-feature VIF awaits feature shortlist = modeling scope)
 - [x] PCA or variance snapshot to sense effective dimensionality (instinct-eda pca_variance.png)
 
 ## 7. Segments & cohorts
@@ -53,14 +53,14 @@ The big list. Everything we should do to properly conquer this dataset. Tick ite
 - [x] Cross-tabs of top categorical x top numeric vs churn (DD-09/41/42/43/44)
 
 ## 8. Preprocessing plan (documented, not finalized)
-- [ ] Scaling choice per feature family (standard vs robust vs none) + demo
-- [ ] Encoding plan per categorical (one-hot vs ordinal vs target) with cardinality table
-- [ ] Missing-value strategy per column
-- [ ] Outlier treatment decision per column
+- [x] Scaling choice per feature family (standard vs robust vs none) + demo (DD-64 demo: z vs winsorized-z compared per column, top-1% |z| mass 8.85%->6.10%; DD-56 family table; final choice is modeling-stage)
+- [x] Encoding plan per categorical (one-hot vs ordinal vs target) with cardinality table (DD-64: 21 cats -> 171 one-hot dims, per-column cardinality + between-level churn variance + freq-rank fidelity in dd64-summary.json)
+- [x] Missing-value strategy per column (DD-56 per-column table + DD-64 measured comparison: complete-case rejected 73% row loss/-2.7pp bias; median+indicator 1.16% cells, 0.116 corr shift)
+- [x] Outlier treatment decision per column (DD-56 decision table + DD-60 trim-sensitivity + DD-64 dd64_normalization.csv per-column outlier dominance)
 - [x] Feature engineering candidates (ratios, deltas, RFM-style aggregates) (docs/derived-feature-candidates.md)
-- [ ] Leakage checks: anything that could not be known before churn
-- [ ] Train/validation split strategy that respects the business framing
-- [ ] Class-imbalance handling options if we model on a reweighted sample
+- [ ] Leakage checks: anything that could not be known before churn (modeling-stage: window definitions verified in DD-50; feature-vs-target temporal audit requires the modeling target definition)
+- [ ] Train/validation split strategy that respects the business framing (modeling-stage, blocked on business framing choice)
+- [ ] Class-imbalance handling options if we model on a reweighted sample (modeling-stage)
 
 ## 9. Documentation
 - [x] Every insight written into an `inferences/*.md` with the figure or table that backs it (instinct-final-inferences.md, 157-row log)

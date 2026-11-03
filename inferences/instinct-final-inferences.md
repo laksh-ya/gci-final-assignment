@@ -457,6 +457,16 @@ Gap item (direct standardization, no model). Grid: exact months 6-23 + 24+ poole
 
 **Unit sanity: mostly sane, two findings.** rev_Mean 58.7 > totmrc_Mean 46.2 (consistent with overage/extras on top of recurring charge); mou_Mean mean 514 min, p99 2,422 (sane); months range is 6-61 (not 6-60 - decision table corrected); change_mou spans -3,875% to +31,219% (division-by-small-base outliers - supports the winsorized-view decision); hnd_price $9.99-$499.99 (sane dollars). Finding: 5.1% of rows have eqpdays > 31 x months - handsets older than their account exist, so 'equipment age bounded by tenure' is window-local only (DD-53 wording corrected in both places).
 
+### DD-64 (3 Nov 2026) - candidate normalization/encoding/missingness experiments. Notebook: `notebooks/instinct-deep-dive-64.ipynb`
+
+Measures the DD-56 decision-table trade-offs instead of just recommending them. Raw CSVs untouched; all experiments in-memory on processed_churn_v2.
+
+**Missingness (44 NA-carrying columns).** Complete-case analysis loses 73.3% of rows and biases churn -2.7pp - decisively rejected. Median+indicator (numerics) / explicit '<MISS>' level (categoricals) imputes only 1.16% of all cells; max column mean shift 4.16 (avg6mou, consistent with the avg6-window-missingness structure); correlation-matrix Frobenius shift 0.116 over the top-20-variance numerics - small. This supports the DD-56 keep-missingness-informative decision with measured cost.
+
+**Encoding.** 21 categorical columns, 171 total one-hot dimensions - modest; no dimensionality problem at this scale. Between-level churn variance and frequency-encoding rank fidelity measured per column (dd64-summary.json) for whoever encodes later.
+
+**Normalization.** Median top-1% share of |z| mass: 8.85% raw vs 6.10% winsorized(p1/p99) across 100 numerics; worst columns in dd64_normalization.csv. Z-score is usable but outlier-dominated columns (change_*, avg6*) stay heavy-tailed after scaling - winsorized-z halves the dominance; both variants preserved as candidates, per the no-commit rule.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
