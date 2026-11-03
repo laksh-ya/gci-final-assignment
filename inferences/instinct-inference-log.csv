@@ -1,0 +1,23 @@
+id,date,type,status,inference,evidence
+INF-0001,2026-11-03,validated-finding,current,"Join is a perfect 1:1: Customer_ID unique in both files, 100000 matched rows, 0 orphans either side",notebook sec 2
+INF-0002,2026-11-03,validated-finding,current,"churn prevalence in this sample is 0.4956; constructed/balanced sample suspected, market calibration needed for impact sizing",notebook sec 5 + target_balance.png
+INF-0003,2026-11-03,validated-finding,current,"eqpdays has the largest univariate association with churn (Cohen d 0.227, KS 0.164)",notebook sec 6 + bivariate_effect_sizes.png
+INF-0004,2026-11-03,validated-finding,current,"churn rate is monotone in handset age: 0.418 (<=0.5y) to 0.579 (2y+)",seg_eqpdays.png
+INF-0005,2026-11-03,hypothesis,open,"eqpdays effect may be confounded by tenure/plan vintage/price - must survive inside tenure bands to count as independent",deep-dive-01
+INF-0006,2026-11-03,validated-finding,current,"hnd_price negatively associated with churn (d -0.207): churners paid less for handsets",notebook sec 6
+INF-0007,2026-11-03,validated-finding,current,"churners contact customer care LESS (0 calls 0.518 -> 10+ 0.429): silent-churner pattern",seg_custcare.png
+INF-0008,2026-11-03,hypothesis,open,"inverse care-call pattern could be self-selection (engaged callers get retained) rather than silence-driven churn",deep-dive queue
+INF-0009,2026-11-03,validated-finding,current,"revenue deciles nearly flat vs churn (0.47-0.54): not primarily a price-tier story",seg_revenue_deciles.png
+INF-0010,2026-11-03,validated-finding,current,"tenure curve is flat-ish (0.44-0.52): no strong loyalty effect",seg_tenure.png
+INF-0011,2026-11-03,validated-finding,current,"biggest usage-drop quartile churns 0.534 vs growth quartile 0.465: real but moderate usage-decline signal",seg_usage_change.png
+INF-0012,2026-11-03,negative-result,corrected,"earlier quick-profile claim 'change_mou is the strongest signal' is NOT supported by standardized analysis (high variance, small d); corrected 3 Nov",notebook sec 6 vs pre-repo profile
+INF-0013,2026-11-03,validated-finding,current,"missingness concentrated in Client demographics (numbcars 49%, dwllsize 38%, HHstatin 38%, ownrent 34%); avg6* block 2.84% = new customers",missingness.png
+INF-0014,2026-11-03,validated-finding,current,"133 impossible negative eqpdays values exist (data error); rev_Mean 5, totmrc_Mean 23 negatives",notebook sec 9
+INF-0015,2026-11-03,observation,open,"~0.1-0.4% of rows sit exactly at 99 in call metrics (attempt/complete/comp_vce/peak_vce/avg3/avg6) - cap artifact suspected, untreated",notebook sec 10c
+INF-0016,2026-11-03,validated-finding,current,"60 feature pairs at |Spearman|>=0.9; avg3/avg6 aggregates near-copy _Mean lifetime versions",correlation_heatmap.png
+INF-0017,2026-11-03,validated-finding,current,"extreme zero-inflation in dat/sms feature tail (>90% zeros): converted to binary *_used flags in processed snapshot",notebook sec 10d
+INF-0018,2026-11-03,validated-finding,current,"19 of 95 numeric PCA components cover 80% variance - heavy redundancy",pca_variance.png
+INF-0019,2026-11-03,validated-finding,current,"all 21 Client categoricals are weak vs churn individually (Cramer V <= 0.081; strongest crclscod)",notebook sec 10b
+INF-0020,2026-11-03,observation,current,"heavy-missing demographic numerics (lor, adults, income, numbcars) imputed with median + was_missing flags in processed snapshot",notebook sec 10d
+INF-0021,2026-11-03,hypothesis,open,"new customers (is_new_customer) may churn differently - the 2.84% block needs its own churn rate",deep-dive-01
+INF-0022,2026-11-03,observation,current,"processed snapshot saved to data/processed_churn.csv.gz (100000 x 192): imputed, encoded, robust-scaled",notebook sec 10d
