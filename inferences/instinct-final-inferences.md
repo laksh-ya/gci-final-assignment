@@ -392,6 +392,10 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Missing-flag directions now span both signs:** hnd_price missing (847 rows) churns 0.367 - protective-direction, like avg6-missing, opposite to change-missing and webcap-missing. Refurb handsets are cheaper (median $60 vs $130) - the DD-17 refurb pattern is partly price composition.
 
+### DD-47 (3 Nov 2026) - missingness score. Notebook: `notebooks/instinct-deep-dive-47.ipynb`
+
+**Four nearly-disjoint pipeline holes, non-additive.** Max pairwise co-occurrence 0.16%. Protective-direction flags (avg6, hnd_price) lower churn only when no adverse flag is present (0.486 to 0.379); alongside an adverse flag the lift stands (0.603 to 0.708, thin n). Adverse count: 0.486 to 0.603 to 0.632. Rows with both signs (n=160) churn 0.700. Adverse dominates protective when they collide.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
