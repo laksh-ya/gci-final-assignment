@@ -208,6 +208,12 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **EA is the exception class.** EA churns low in every zone (0.357 pre-cliff, 0.548 even inside the double-cliff zone where every other class sits 0.60-0.69). The only class that materially resists the cliff.
 
+### DD-16 (3 Nov 2026) - percent change conditional on the base. Notebook: `notebooks/instinct-deep-dive-16.ipynb`
+
+**Usage declines hurt most from a small base.** A <-50% mou drop churns 0.582 at the low avg6 tercile vs 0.502 at the high tercile; every decline band sits ~5pp hotter at low base. Usage growth mildly lowers churn at every base (0.43-0.50).
+
+**The bill-shock U is a small-account phenomenon.** Revenue instability at low/mid revenue base: both tails bad (-50..-25%: 0.599 low-base, 0.587 mid; >+50%: 0.606 low-base). At high revenue base the curve is nearly flat (0.46-0.52). High-value accounts absorb bill swings; small accounts do not. One thin cell (rev low-base <-50%, n=10) excluded.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
