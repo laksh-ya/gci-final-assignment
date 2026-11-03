@@ -272,6 +272,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Overage amount is a monotone churn gradient.** Unlike the zero-inflated event columns, overage columns are populated for ~55% of rows and the positive quartiles rise with amount: ovrmou 0.473 to 0.526, ovrrev 0.474 to 0.525, vceovr 0.484 to 0.528, roam 0.474 to 0.517 (7.7-14.3k rows per quartile). Descriptively consistent with bill pressure; the direction matches the bill-instability finding through a second, independent construction. da_Mean near-flat.
 
+### DD-25 (3 Nov 2026) - closing the column census. Notebook: `notebooks/instinct-deep-dive-25.ipynb`
+
+**Every column in both files has now been examined at least once.** The last 12 replicate the DD-11 presence pattern: voice-detail zero buckets churn 0.538-0.580, positive quartiles descend shallowly to 0.45-0.48. recv_sms and callfwdv are dead (99%+ zero). mou_cdat positives churn lower (0.452-0.466 vs 0.501) - active data users stickier, same direction as the engagement findings.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

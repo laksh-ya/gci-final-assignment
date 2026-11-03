@@ -1,0 +1,136 @@
+{
+ "last12": {
+  "blck_vce_Mean": {
+   "zero_share": 0.279,
+   "churn_zero": 0.518,
+   "n_pos": 72084,
+   "pos_quartiles": [
+    0.504,
+    0.486,
+    0.478,
+    0.48
+   ]
+  },
+  "unan_vce_Mean": {
+   "zero_share": 0.102,
+   "churn_zero": 0.569,
+   "n_pos": 89823,
+   "pos_quartiles": [
+    0.504,
+    0.493,
+    0.485,
+    0.468
+   ]
+  },
+  "recv_vce_Mean": {
+   "zero_share": 0.117,
+   "churn_zero": 0.554,
+   "n_pos": 88324,
+   "pos_quartiles": [
+    0.505,
+    0.494,
+    0.485,
+    0.467
+   ]
+  },
+  "recv_sms_Mean": {
+   "zero_share": 0.991,
+   "churn_zero": 0.496,
+   "n_pos": 872,
+   "pos_quartiles": [
+    0.468,
+    0.482,
+    0.394,
+    0.523
+   ]
+  },
+  "comp_vce_Mean": {
+   "zero_share": 0.084,
+   "churn_zero": 0.579,
+   "n_pos": 91587,
+   "pos_quartiles": [
+    0.515,
+    0.497,
+    0.481,
+    0.459
+   ]
+  },
+  "mou_cvce_Mean": {
+   "zero_share": 0.084,
+   "churn_zero": 0.579,
+   "n_pos": 91586,
+   "pos_quartiles": [
+    0.529,
+    0.492,
+    0.477,
+    0.454
+   ]
+  },
+  "mou_cdat_Mean": {
+   "zero_share": 0.866,
+   "churn_zero": 0.501,
+   "n_pos": 13393,
+   "pos_quartiles": [
+    0.466,
+    0.457,
+    0.466,
+    0.452
+   ]
+  },
+  "mouiwylisv_Mean": {
+   "zero_share": 0.305,
+   "churn_zero": 0.538,
+   "n_pos": 69539,
+   "pos_quartiles": [
+    0.5,
+    0.483,
+    0.471,
+    0.455
+   ]
+  },
+  "peak_vce_Mean": {
+   "zero_share": 0.087,
+   "churn_zero": 0.58,
+   "n_pos": 91327,
+   "pos_quartiles": [
+    0.513,
+    0.49,
+    0.486,
+    0.462
+   ]
+  },
+  "mou_peav_Mean": {
+   "zero_share": 0.087,
+   "churn_zero": 0.58,
+   "n_pos": 91326,
+   "pos_quartiles": [
+    0.519,
+    0.486,
+    0.481,
+    0.464
+   ]
+  },
+  "callfwdv_Mean": {
+   "zero_share": 0.996,
+   "churn_zero": 0.496,
+   "n_pos": 433,
+   "pos_quartiles": [
+    0.477,
+    0.444,
+    0.426,
+    0.426
+   ]
+  },
+  "callwait_Mean": {
+   "zero_share": 0.497,
+   "churn_zero": 0.514,
+   "n_pos": 50309,
+   "pos_quartiles": [
+    0.492,
+    0.491,
+    0.465,
+    0.461
+   ]
+  }
+ }
+}
