@@ -15,10 +15,11 @@ User target (3 Nov 2026, 12:40 IST): "100 hours at least", "1000 inferences" - t
 |---|---|---|---|---|
 | 2026-11-03 | 12:40:17-12:52:48 (12.5 min elapsed active session) | pass-1 nb 57.7s + extension 59.1s + DD-01 nb 7.4s = 124s | INF-0001..0033 (33 rows) | 0a39802, 2a5c684, 032e74f, a726cb5, 07b510f, dbe2799, 65f0895 |
 
-Cumulative measured kernel execution: 124 s. Cumulative elapsed active session: 12.5 min. Inference rows: 33 (validated 18, hypothesis 5, negative-result 2, observation 8).
+Cumulative measured kernel execution: 130 s. Cumulative elapsed active session: ~15 min. Inference rows: 35 (plus 2 status corrections).
 
 Note: analysis of the FA dataset done BEFORE the 12:40 repo request (the checklist-run profile) is not counted in this phase at all.
 
 ## Review gate
 
 Explicit continuation review: **7 Nov 2026** (target/coverage/cost/continuation), per Main - the phase does not run indefinitely on a subjective productivity judgment.
+| 2026-11-03 | 13:24-13:26 (2.5 min elapsed) | DD-02 nb 5.9s | INF-0034..0043 + 2 status corrections | (this commit) |

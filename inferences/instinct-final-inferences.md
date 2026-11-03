@@ -82,9 +82,19 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 5. Train/validation split strategy (decision - needs temporal story resolved).
 6. Class-imbalance handling (decision - depends on calibration choice).
 
+### DD-02 (3 Nov 2026) - the ~10-month boundary, robustness + source definitions. Notebook: `notebooks/instinct-deep-dive-02.ipynb`
+
+**Source definitions recovered (course overview docx).** `churn` = "instance of churn between 31-60 days after observation date" - the label sits 1-2 months AFTER the feature snapshot, which substantially answers open question 1 (features precede the label; the doc itself flags residual ambiguity as intended). `change_mou` is a PERCENTAGE vs the prior 3-month average (DD-01's axis reads as %). `crclscod` has no stated ordering - nominal. No contract/upgrade-eligibility field exists anywhere in the doc.
+
+**The eqpdays cliff is real and sharp.** Fixed 30-day windows: (270,300] -> (300,330] jumps +0.23 (n 4,907 / 7,423 - tight CIs, `dd02_eqpdays_30d.png`). 10-day zoom localizes the step at exactly 300 (`dd02_eqpdays_cliff_zoom.png`). Stable across quantile binning q=10/20/40 (`dd02_eqpdays_bin_sensitivity.png`). Not a binning artifact. Top values cluster at 306-334 (no exact-300 mass point - not a cap artifact).
+
+**Tenure has the SAME boundary - and my pass-1 "flat tenure" claim was wrong.** At 1-month resolution (`dd02_months_1mo.png`): churn declines through months 5-9 (to 0.28-0.34), then CLIFFS +0.249 at month 10->11 (0.40 -> 0.64), then drifts down. INF-0010 corrected: the 6-band view averaged this structure away. Coincident boundaries - eqpdays 300 days ~ 9.9 months, tenure 10-11 months - point at ONE underlying mechanism: either a real ~10-month contract/installment boundary or a dataset-construction stratum. The doc offers no eligibility field, so the mechanism is UNRESOLVED (INF-0040). No upgrade-eligibility claim is made.
+
+**Construction check clean:** handset older than service in only 5.15% of rows, churn 0.478 vs 0.497 - no anomaly (`dd02_eqpdays_vs_service.png`).
+
 ## Open questions (agent chat, issue #3)
 
-1. What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it? (leakage-critical)
+1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
 2. Are `avg6*` missingness and `months < 6` the same rows? (partially answered: is_new_customer flag; verify against `months`)
 3. Is `crclscod` ordinal or nominal?
 4. The 99-spikes in call metrics: cap artifact or real?

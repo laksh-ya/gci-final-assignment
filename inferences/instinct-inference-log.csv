@@ -2,29 +2,29 @@ id,date,type,status,inference,evidence
 INF-0001,2026-11-03,validated-finding,current,"Join is a perfect 1:1: Customer_ID unique in both files, 100000 matched rows, 0 orphans either side",notebook sec 2
 INF-0002,2026-11-03,validated-finding,current,"churn prevalence in this sample is 0.4956; constructed/balanced sample suspected, market calibration needed for impact sizing",notebook sec 5 + target_balance.png
 INF-0003,2026-11-03,validated-finding,current,"eqpdays has the largest univariate association with churn (Cohen d 0.227, KS 0.164)",notebook sec 6 + bivariate_effect_sizes.png
-INF-0004,2026-11-03,validated-finding,current,"churn rate is monotone in handset age: 0.418 (<=0.5y) to 0.579 (2y+)",seg_eqpdays.png
-INF-0005,2026-11-03,hypothesis,open,"eqpdays effect may be confounded by tenure/plan vintage/price - must survive inside tenure bands to count as independent",deep-dive-01
-INF-0006,2026-11-03,validated-finding,current,"hnd_price negatively associated with churn (d -0.207): churners paid less for handsets",notebook sec 6
-INF-0007,2026-11-03,validated-finding,current,"churners contact customer care LESS (0 calls 0.518 -> 10+ 0.429): silent-churner pattern",seg_custcare.png
-INF-0008,2026-11-03,hypothesis,open,"inverse care-call pattern could be self-selection (engaged callers get retained) rather than silence-driven churn",deep-dive queue
-INF-0009,2026-11-03,validated-finding,current,"revenue deciles nearly flat vs churn (0.47-0.54): not primarily a price-tier story",seg_revenue_deciles.png
-INF-0010,2026-11-03,validated-finding,current,"tenure curve is flat-ish (0.44-0.52): no strong loyalty effect",seg_tenure.png
-INF-0011,2026-11-03,validated-finding,current,"biggest usage-drop quartile churns 0.534 vs growth quartile 0.465: real but moderate usage-decline signal",seg_usage_change.png
+INF-0004,2026-11-03,validated-finding,current,churn rate is monotone in handset age: 0.418 (<=0.5y) to 0.579 (2y+),seg_eqpdays.png
+INF-0005,2026-11-03,hypothesis,open,eqpdays effect may be confounded by tenure/plan vintage/price - must survive inside tenure bands to count as independent,deep-dive-01
+INF-0006,2026-11-03,validated-finding,current,hnd_price negatively associated with churn (d -0.207): churners paid less for handsets,notebook sec 6
+INF-0007,2026-11-03,validated-finding,current,churners contact customer care LESS (0 calls 0.518 -> 10+ 0.429): silent-churner pattern,seg_custcare.png
+INF-0008,2026-11-03,hypothesis,open,inverse care-call pattern could be self-selection (engaged callers get retained) rather than silence-driven churn,deep-dive queue
+INF-0009,2026-11-03,validated-finding,current,revenue deciles nearly flat vs churn (0.47-0.54): not primarily a price-tier story,seg_revenue_deciles.png
+INF-0010,2026-11-03,validated-finding,corrected,tenure curve is flat-ish (0.44-0.52): no strong loyalty effect,seg_tenure.png
+INF-0011,2026-11-03,validated-finding,current,biggest usage-drop quartile churns 0.534 vs growth quartile 0.465: real but moderate usage-decline signal,seg_usage_change.png
 INF-0012,2026-11-03,negative-result,corrected,"earlier quick-profile claim 'change_mou is the strongest signal' is NOT supported by standardized analysis (high variance, small d); corrected 3 Nov",notebook sec 6 vs pre-repo profile
 INF-0013,2026-11-03,validated-finding,current,"missingness concentrated in Client demographics (numbcars 49%, dwllsize 38%, HHstatin 38%, ownrent 34%); avg6* block 2.84% = new customers",missingness.png
 INF-0014,2026-11-03,validated-finding,current,"133 impossible negative eqpdays values exist (data error); rev_Mean 5, totmrc_Mean 23 negatives",notebook sec 9
 INF-0015,2026-11-03,observation,open,"~0.1-0.4% of rows sit exactly at 99 in call metrics (attempt/complete/comp_vce/peak_vce/avg3/avg6) - cap artifact suspected, untreated",notebook sec 10c
-INF-0016,2026-11-03,validated-finding,current,"60 feature pairs at |Spearman|>=0.9; avg3/avg6 aggregates near-copy _Mean lifetime versions",correlation_heatmap.png
-INF-0017,2026-11-03,validated-finding,current,"extreme zero-inflation in dat/sms feature tail (>90% zeros): converted to binary *_used flags in processed snapshot",notebook sec 10d
-INF-0018,2026-11-03,validated-finding,current,"19 of 95 numeric PCA components cover 80% variance - heavy redundancy",pca_variance.png
-INF-0019,2026-11-03,validated-finding,current,"all 21 Client categoricals are weak vs churn individually (Cramer V <= 0.081; strongest crclscod)",notebook sec 10b
+INF-0016,2026-11-03,validated-finding,current,60 feature pairs at |Spearman|>=0.9; avg3/avg6 aggregates near-copy _Mean lifetime versions,correlation_heatmap.png
+INF-0017,2026-11-03,validated-finding,current,extreme zero-inflation in dat/sms feature tail (>90% zeros): converted to binary *_used flags in processed snapshot,notebook sec 10d
+INF-0018,2026-11-03,validated-finding,current,19 of 95 numeric PCA components cover 80% variance - heavy redundancy,pca_variance.png
+INF-0019,2026-11-03,validated-finding,current,all 21 Client categoricals are weak vs churn individually (Cramer V <= 0.081; strongest crclscod),notebook sec 10b
 INF-0020,2026-11-03,observation,current,"heavy-missing demographic numerics (lor, adults, income, numbcars) imputed with median + was_missing flags in processed snapshot",notebook sec 10d
-INF-0021,2026-11-03,hypothesis,open,"new customers (is_new_customer) may churn differently - the 2.84% block needs its own churn rate",deep-dive-01
+INF-0021,2026-11-03,hypothesis,open,new customers (is_new_customer) may churn differently - the 2.84% block needs its own churn rate,deep-dive-01
 INF-0022,2026-11-03,observation,current,"processed snapshot saved to data/processed_churn.csv.gz (100000 x 192): imputed, encoded, robust-scaled",notebook sec 10d
 INF-0023,2026-11-03,validated-finding,current,eqpdays-churn gradient survives inside every tenure band with real data (corr eqpdays~months only 0.454): not a tenure-confounded artifact,confound_eqpdays_x_tenure.png + dd01-summary.json
 INF-0024,2026-11-03,validated-finding,current,independent second gradient: within fixed handset-age bands churn FALLS with tenure (0.46 <=1y -> 0.29 4-5y in fresh-handset band),confound_eqpdays_x_tenure.png
-INF-0025,2026-11-03,validated-finding,current,eqpdays trend is non-monotone at fine resolution: SHARP CLIFF at ~300 days (0.37->0.64 in one bin); 5-band cohort view masked it,trend_eqpdays.png
-INF-0026,2026-11-03,hypothesis,open,~300-day eqpdays cliff may be a contract/upgrade-eligibility boundary (or data-construction artifact); check course doc + same cliff in months,trend_eqpdays.png
+INF-0025,2026-11-03,validated-finding,current (confirmed robust in DD-02),eqpdays trend is non-monotone at fine resolution: SHARP CLIFF at ~300 days (0.37->0.64 in one bin); 5-band cohort view masked it,trend_eqpdays.png
+INF-0026,2026-11-03,hypothesis,weakened,~300-day eqpdays cliff may be a contract/upgrade-eligibility boundary (or data-construction artifact); check course doc + same cliff in months,trend_eqpdays.png
 INF-0027,2026-11-03,validated-finding,current,churn highest at LOWEST usage (first mou bin 0.63) falling to ~0.45 plateau by ~1500 min - low-engagement customers are the risk pool,trend_mou.png
 INF-0028,2026-11-03,validated-finding,current,"change_mou effect asymmetric: elevated churn only for usage drops (~0.55), flat for growers; extreme +15000 outliers exist",trend_change_mou.png
 INF-0029,2026-11-03,validated-finding,current,"overage is a threshold effect not dose-response: 0 -> 0.465, any overage -> ~0.50-0.52 flat",trend_ovrmou.png
@@ -34,3 +34,11 @@ INF-0032,2026-11-03,validated-finding,current,"silent (zero-care-call) customers
 INF-0033,2026-11-03,observation,current,"totmrc trend jagged at low plans (local peak ~$30 at 0.57), drifts to ~0.42 for premium; no clean price story",trend_totmrc.png
 INF-0034,2026-11-03,observation,current,accounting correction: earlier cycle-minute entries were estimates; phase log now carries measured kernel time (124s) vs elapsed session (12.5min) separately,docs/deep-eda-phase-log.md
 INF-0035,2026-11-03,hypothesis,open,"DD-02 queue: ~300-day eqpdays cliff robustness - bin-count/width sensitivity, per-bin n, same cliff search in months, eqpdays distribution mass points, before ANY business-mechanism claim; residual confounding after stratification remains possible",trend_eqpdays.png
+INF-0036,2026-11-03,validated-finding,current,"eqpdays cliff is robust: fixed 30-day windows delta +0.23 at the (270,300]->(300,330] boundary (n 4,907/7,423, tight CIs), sharp at exactly 300 in 10-day zoom, stable across qcut 10/20/40 - not a binning artifact","dd02_eqpdays_30d.png, dd02_eqpdays_cliff_zoom.png, dd02_eqpdays_bin_sensitivity.png"
+INF-0037,2026-11-03,validated-finding,current,"no exact-300 mass point; top values cluster 306-334 - density bump just past the boundary, not a cap artifact",dd02-summary.json eqpdays_top_values
+INF-0038,2026-11-03,validated-finding,current,"months has its own, sharper cliff at the (9,10]->(10,11] boundary (+0.249): churn 0.40 -> 0.64; early tenure months 5-9 decline to 0.28-0.34 before it; tail beyond ~50 months is thin (wide CIs)","dd02_months_1mo.png, dd02-summary.json"
+INF-0039,2026-11-03,negative-result,corrected,INF-0010 'tenure curve flat' was a coarse-binning artifact: at 1-month resolution tenure has strong structure (early decline + month-11 cliff). Claim corrected.,dd02_months_1mo.png
+INF-0040,2026-11-03,hypothesis,open,"coincident ~10-month boundaries in eqpdays (300d) and months (10->11) suggest ONE underlying mechanism - business (contract/installment term end) or dataset construction; course doc contains no contract/eligibility field, so mechanism is unresolved",dd02 figures + ENG_Company_A_Dataset_Overview.docx
+INF-0041,2026-11-03,validated-finding,current,handset-older-than-service cohort (5.15% of rows) churns 0.478 vs 0.497 - no construction anomaly,dd02_eqpdays_vs_service.png
+INF-0042,2026-11-03,validated-finding,current,SOURCE (course doc): churn = 'instance of churn between 31-60 days after observation date' - features precede the label by 31-60 days; open question 1 substantially answered (ambiguity acknowledged by the doc itself),ENG_Company_A_Dataset_Overview.docx
+INF-0043,2026-11-03,observation,current,"SOURCE (course doc): change_mou is a PERCENTAGE change vs previous 3-month average (DD-01 trend x-axis reads as %); crclscod = 'Credit class code' with no stated ordering - treat nominal; eqpdays = age of current equipment in days, no eligibility semantics",ENG_Company_A_Dataset_Overview.docx
