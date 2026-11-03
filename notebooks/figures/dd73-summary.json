@@ -1,0 +1,53 @@
+{
+ "crclscod_structure": {
+  "n_levels": 54,
+  "top8_share": 0.922,
+  "top8": {
+   "AA": 36509,
+   "A": 16996,
+   "BA": 12667,
+   "CA": 8334,
+   "EA": 6419,
+   "B": 4110,
+   "DA": 3669,
+   "ZA": 3493
+  },
+  "singleton_levels": 3,
+  "levels_lt_50": 18
+ },
+ "crclscod_income_span": {
+  "n_levels_n200": 19,
+  "income_min": 4.63,
+  "income_max": 6.36,
+  "level_income_vs_level_churn_spearman": 0.747,
+  "note": "across n>=200 levels: is the code affluence-ordered and does that order track churn"
+ },
+ "crclscod_creditcdY_range": [
+  0.292,
+  0.825
+ ],
+ "crclscod_biglevel_churn": {
+  "size": {
+   "A": 16996,
+   "AA": 36509,
+   "B": 4110,
+   "BA": 12667,
+   "C": 1456,
+   "CA": 8334,
+   "DA": 3669,
+   "EA": 6419,
+   "ZA": 3493
+  },
+  "mean": {
+   "A": 0.5173,
+   "AA": 0.5057,
+   "B": 0.5243,
+   "BA": 0.5213,
+   "C": 0.4794,
+   "CA": 0.4687,
+   "DA": 0.4489,
+   "EA": 0.4097,
+   "ZA": 0.5033
+  }
+ }
+}

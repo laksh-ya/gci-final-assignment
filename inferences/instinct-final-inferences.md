@@ -495,6 +495,18 @@ Rank-correlation clustering (|rho|>=0.9, connected components) over 100 numerics
 
 Window columns are internally coherent where checkable: avg3/avg6/avgmou intercorrelate 0.89-0.96; avgmou x months vs totmou lifetime reconciliation: spearman 0.991, median ratio 1.08, 91.1% within 0.8-1.25x. **But trend direction disagrees between definitions:** sign(avg3mou - avg6mou) matches sign(change_mou) only 45.9% of the time - change_mou is NOT the avg3-vs-avg6 direction (consistent with DD-65's inexact recompute). change_mou appears to capture a recent-month-vs-prior-3-month move that the smoother window averages do not; the two must not be used interchangeably as 'the trend'.
 
+### DD-71 (3 Nov 2026) - asl_flag x overage mechanism + prizm_social_one. Notebook: `notebooks/instinct-deep-dive-71.ipynb`
+
+**A spending limit does not limit overage.** asl_flag=Y accounts have HIGHER overage incidence (67.8% vs 55.3%) and equal/higher overage amounts ($73.3 vs $71.4 positive-mean; overage/revenue ratio 0.27 vs 0.26). The limit is not a functioning mechanical cap, so DD-20's protective association (0.409 vs 0.510) cannot run through 'limits prevent bill shock' - the safer-segment-marker reading is strengthened by elimination. **prizm_social_one:** 6 levels (S 32.1%, U 23.6%, C 17.0%, T 15.0%, R 4.9%, missing 7.4%); observed conditional churn range modest: R 0.527 high, U 0.485 low; missing 0.516.
+
+### DD-72 (3 Nov 2026) - household/demographic coherence. Notebook: `notebooks/instinct-deep-dive-72.ipynb`
+
+Demographics stay dead as a churn axis even in joints: any-kid 0.499 vs none 0.495; kid bands 0.495-0.501; income bands 0.482-0.494; marital within 0.475-0.513 (U highest); kid x income joint flat. Coherence check PASSES: owners out-earn renters (income 6.0 vs 4.3), consistent household story - the columns are internally sensible, they just do not separate churn. Extends DD-03's marginal negative to joints.
+
+### DD-73 (3 Nov 2026) - crclscod structure (semantics unresolved). Notebook: `notebooks/instinct-deep-dive-73.ipynb`
+
+Top-8 levels hold 92.2% of rows (AA 36.5%, A 17.0%, BA 12.7%, CA 8.3%, EA 6.4%); 3 singletons, 18 levels under 50 rows - the screen's 0.309 level-range was rare-level noise. Big-level (n>=1,000) observed conditional churn spans 0.410 (EA, n=6,419) to 0.524 (B, n=4,110): a real 11.4pp spread among supported levels. creditcd-Y share varies 0.29-0.83 across supported levels; level mean income vs level churn spearman +0.75 (19 levels, n>=200) - the code is affluence-differentiated and higher-income levels churn more, ecological level, semantics still unresolved. No narrative beyond structure.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)

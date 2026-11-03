@@ -107,3 +107,7 @@ Evening bursts (20:25-21:20 IST, post-audit-close): DD-59..65 + review-driven fi
 ## Accounting integrity note (3 Nov 21:29, night batch)
 
 Post-resume batch (21:26-21:29): DD-66..70, kernel ~25s total, elapsed ~3 min one burst. Two notebook bugfixes (dict-key serialization, same class as DD-65 fix) re-executed cleanly; bugfix iterations are not counted as findings.
+
+| DD-71 | 3 Nov 2026 | asl_flag x overage mechanism + prizm profile | limit does not cap overage; prizm modest | INF-0186-0187 | figures/dd71-summary.json |
+| DD-72 | 3 Nov 2026 | household/demographic coherence joints | negative (dead in joints); coherence passes | INF-0188 | figures/dd72-summary.json |
+| DD-73 | 3 Nov 2026 | crclscod structure (no semantics) | top-8 = 92.2%; big-level spread 11.4pp real | INF-0189 | figures/dd73-summary.json |
