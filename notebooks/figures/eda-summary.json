@@ -287,5 +287,264 @@
     "kid11_15": 2,
     "kid16_17": 2,
     "creditcd": 2
-  }
+  },
+  "chi_square": [
+    {
+      "column": "crclscod",
+      "levels": 54,
+      "chi2": 660.7,
+      "p": 7.984365106075271e-106,
+      "cramers_v": 0.0813
+    },
+    {
+      "column": "asl_flag",
+      "levels": 2,
+      "chi2": 482.3,
+      "p": 6.909457830709877e-107,
+      "cramers_v": 0.0694
+    },
+    {
+      "column": "hnd_webcap",
+      "levels": 3,
+      "chi2": 411.9,
+      "p": 3.6031292268992918e-90,
+      "cramers_v": 0.0677
+    },
+    {
+      "column": "ethnic",
+      "levels": 17,
+      "chi2": 420.3,
+      "p": 2.002683527249268e-79,
+      "cramers_v": 0.0654
+    },
+    {
+      "column": "dualband",
+      "levels": 4,
+      "chi2": 291.1,
+      "p": 8.32870173653725e-63,
+      "cramers_v": 0.054
+    },
+    {
+      "column": "area",
+      "levels": 19,
+      "chi2": 269.5,
+      "p": 8.530674844203096e-47,
+      "cramers_v": 0.0519
+    },
+    {
+      "column": "refurb_new",
+      "levels": 2,
+      "chi2": 100.8,
+      "p": 9.965156884621481e-24,
+      "cramers_v": 0.0318
+    },
+    {
+      "column": "marital",
+      "levels": 5,
+      "chi2": 81.0,
+      "p": 1.048883151291548e-16,
+      "cramers_v": 0.0287
+    },
+    {
+      "column": "prizm_social_one",
+      "levels": 5,
+      "chi2": 43.8,
+      "p": 6.990531358404538e-09,
+      "cramers_v": 0.0218
+    },
+    {
+      "column": "dwllsize",
+      "levels": 15,
+      "chi2": 18.1,
+      "p": 0.20080083913694904,
+      "cramers_v": 0.0171
+    },
+    {
+      "column": "infobase",
+      "levels": 2,
+      "chi2": 21.9,
+      "p": 2.8306218865416437e-06,
+      "cramers_v": 0.0168
+    },
+    {
+      "column": "creditcd",
+      "levels": 2,
+      "chi2": 27.7,
+      "p": 1.4492488051072727e-07,
+      "cramers_v": 0.0168
+    },
+    {
+      "column": "HHstatin",
+      "levels": 6,
+      "chi2": 11.7,
+      "p": 0.03978302372406998,
+      "cramers_v": 0.0137
+    },
+    {
+      "column": "dwlltype",
+      "levels": 2,
+      "chi2": 12.0,
+      "p": 0.0005457282664861975,
+      "cramers_v": 0.0132
+    },
+    {
+      "column": "ownrent",
+      "levels": 2,
+      "chi2": 8.0,
+      "p": 0.004775968184360692,
+      "cramers_v": 0.011
+    },
+    {
+      "column": "kid0_2",
+      "levels": 2,
+      "chi2": 9.2,
+      "p": 0.00247348911514021,
+      "cramers_v": 0.0097
+    },
+    {
+      "column": "new_cell",
+      "levels": 3,
+      "chi2": 2.7,
+      "p": 0.25570101509807885,
+      "cramers_v": 0.0052
+    },
+    {
+      "column": "kid3_5",
+      "levels": 2,
+      "chi2": 2.1,
+      "p": 0.14553186864236448,
+      "cramers_v": 0.0046
+    },
+    {
+      "column": "kid16_17",
+      "levels": 2,
+      "chi2": 1.7,
+      "p": 0.18888877039048746,
+      "cramers_v": 0.0042
+    },
+    {
+      "column": "kid11_15",
+      "levels": 2,
+      "chi2": 1.2,
+      "p": 0.27850738516557494,
+      "cramers_v": 0.0035
+    },
+    {
+      "column": "kid6_10",
+      "levels": 2,
+      "chi2": 0.4,
+      "p": 0.5144683065929876,
+      "cramers_v": 0.0021
+    }
+  ],
+  "ks_tests": [
+    {
+      "feature": "eqpdays",
+      "ks_stat": 0.1642,
+      "p": 0.0
+    },
+    {
+      "feature": "hnd_price",
+      "ks_stat": 0.0918,
+      "p": 4.752550376072058e-182
+    },
+    {
+      "feature": "totmrc_Mean",
+      "ks_stat": 0.0761,
+      "p": 9.297815313234104e-126
+    },
+    {
+      "feature": "mou_Mean",
+      "ks_stat": 0.0542,
+      "p": 3.925543582605676e-64
+    },
+    {
+      "feature": "mou_cvce_Mean",
+      "ks_stat": 0.0606,
+      "p": 3.3462127050890002e-80
+    },
+    {
+      "feature": "complete_Mean",
+      "ks_stat": 0.0487,
+      "p": 5.9997194748235985e-52
+    },
+    {
+      "feature": "comp_vce_Mean",
+      "ks_stat": 0.0481,
+      "p": 1.2371761758044116e-50
+    },
+    {
+      "feature": "avg3mou",
+      "ks_stat": 0.0461,
+      "p": 1.1208948100346688e-46
+    },
+    {
+      "feature": "mou_opkv_Mean",
+      "ks_stat": 0.0621,
+      "p": 4.000790951033397e-84
+    },
+    {
+      "feature": "attempt_Mean",
+      "ks_stat": 0.0458,
+      "p": 5.205801340909037e-46
+    }
+  ],
+  "pca_80pct_components": 19,
+  "sentinel_scan": {
+    "plcd_vce_Mean": {
+      "99": 102
+    },
+    "comp_vce_Mean": {
+      "99": 117
+    },
+    "peak_vce_Mean": {
+      "99": 128
+    },
+    "attempt_Mean": {
+      "99": 111
+    },
+    "complete_Mean": {
+      "99": 122
+    },
+    "avg3mou": {
+      "99": 146
+    },
+    "avg3qty": {
+      "99": 330
+    },
+    "avg3rev": {
+      "99": 307
+    },
+    "avg6mou": {
+      "99": 149
+    },
+    "avg6qty": {
+      "99": 386
+    },
+    "avg6rev": {
+      "99": 328
+    }
+  },
+  "preprocessing_fixes": [
+    "eqpdays: 133 impossible negative handset ages set to NaN (median-imputed below)",
+    "is_new_customer flag added (2,839 rows = 2.84%, matches the avg6* missing block)",
+    "dropped 7 redundant multicollinear columns: ['avg3rev', 'avg6rev', 'avg3mou', 'avg6mou', 'avg3qty', 'avg6qty', 'vceovr_Mean']",
+    "9 >90%-zero columns converted to binary *_used flags"
+  ],
+  "heavy_missing_imputed": [
+    "lor",
+    "adults",
+    "income",
+    "numbcars"
+  ],
+  "encoded_shape": [
+    100000,
+    192
+  ],
+  "processed_shape": [
+    100000,
+    192
+  ],
+  "processed_file": "data/processed_churn.csv.gz",
+  "scaled_continuous": 50
 }
