@@ -246,6 +246,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **The within-band check points to record selection, not an anniversary effect.** Month-11 rows are hotter than BOTH neighbors within every equipment band (300-400d: 0.653 vs 0.549 for months 9-10 and 0.601 for months 12-13). A pure anniversary effect would put month 12-13 at the same level for the same equipment age. It does not. Read: rows recorded at month 11 appear selected at a high-churn window; the DD-14 conditional step is concentrated in this population.
 
+### DD-20 (3 Nov 2026) - asl_flag conditional. Notebook: `notebooks/instinct-deep-dive-20.ipynb`
+
+**The spending-limit association survives conditioning.** asl_flag=Y churns lower within every totmrc quintile (Q1: 0.412 vs 0.559; Q5: 0.377 vs 0.453) and every tenure band (6-12mo: 0.392 vs 0.503). The Y-profile is newer accounts with newer equipment, higher usage and higher spend (months 12.1 vs 19.9, eqpdays 248 vs 415, mou 720 vs 480) - part of the marginal gap is that composition, but ~8-14pp remains within strata. Descriptively consistent with limits set at onboarding for new accounts, not with credit distress; other uninspected composition cannot be excluded.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
