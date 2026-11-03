@@ -1,0 +1,21 @@
+{
+ "n_3way_common_cells": 72,
+ "std3_zero_vs_high_pos": 0.0555,
+ "std3_zero_vs_low_pos": -0.0017,
+ "std3_low_pos_vs_high_pos": 0.0572,
+ "compare_2way_zero_vs_high": 0.053,
+ "per_revenue_tercile": {
+  "rev_lo": {
+   "cells": 5,
+   "std_zero_vs_high": 0.0176
+  },
+  "rev_mid": {
+   "cells": 32,
+   "std_zero_vs_high": 0.076
+  },
+  "rev_hi": {
+   "cells": 35,
+   "std_zero_vs_high": 0.0516
+  }
+ }
+}

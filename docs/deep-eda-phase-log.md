@@ -111,3 +111,8 @@ Post-resume batch (21:26-21:29): DD-66..70, kernel ~25s total, elapsed ~3 min on
 | DD-71 | 3 Nov 2026 | asl_flag x overage mechanism + prizm profile | limit does not cap overage; prizm modest | INF-0186-0187 | figures/dd71-summary.json |
 | DD-72 | 3 Nov 2026 | household/demographic coherence joints | negative (dead in joints); coherence passes | INF-0188 | figures/dd72-summary.json |
 | DD-73 | 3 Nov 2026 | crclscod structure (no semantics) | top-8 = 92.2%; big-level spread 11.4pp real | INF-0189 | figures/dd73-summary.json |
+
+| DD-74 | 3 Nov 2026 | 3-way standardization (months x eqpdays x rev tercile) | overage gradient survives revenue composition; high-overage-only phenomenon | INF-0190 | figures/dd74-summary.json |
+| DD-75 | 3 Nov 2026 | month-10/11 anomaly probe | m11 peak persists within eqpdays<300; no compositional smoking gun; case-control magnitude caveat logged | INF-0191-0192 | figures/dd75-summary.json |
+| DD-76 | 3 Nov 2026 | accounting identities + zero-usage profile | rev = totmrc+ovrrev+roam (ovrrev contains vce/datovr); zero-usage churn 0.798 | INF-0193-0195 | figures/dd76-summary.json |
+| - | 3 Nov 2026 | Wording corrections per Main review (DD-66/67/69/70/71: diagnostic-scope, no-independence-proof, no-elimination, window-interpretation, support-qualified) | 5 log rows + final-inferences corrected in place | INF-0178/0179/0182/0185/0186 | (doc-only) |

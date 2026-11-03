@@ -1,0 +1,27 @@
+{
+ "rev_reconciliation": {
+  "spearman": 0.9418,
+  "median_ratio": 0.835,
+  "share_within_0.9_1.1": 0.3153,
+  "median_residual": -9.46,
+  "residual_p95_abs": 68.23
+ },
+ "rev_reconciliation_v2": {
+  "median_ratio": 0.978,
+  "share_within_0.9_1.1": 0.5342
+ },
+ "avg_call_duration": {
+  "median": 2.63,
+  "p5": 1.66,
+  "p95": 5.41
+ },
+ "zero_usage": {
+  "n": 1615,
+  "churn": 0.7981,
+  "rest_churn": 0.4899,
+  "months_med": 18.0,
+  "eqpdays_med": 452.0,
+  "rev_med": 17.145,
+  "uniqsubs_mode": 1
+ }
+}
