@@ -296,6 +296,12 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Composite gradient is construction-robust.** An 8-flag adverse composite built with different flags than DD-18 still produces a monotone gradient (0.474 at 0 flags, n=8,889, to 0.630 at 6 flags, n=365). The 7-flag tail has n=8 (CI 0.22-0.78) - tail extremes in any such composite are statistically meaningless and should not be quoted.
 
+### DD-30 (3 Nov 2026) - change_* missingness structure. Notebook: `notebooks/instinct-deep-dive-30.ipynb`
+
+**Missing change values are the strongest binary flag yet.** The 891 rows (0.89%) missing change_mou AND change_rev (identical set) churn at 0.761 vs 0.493 for present rows. Missingness is not a tenure artifact: 0% missing at months <= 6, rising to 5.2% at 48-61 months - it marks interrupted usage-history continuity rather than newness.
+
+**change_* values are explosively tailed.** Median -6.25%, but range -3,875% to +31,219% (percent vs a small 3-month base). Any modeling or binning of change_* needs clipping or rank-transform.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

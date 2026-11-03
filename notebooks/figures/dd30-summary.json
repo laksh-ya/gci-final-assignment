@@ -1,0 +1,90 @@
+{
+ "change_mou": {
+  "missing_n": 891,
+  "missing_pct": 0.89,
+  "churn_missing": 0.7609,
+  "churn_present": 0.4932
+ },
+ "change_rev": {
+  "missing_n": 891,
+  "missing_pct": 0.89,
+  "churn_missing": 0.7609,
+  "churn_present": 0.4932
+ },
+ "miss_by_tenure": [
+  {
+   "m_band": "(3, 6]",
+   "miss_cm": "0.0",
+   "miss_cr": "0.0",
+   "churn": "0.3838",
+   "n": "1295"
+  },
+  {
+   "m_band": "(6, 9]",
+   "miss_cm": "0.0038",
+   "miss_cr": "0.0038",
+   "churn": "0.3117",
+   "n": "12773"
+  },
+  {
+   "m_band": "(9, 12]",
+   "miss_cm": "0.0032",
+   "miss_cr": "0.0032",
+   "churn": "0.5822",
+   "n": "18375"
+  },
+  {
+   "m_band": "(12, 18]",
+   "miss_cm": "0.0085",
+   "miss_cr": "0.0085",
+   "churn": "0.5272",
+   "n": "24163"
+  },
+  {
+   "m_band": "(18, 24]",
+   "miss_cm": "0.007",
+   "miss_cr": "0.007",
+   "churn": "0.5056",
+   "n": "18705"
+  },
+  {
+   "m_band": "(24, 36]",
+   "miss_cm": "0.0181",
+   "miss_cr": "0.0181",
+   "churn": "0.4999",
+   "n": "19024"
+  },
+  {
+   "m_band": "(36, 48]",
+   "miss_cm": "0.01",
+   "miss_cr": "0.01",
+   "churn": "0.4812",
+   "n": "4591"
+  },
+  {
+   "m_band": "(48, 61]",
+   "miss_cm": "0.0521",
+   "miss_cr": "0.0521",
+   "churn": "0.4376",
+   "n": "1074"
+  }
+ ],
+ "short_tenure": {
+  "n": 1295,
+  "missing_share": 0.0,
+  "churn_missing": null,
+  "churn_present": 0.3838
+ },
+ "change_mou_pct": {
+  "count": 99109.0,
+  "mean": -13.93,
+  "std": 276.09,
+  "min": -3875.0,
+  "1%": -835.98,
+  "5%": -388.15,
+  "50%": -6.25,
+  "95%": 346.0,
+  "99%": 751.46,
+  "max": 31219.25
+ }
+}
