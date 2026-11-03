@@ -200,6 +200,14 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **Pre-cliff equipment is a low-churn zone at every tenure.** eqpdays 200-300d churns 0.33-0.49 across all months bands; the cliff face itself does the work.
 
+### DD-15 (3 Nov 2026) - does crclscod survive the temporal structure? Notebook: `notebooks/instinct-deep-dive-15.ipynb`
+
+**It survives, attenuated.** Within every tenure band and every cliff zone the ordering holds (B worst, EA/CA/DA best), but the spread compresses: 0.396-0.609 within months 6-12, vs the naive 0.19-0.62 full-dataset range. Part of the original crclscod signal was tenure/zone composition.
+
+**The cliff is not compositional.** Across the 300-day boundary the AA share RISES 8.5pp (37.1% to 45.6%) - the post-cliff side is richer in top-credit customers, and they still churn at 0.639 inside the double-cliff zone. Credit mix cannot explain the cliff.
+
+**EA is the exception class.** EA churns low in every zone (0.357 pre-cliff, 0.548 even inside the double-cliff zone where every other class sits 0.60-0.69). The only class that materially resists the cliff.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
