@@ -276,6 +276,10 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **Every column in both files has now been examined at least once.** The last 12 replicate the DD-11 presence pattern: voice-detail zero buckets churn 0.538-0.580, positive quartiles descend shallowly to 0.45-0.48. recv_sms and callfwdv are dead (99%+ zero). mou_cdat positives churn lower (0.452-0.466 vs 0.501) - active data users stickier, same direction as the engagement findings.
 
+### DD-26 (3 Nov 2026) - moderators inside the double-flag zone. Notebook: `notebooks/instinct-deep-dive-26.ipynb`
+
+**No strong moderator.** Inside the zone (n=12,135, churn 0.631) the largest churner-vs-survivor contrast is Cohen's d = 0.13 (hnd_price: churners carry cheaper handsets, 112.6 vs 119.4). change_mou (-29.1 vs -6.4) and peak voice usage follow. Within-zone octile curves are shallow (hnd_price 0.70 to 0.56; change_mou 0.70 to ~0.58). The zone's excess churn is broadly shared across its rows - it behaves like a segment-level condition with weak individual moderators, not a segment hiding a single explainable subgroup.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.

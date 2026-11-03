@@ -1,0 +1,216 @@
+{
+ "zone_n": 12135,
+ "zone_churn": 0.631,
+ "top_contrasts": [
+  {
+   "col": "hnd_price",
+   "churner_mean": 112.57,
+   "survivor_mean": 119.37,
+   "cohens_d": -0.126
+  },
+  {
+   "col": "change_mou",
+   "churner_mean": -29.05,
+   "survivor_mean": -6.43,
+   "cohens_d": -0.098
+  },
+  {
+   "col": "peak_vce_Mean",
+   "churner_mean": 62.65,
+   "survivor_mean": 70.29,
+   "cohens_d": -0.096
+  },
+  {
+   "col": "mou_peav_Mean",
+   "churner_mean": 127.37,
+   "survivor_mean": 143.64,
+   "cohens_d": -0.096
+  },
+  {
+   "col": "comp_vce_Mean",
+   "churner_mean": 82.18,
+   "survivor_mean": 91.29,
+   "cohens_d": -0.094
+  },
+  {
+   "col": "complete_Mean",
+   "churner_mean": 82.79,
+   "survivor_mean": 91.99,
+   "cohens_d": -0.094
+  },
+  {
+   "col": "mou_Mean",
+   "churner_mean": 448.56,
+   "survivor_mean": 489.51,
+   "cohens_d": -0.091
+  },
+  {
+   "col": "threeway_Mean",
+   "churner_mean": 0.2,
+   "survivor_mean": 0.28,
+   "cohens_d": -0.09
+  },
+  {
+   "col": "mou_cvce_Mean",
+   "churner_mean": 186.17,
+   "survivor_mean": 208.16,
+   "cohens_d": -0.089
+  },
+  {
+   "col": "attempt_Mean",
+   "churner_mean": 111.68,
+   "survivor_mean": 122.39,
+   "cohens_d": -0.082
+  },
+  {
+   "col": "plcd_vce_Mean",
+   "churner_mean": 110.98,
+   "survivor_mean": 121.62,
+   "cohens_d": -0.082
+  },
+  {
+   "col": "months",
+   "churner_mean": 11.27,
+   "survivor_mean": 11.22,
+   "cohens_d": 0.081
+  },
+  {
+   "col": "iwylis_vce_Mean",
+   "churner_mean": 5.35,
+   "survivor_mean": 6.28,
+   "cohens_d": -0.08
+  },
+  {
+   "col": "uniqsubs",
+   "churner_mean": 1.56,
+   "survivor_mean": 1.49,
+   "cohens_d": 0.079
+  },
+  {
+   "col": "mouowylisv_Mean",
+   "churner_mean": 21.57,
+   "survivor_mean": 24.9,
+   "cohens_d": -0.078
+  },
+  {
+   "col": "owylis_vce_Mean",
+   "churner_mean": 18.39,
+   "survivor_mean": 20.53,
+   "cohens_d": -0.077
+  },
+  {
+   "col": "totmrc_Mean",
+   "churner_mean": 45.28,
+   "survivor_mean": 46.83,
+   "cohens_d": -0.076
+  },
+  {
+   "col": "avg3mou",
+   "churner_mean": 459.43,
+   "survivor_mean": 492.77,
+   "cohens_d": -0.073
+  },
+  {
+   "col": "custcare_Mean",
+   "churner_mean": 1.43,
+   "survivor_mean": 1.71,
+   "cohens_d": -0.073
+  },
+  {
+   "col": "mouiwylisv_Mean",
+   "churner_mean": 13.44,
+   "survivor_mean": 16.2,
+   "cohens_d": -0.072
+  }
+ ],
+ "moderator_curves": {
+  "hnd_price": {
+   "churn": [
+    0.698,
+    0.639,
+    0.634,
+    0.634,
+    0.637,
+    0.615,
+    0.631,
+    0.561
+   ],
+   "n": [
+    1511,
+    1511,
+    1511,
+    1511,
+    1511,
+    1511,
+    1511,
+    1511
+   ]
+  },
+  "change_mou": {
+   "churn": [
+    0.692,
+    0.643,
+    0.651,
+    0.636,
+    0.651,
+    0.582,
+    0.577,
+    0.609
+   ],
+   "n": [
+    1513,
+    1513,
+    1512,
+    1513,
+    1513,
+    1512,
+    1513,
+    1513
+   ]
+  },
+  "peak_vce_Mean": {
+   "churn": [
+    0.655,
+    0.652,
+    0.641,
+    0.612,
+    0.63,
+    0.631,
+    0.635,
+    0.591
+   ],
+   "n": [
+    1517,
+    1517,
+    1517,
+    1517,
+    1516,
+    1517,
+    1517,
+    1517
+   ]
+  },
+  "mou_peav_Mean": {
+   "churn": [
+    0.655,
+    0.657,
+    0.644,
+    0.608,
+    0.644,
+    0.626,
+    0.62,
+    0.593
+   ],
+   "n": [
+    1517,
+    1517,
+    1517,
+    1517,
+    1516,
+    1517,
+    1517,
+    1517
+   ]
+  }
+ }
+}
