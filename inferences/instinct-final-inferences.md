@@ -92,4 +92,25 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 ## Deep-dive investigations (iterative, this section grows)
 
-_In progress - each investigation gets its own subsection with question, method, finding, and follow-ups._
+### DD-01 (3 Nov 2026) - confounds, subgroup shapes, trend curves. Notebook: `notebooks/instinct-deep-dive-01.ipynb`
+
+**Cohort plots v2.** Pass-1 segment charts had no uncertainty. Rebuilt with n + Wilson 95% CIs (`seg_eqpdays_v2.png`, `seg_custcare_v2.png`, `seg_usage_change_v2.png`). All pass-1 direction claims hold with tight CIs (band n's 10k-36k).
+
+**eqpdays x tenure confound check (`confound_eqpdays_x_tenure.png`).** corr(eqpdays, months) = 0.454, so partial overlap exists - but the handset-age gradient SURVIVES inside every tenure band with real data (2-3y tenure: 0.34 -> 0.57 across age bands; 3-4y: 0.32 -> 0.62). And a second, independent gradient exists: within a fixed handset-age band, churn FALLS with tenure (fresh-handset band: 0.46 at <=1y tenure -> 0.29 at 4-5y). Two separate effects, not one confounded one. (The 5y+ tenure row is n~1 artifacts - ignored.)
+
+**The shape the bands were hiding (`trend_eqpdays.png`).** At fine resolution the eqpdays curve is NOT monotone: ~0.38 at new phones, a small bump to 0.44 around 100-150 days, a dip to 0.37 around 200-280 days, then a SHARP CLIFF at ~300 days (0.37 -> 0.64 in one bin), a partial reversion, then a slow climb. The clean 5-band story (0.42->0.58) masked a discontinuity. Hypothesis: a ~10-12-month contract/upgrade-eligibility boundary - or a data-construction artifact. Follow-up: check against course dataset doc; look for the same cliff in `months`.
+
+**Usage (`trend_mou.png`).** Churn is highest at the LOWEST usage (first bin 0.63) and falls to a ~0.45 plateau by ~1,500 min. Monotone decreasing, long flat tail - low-engagement customers are the risk pool, heavy users are safe.
+
+**Usage change (`trend_change_mou.png`).** Asymmetric: churn elevated only on the dropping side (~0.55-0.56 for big drops), flat for growers. Also: extreme positive outliers exist (+15,000 min) - heavy tail confirmed.
+
+**Overage (`trend_ovrmou.png`).** Threshold, not dose-response: exactly-0 overage -> 0.465; ANY overage jumps to ~0.50-0.52 and stays flat. The bill-shock story is about crossing into overage at all, not about how much.
+
+**Monthly charge (`trend_totmrc.png`).** Jagged at low plan prices (local peak ~$30 at 0.57), then settles and drifts down to ~0.42 for premium plans. Noisy low-end; not a clean price story - consistent with INF-0009.
+
+**99-spike - NEGATIVE RESULT (`spike99_attempt.png`).** Value counts 90-110 in `attempt_Mean` are near-uniform; exactly-99 rows (111) churn 0.532 vs neighbors 0.503. No visible spike, no anomaly: the cap-artifact hypothesis is NOT supported for this column. Sentinel scan finding downgraded to "rounding coincidence, watchlist only".
+
+**avg6-missing block.** 2,839 rows churn LESS (0.402) than the rest (0.498) - the opposite of a fragile-new-customer story. And only 45.6% of the block has `months <= 6`: it is NOT identical to low tenure. `is_new_customer` stays a hypothesis label; the block's composition needs the course doc.
+
+**Silent-churner subgroup.** 55.7% of the base never calls care (55,692 customers); churn inside this group is 0.518, above the overall 0.496. Within the silent group the SAME equipment story tops the contrast table (hnd_price d=-0.224, eqpdays d=0.212), with usage-decline next (change_mou d=-0.100: stayers +4.7 vs churners -13.2 mean change). The "aging handset + quietly declining usage" composite profile survives in the exact subgroup the business angle cares about.
+

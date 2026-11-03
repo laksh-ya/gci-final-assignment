@@ -21,3 +21,14 @@ INF-0019,2026-11-03,validated-finding,current,"all 21 Client categoricals are we
 INF-0020,2026-11-03,observation,current,"heavy-missing demographic numerics (lor, adults, income, numbcars) imputed with median + was_missing flags in processed snapshot",notebook sec 10d
 INF-0021,2026-11-03,hypothesis,open,"new customers (is_new_customer) may churn differently - the 2.84% block needs its own churn rate",deep-dive-01
 INF-0022,2026-11-03,observation,current,"processed snapshot saved to data/processed_churn.csv.gz (100000 x 192): imputed, encoded, robust-scaled",notebook sec 10d
+INF-0023,2026-11-03,validated-finding,current,eqpdays-churn gradient survives inside every tenure band with real data (corr eqpdays~months only 0.454): not a tenure-confounded artifact,confound_eqpdays_x_tenure.png + dd01-summary.json
+INF-0024,2026-11-03,validated-finding,current,independent second gradient: within fixed handset-age bands churn FALLS with tenure (0.46 <=1y -> 0.29 4-5y in fresh-handset band),confound_eqpdays_x_tenure.png
+INF-0025,2026-11-03,validated-finding,current,eqpdays trend is non-monotone at fine resolution: SHARP CLIFF at ~300 days (0.37->0.64 in one bin); 5-band cohort view masked it,trend_eqpdays.png
+INF-0026,2026-11-03,hypothesis,open,~300-day eqpdays cliff may be a contract/upgrade-eligibility boundary (or data-construction artifact); check course doc + same cliff in months,trend_eqpdays.png
+INF-0027,2026-11-03,validated-finding,current,churn highest at LOWEST usage (first mou bin 0.63) falling to ~0.45 plateau by ~1500 min - low-engagement customers are the risk pool,trend_mou.png
+INF-0028,2026-11-03,validated-finding,current,"change_mou effect asymmetric: elevated churn only for usage drops (~0.55), flat for growers; extreme +15000 outliers exist",trend_change_mou.png
+INF-0029,2026-11-03,validated-finding,current,"overage is a threshold effect not dose-response: 0 -> 0.465, any overage -> ~0.50-0.52 flat",trend_ovrmou.png
+INF-0030,2026-11-03,negative-result,current,"99-spike cap-artifact hypothesis NOT supported for attempt_Mean: counts near-uniform 90-110, 99-rows churn 0.532 vs neighbors 0.503",spike99_attempt.png
+INF-0031,2026-11-03,validated-finding,current,avg6-missing block (2839) churns LESS (0.402 vs 0.498) and is only 45.6% months<=6: not a pure new-customer block; flag naming stays hypothesis,dd01-summary.json new_block
+INF-0032,2026-11-03,validated-finding,current,"silent (zero-care-call) customers are 55.7% of base, churn 0.518; within them equipment features still top (hnd_price d -0.224, eqpdays 0.212) + usage-decline next",dd01-summary.json silent_profile
+INF-0033,2026-11-03,observation,current,"totmrc trend jagged at low plans (local peak ~$30 at 0.57), drifts to ~0.42 for premium; no clean price story",trend_totmrc.png

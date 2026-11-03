@@ -1,0 +1,110 @@
+{
+  "eqpdays_v2": {
+    "<=0.5y": {
+      "n": 18194,
+      "rate": 0.418
+    },
+    "0.5-1y": {
+      "n": 36356,
+      "rate": 0.47
+    },
+    "1-1.5y": {
+      "n": 21769,
+      "rate": 0.537
+    },
+    "1.5-2y": {
+      "n": 12736,
+      "rate": 0.541
+    },
+    "2y+": {
+      "n": 10811,
+      "rate": 0.579
+    }
+  },
+  "eqpdays_within_tenure": {
+    "<=1y": {
+      "first": 0.459,
+      "last": 0.581,
+      "monotone_up": true
+    },
+    "1-2y": {
+      "first": 0.438,
+      "last": 0.574,
+      "monotone_up": false
+    },
+    "2-3y": {
+      "first": 0.34,
+      "last": 0.573,
+      "monotone_up": false
+    },
+    "3-4y": {
+      "first": 0.317,
+      "last": 0.617,
+      "monotone_up": true
+    },
+    "4-5y": {
+      "first": 0.29,
+      "last": 0.534,
+      "monotone_up": false
+    },
+    "5y+": {
+      "first": 1.0,
+      "last": 0.0,
+      "monotone_up": false
+    }
+  },
+  "corr_eqpdays_months": 0.454,
+  "new_block": {
+    "n": 2839,
+    "churn": 0.4023,
+    "churn_others": 0.4983,
+    "share_months_le6": 0.4561
+  },
+  "spike99": {
+    "n_99": 111,
+    "churn_99": 0.5315,
+    "churn_neighbors": 0.5028
+  },
+  "silent_profile": {
+    "n": 55692,
+    "churn_inside": 0.5176,
+    "top": [
+      {
+        "feature": "hnd_price",
+        "cohens_d": -0.224,
+        "mean_stayer": 102.12,
+        "mean_churner": 88.55
+      },
+      {
+        "feature": "eqpdays",
+        "cohens_d": 0.212,
+        "mean_stayer": 418.92,
+        "mean_churner": 475.35
+      },
+      {
+        "feature": "totmrc_Mean",
+        "cohens_d": -0.118,
+        "mean_stayer": 42.92,
+        "mean_churner": 40.31
+      },
+      {
+        "feature": "lor",
+        "cohens_d": -0.109,
+        "mean_stayer": 6.59,
+        "mean_churner": 6.07
+      },
+      {
+        "feature": "change_mou",
+        "cohens_d": -0.1,
+        "mean_stayer": 4.66,
+        "mean_churner": -13.22
+      },
+      {
+        "feature": "mou_cvce_Mean",
+        "cohens_d": -0.088,
+        "mean_stayer": 140.43,
+        "mean_churner": 125.26
+      }
+    ]
+  }
+}
