@@ -326,6 +326,14 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **The reactivation hypothesis fails.** Missing-change rows have near-normal avg3 bases (median 296 vs 358 present; only 44/891 have a missing-or-zero base). They sit far below their own 6-month base (current 198 vs avg6 342): real decliners whose change_* value is absent for an unknown pipeline reason. The broader bad-avg3-base set (n=1,761) also churns 0.752. The flag's cause is opaque but its signal is confirmed.
 
+### DD-36 (3 Nov 2026) - demographics block. Notebook: `notebooks/instinct-deep-dive-36.ipynb`
+
+**Income is a dead axis.** Deciles non-monotone in a 0.478-0.515 band; the income x spend grid shows spend columns dominate (0.55 to 0.43) with income rows flat inside each spend quartile.
+
+**Length of residence declines monotonically** (0.526 at lor 1 to 0.449 at lor 15) - residential stability, modest size.
+
+**Second large missing-data flag.** hnd_webcap missing (n=10,189) churns 0.592; web-capable (WCMB) 0.471 vs voice-only-ish WC 0.563. Credit class marginal: EA 0.410 vs AA 0.506 (consistent with DD-15's non-compositional result - this is the marginal association, not the zone explanation). Kids, marital, dwelling, vehicles: all within a few pp.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
