@@ -413,10 +413,12 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
-2. Are `avg6*` missingness and `months < 6` the same rows? (partially answered: is_new_customer flag; verify against `months`)
-3. Is `crclscod` ordinal or nominal?
-4. The 99-spikes in call metrics: cap artifact or real?
-5. Do new customers churn more? (is_new_customer vs churn - deep dive)
+2. ~~Are `avg6*` missingness and `months < 6` the same rows?~~ ANSWERED (DD-50): minimum tenure in the data is 6 months; avg6-missing is 100% at months=6 and 26% at months=7 (window-rule mechanical), with a small anomalous established tail (months 8+, high churn).
+3. ~~Is `crclscod` ordinal or nominal?~~ ANSWERED (DD-42): first character behaves ordinally (A 0.511 -> E 0.399), additive with spend; treat as ordinal-on-first-char with rare levels pooled.
+4. ~~The 99-spikes in call metrics: cap artifact or real?~~ ANSWERED (DD-51): refuted - counts at 99 match neighbors, maxima far exceed it; bin-width illusion.
+5. ~~Do new customers churn more?~~ ANSWERED (DD-45/DD-50): the avg6-missing block churns 0.402 on aggregate but that is window-rule missingness + tenure composition, not newness protection; is_new_customer remains a hypothesis with a high-churn established tail.
+6. OPEN (structural): one mechanism behind the coincident ~300d equipment and ~11-month tenure boundaries - contract/installment term end vs dataset construction; the course doc has no contract field (INF-0040).
+7. OPEN (methodological): care-contact associations are cross-sectional - self-selection vs effect cannot be separated with this data (INF-0008, DD-48).
 
 ## Deep-dive investigations (iterative, this section grows)
 
