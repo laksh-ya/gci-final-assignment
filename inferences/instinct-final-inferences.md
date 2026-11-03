@@ -368,6 +368,10 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Devices and subscriber-count diverge.** Churn rises with uniqsubs (1 sub 0.477 to 8+ 0.707) but falls with phones (0.514 to 0.42). The phones>=3 lower-churn pattern holds within every actvsubs band. per_line_mou adds nothing beyond volume (0.467-0.51, top-decile dip). actvsubs=0 is only 81 rows.
 
+### DD-41 (3 Nov 2026) - PRIZM segments. Notebook: `notebooks/instinct-deep-dive-41.ipynb`
+
+**Segment marginals are weak (U 0.485, R 0.527, missing 0.516) but cliff amplitude is uniform: +0.18 to +0.22 from the 0-300 band to 300-400 in every segment. The equipment association does not belong to any social-segment composition; rural rows sit slightly hotter at every band.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
