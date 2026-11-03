@@ -44,7 +44,7 @@ Free tiers exist on all of these - whatever you use, log it in the compute-log i
 Deep-EDA phase is ONGOING (started 3 Nov 2026) - nothing here is "done" until the open items are closed:
 
 - [x] Dataset committed in full (`data/`) + processed snapshot (`data/processed_churn.csv.gz`, built in-notebook)
-- [x] Master EDA checklist (`docs/eda-methods-checklist.md` + issue #1) - 41/47 items executed or documented in pass 1; open items tracked in the issue
+- [x] Master EDA checklist (`docs/eda-methods-checklist.md` + issue #1) - 36/48 items ticked with evidence pointers (3 Nov post-audit truth pass); 12 open items are the substantive gap queue (preprocessing decisions, VIF, outliers)
 - [x] `notebooks/instinct-eda.ipynb` - executed EDA pass 1 (tests + executed preprocessing), 0 errors
 - [x] `inferences/instinct-final-inferences.md` - living write-up, corrections kept visible
 - [ ] Deep-dive investigations (iterative, in progress - confound checks, subgroup trends, open questions)

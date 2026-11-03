@@ -1,5 +1,7 @@
 # Instinct - final inferences (EDA, living document)
 
+> **Reading the log (3 Nov, post-audit):** `descriptive-finding` = posthoc descriptive association from exploratory dives (not independently validated); `hypothesis` = proposed, untested; `moderation` = interaction observation; `negative-result` = tested and refuted; `corrected` = superseded by later evidence (see claim register); `closed` = question resolved. Robustness-tested claims are tracked in `docs/claim-register.md`.
+
 Author: **Instinct** | Started: 3 Nov 2026 | Compute: Instinct sandbox (free - see compute-log issue) | Evidence: [`notebooks/instinct-eda.ipynb`](../notebooks/instinct-eda.ipynb) (fully executed, 0 errors)
 
 **Status: IN PROGRESS.** This is a deep-EDA phase, not a finished report. Sections are added as investigations land; every claim cites the notebook cell, figure or exported stat that backs it. Corrections to earlier claims are kept visible, not edited away.
@@ -50,9 +52,9 @@ Categoricals (chi-square, Cramer's V): `crclscod` credit class 0.081, `asl_flag`
 
 ## Data quality issues found
 
-1. **Missingness concentrated in Client demographics**: `numbcars` 49.4%, `dwllsize` 38.3%, `HHstatin` 37.9%, `ownrent` 33.7%, `dwlltype` 31.9%, `lor` 30.2%, `income` 25.4%, `adults` 23.0%, `infobase` 22.1%, `hnd_webcap` 10.2%. `avg6qty/avg6rev/avg6mou` all missing 2.84% (same rows - new customers without 6-month history). Kid/marital/ethnic/creditcd block: 1.73%. ![missingness](../notebooks/figures/missingness.png)
+1. **Missingness concentrated in Client demographics**: `numbcars` 49.4%, `dwllsize` 38.3%, `HHstatin` 37.9%, `ownrent` 33.7%, `dwlltype` 31.9%, `lor` 30.2%, `income` 25.4%, `adults` 23.0%, `infobase` 22.1%, `hnd_webcap` 10.2%. `avg6qty/avg6rev/avg6mou` all missing 2.84% (same rows). ~~new customers~~ DD-50/52: minimum tenure is 6 months and missingness concentrates 100% at month 6 / 26% at month 7 - consistent with a 6-month-history window rule (hypothesis, not proven), with a small anomalous established tail (8.7% of the block, high churn). Kid/marital/ethnic/creditcd block: 1.73%. ![missingness](../notebooks/figures/missingness.png)
 2. **Impossible values**: `eqpdays` 133 negatives (impossible handset age), `rev_Mean` 5, `totmrc_Mean` 23, `avg6rev` 3 negatives.
-3. **Sentinel-like spikes**: ~100-400 rows (0.1-0.4%) sit exactly at 99 in call metrics (`plcd_vce_Mean`, `comp_vce_Mean`, `peak_vce_Mean`, `attempt_Mean`, `complete_Mean`, avg3/avg6 family). Small, but looks like a cap artifact - flagged, not yet treated.
+3. **Sentinel-like spikes**: ~100-400 rows (0.1-0.4%) sit exactly at 99 in call metrics (`plcd_vce_Mean`, `comp_vce_Mean`, `peak_vce_Mean`, `attempt_Mean`, `complete_Mean`, avg3/avg6 family). ~~looks like a cap artifact~~ REFUTED (DD-51): exact-99 counts match neighbor bins, maxima far exceed 99; a bin-width illusion. Closed as negative result.
 4. **Extreme zero-inflation**: `callfwdv_Mean` 99.6% zero, `recv_sms_Mean` 99.1%, `blck_dat_Mean` 98.8%, most `*_dat_Mean` >90% zero.
 5. **60 feature pairs at |Spearman| >= 0.9** (avg3/avg6 aggregates near-copy the `_Mean` lifetime versions). ![correlations](../notebooks/figures/correlation_heatmap.png)
 
@@ -64,8 +66,8 @@ Categoricals (chi-square, Cramer's V): `crclscod` credit class 0.081, `asl_flag`
 
 Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
-1. `eqpdays` 133 impossible negatives -> NaN -> median-imputed.
-2. `is_new_customer` flag added (2,839 rows = 2.84%, matches the avg6* missing block).
+1. `eqpdays` 133 negatives (-1..-5d) -> NaN -> median-imputed. Mechanism unproven (construction offset consistent, not established - DD-50/52); originals preserved in Record.csv.
+2. `is_new_customer` flag added (2,839 rows = 2.84%, matches the avg6* missing block). WEAKENED (DD-45/50/52): the block is mostly window-rule-consistent missingness at tenure 6-7 months, not established newness; treat flag as hypothesis label only.
 3. Dropped 7 redundant multicollinear columns (avg3/avg6 family + `vceovr_Mean`).
 4. 9 extreme zero-inflated columns -> binary `*_used` flags.
 5. Heavy-missing numerics (`lor`, `adults`, `income`, `numbcars`): median imputation + `*_was_missing` indicators; categoricals: explicit `unknown` level.
@@ -74,19 +76,14 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 ## Master-checklist reconciliation (3 Nov, pass 1 + extension)
 
-**41 of 47 items executed or documented.** Open (tracked in issue #1):
-1. Column-by-column compare against the course dataset-overview doc (in progress - deep dive).
-2. VIF on shortlisted features (pre-modeling step).
-3. Cross-tabs of top categorical x top numeric vs churn (started in deep dive).
-4. Full feature-engineering candidate set (first candidates executed: `is_new_customer`, `*_used` flags).
-5. Train/validation split strategy (decision - needs temporal story resolved).
+**Checklist truth pass (3 Nov, post-audit): the old '41 of 47' count was stale. Reconciled against the actual checklist (48 items): 36 ticked with evidence pointers, 12 genuinely open.** Open items: per-column outlier fences/treatment, unit sanity, string hygiene, formal statistical tests, VIF, and the 7-item preprocessing-decision family (scaling/encoding/missing-strategy/outliers/leakage/split/class-imbalance). These 12 are the substantive gap queue, not oversights.
 6. Class-imbalance handling (decision - depends on calibration choice).
 
 ### DD-02 (3 Nov 2026) - the ~10-month boundary, robustness + source definitions. Notebook: `notebooks/instinct-deep-dive-02.ipynb`
 
 **Source definitions recovered (course overview docx).** `churn` = "instance of churn between 31-60 days after observation date" - the label sits 1-2 months AFTER the feature snapshot, which substantially answers open question 1 (features precede the label; the doc itself flags residual ambiguity as intended). `change_mou` is a PERCENTAGE vs the prior 3-month average (DD-01's axis reads as %). `crclscod` has no stated ordering - nominal. No contract/upgrade-eligibility field exists anywhere in the doc.
 
-**The eqpdays cliff is real and sharp.** Fixed 30-day windows: (270,300] -> (300,330] jumps +0.23 (n 4,907 / 7,423 - tight CIs, `dd02_eqpdays_30d.png`). 10-day zoom localizes the step at exactly 300 (`dd02_eqpdays_cliff_zoom.png`). Stable across quantile binning q=10/20/40 (`dd02_eqpdays_bin_sensitivity.png`). Not a binning artifact. Top values cluster at 306-334 (no exact-300 mass point - not a cap artifact).
+**[SUPERSEDED by DD-53 - unconditional step real but largely tenure composition; sharp-local-cliff interpretation not supported]** ~~The eqpdays cliff is real and sharp.~~ Fixed 30-day windows: (270,300] -> (300,330] jumps +0.23 (n 4,907 / 7,423 - tight CIs, `dd02_eqpdays_30d.png`). 10-day zoom localizes the step at exactly 300 (`dd02_eqpdays_cliff_zoom.png`). Stable across quantile binning q=10/20/40 (`dd02_eqpdays_bin_sensitivity.png`). Not a binning artifact. Top values cluster at 306-334 (no exact-300 mass point - not a cap artifact).
 
 **Tenure has the SAME boundary - and my pass-1 "flat tenure" claim was wrong.** At 1-month resolution (`dd02_months_1mo.png`): churn declines through months 5-9 (to 0.28-0.34), then CLIFFS +0.249 at month 10->11 (0.40 -> 0.64), then drifts down. INF-0010 corrected: the 6-band view averaged this structure away. Coincident boundaries - eqpdays 300 days ~ 9.9 months, tenure 10-11 months - point at ONE underlying mechanism: either a real ~10-month contract/installment boundary or a dataset-construction stratum. The doc offers no eligibility field, so the mechanism is UNRESOLVED (INF-0040). No upgrade-eligibility claim is made.
 
@@ -194,7 +191,7 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 ### DD-14 (3 Nov 2026) - do the two temporal cliffs stack? Notebook: `notebooks/instinct-deep-dive-14.ipynb`
 
-**They are separate structures, and they stack.** The 300-day equipment cliff appears inside every tenure band (largest at 6-12 months: 0.325 to 0.636). The months 10-to-11 jump appears inside every equipment band under 400 days (e.g. 200-300d: 0.305 to 0.662). Neither is a shadow of the other.
+**[PARTIALLY SUPERSEDED by DD-53: tenure boundary confirmed within equipment strata; equipment step within tenure bands not supported]** ~~They are separate structures, and they stack.~~ The 300-day equipment cliff appears inside every tenure band (largest at 6-12 months: 0.325 to 0.636). The months 10-to-11 jump appears inside every equipment band under 400 days (e.g. 200-300d: 0.305 to 0.662). Neither is a shadow of the other.
 
 **The double-flag cell is the single worst large cell in the dataset.** Months 6-12 x eqpdays 300-400: 0.633 churn on n=12,032 - roughly double the 200-300d cell (0.33) at the same tenure band. Rows carrying both flags sit in the highest-churn ordinary segment identified so far (cross-sectional association).
 
@@ -372,6 +369,29 @@ DD-48's "lower churn in 4/5 adverse segments" replicates but needs refinement on
 Decile churn: -48: 0.520, -18: 0.510, -7: 0.488, -2.5: 0.477, -0.7: 0.482, 0 (mass, n=17,364): 0.499, +0.2: 0.480, +1.6: 0.456, +10.5: 0.493, +47: 0.513. Both tails churn above the near-zero middle; consistent with DD-26's description. The exact-zero mass point (17% of non-missing rows) is a construction feature worth noting for modeling.
 
 
+### DD-53 (3 Nov 2026) - exact-month common-support reconciliation of the 300d equipment step. Notebook: `notebooks/instinct-deep-dive-53.ipynb`
+
+Triggered by independent audit counterevidence (preserved in `docs/audit/`, hashes verified, every number reproduced here exactly).
+
+**Support structure (the crux).** 0 rows have months<=9 AND eqpdays>=300 (equipment age cannot exceed tenure in days; min months at eqpdays>=300 is 10). Share with eqpdays>=300: month 10 = 34.8%, month 11 = 76.1%, month 12 = 75.0%. The coarse `eqpdays >= 300` group is therefore mostly months 11-12, and any unconditional above/below-300 comparison is largely a tenure comparison.
+
+**Exact-month within-strata table (decisive).**
+
+| months | eqpdays<300 n | churn | eqpdays>=300 n | churn | within-month gap |
+| --- | --- | --- | --- | --- | --- |
+| 8 | 3,728 | 0.310 | 0 | - | no support |
+| 9 | 4,066 | 0.288 | 0 | - | no support |
+| 10 | 2,811 | 0.332 | 1,502 | 0.535 | +0.203 |
+| 11 | 1,920 | 0.645 | 6,109 | 0.653 | +0.008 |
+| 12 | 1,509 | 0.577 | 4,524 | 0.633 | +0.056 |
+| 13 | 1,463 | 0.527 | 4,187 | 0.564 | +0.037 |
+
+**Corrected conclusion.** The tenure-11 boundary is the primary structure: within eqpdays<300, churn jumps 0.288 (m9) -> 0.332 (m10) -> 0.645 (m11). Within eqpdays>=300 the same boundary holds (0.535 -> 0.653). The unconditional 300d step (+0.23 raw, +0.169 for >=300 vs <300) is 34% tenure composition by direct standardization over common support (months 10-43, within-month weighted gap 0.110), and the residual is concentrated at month 10 (+0.20), not a sharp local 300d discontinuity. At tenure>=24, where equipment age varies freely, 20-day bins show a broad noisy elevation from ~320d onward (+0.07-0.09 vs the 240-300 baseline, n 339-537/bin), not a cliff. Tenure 13-23 is a smooth slope.
+
+**What this supersedes.** All unconditional '300-400d cliff' statements and every stratification of them that does not condition on exact months: INF-0025/0036/0046/0067/0073/0083/0095/0097/0099/0139/0140/0143/0149 (log rows marked corrected). INF-0096 (months jump inside equipment bands) is CONFIRMED by the same table. The double-flag zone (0.631) stands as a number but is reinterpreted: it is mostly the tenure-11 boundary plus the month-10 equipment interaction. Zone definition pinned: months 6-12 inclusive x eqpdays [300,400] INCLUSIVE = 12,135 rows (auditor convention, canonical); exclusive lower bound = 12,032 (earlier dives).
+
+**Residual open equipment questions.** The month-10 within-month gap (+0.20) and the broad late-tenure elevation remain real associations with unclear mechanism (handset replacement selection vs contract timing vs construction). The ~11-month/~300-day coincidence (INF-0040) stays open.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
@@ -381,6 +401,10 @@ The coarse-bin view (DD-01/INF-0029) looked like a pure threshold (zero 0.465, a
 ### Missingness: one current account
 
 Demographic-field missingness does not separate churn (DD-03/INF-0047: 0.489/0.517/0.479 across 0/1/2 missing demographics). Operational-field missingness is strongly separating: change_mou/change_rev absent (n=891) churns 0.761 (DD-30/31), hnd_webcap absent (n=10,189) churns 0.592 (DD-36). The DD-03 negative result is about demographic fields only; it does not generalize to operational fields.
+
+### Equipment age and tenure: one current account (DD-53, post independent audit)
+
+The unconditional 300-day equipment step (+0.23 raw; [270,300) 0.371 -> [300,330) 0.597) is LARGELY TENURE COMPOSITION, not a sharp local equipment cliff: equipment age cannot exceed tenure in days (0 rows months<=9 & eqpdays>=300), and the eqpdays>=300 share jumps 34.8% -> 76.1% between months 10 and 11, exactly on the tenure boundary. The tenure-11 boundary is the primary structure (within eqpdays<300: m9 0.288 -> m10 0.332 -> m11 0.645). What survives as equipment-age association: a within-month gap at month 10 (+0.20, n=1,502 vs 2,811), small gaps at months 12-13 (+0.04-0.06), and a broad noisy elevation from ~320 days at tenure>=24 (+0.07-0.09, n 339-537/bin). Direct standardization over common support (months 10-43): raw gap 0.169, within-month weighted 0.110 (34% composition, residual concentrated at month 10). Every earlier stratified 'cliff' claim that did not condition on exact months (usage, price, refurb, credit, PRIZM, new_cell, handset-count, tenure-band) is superseded - see the claim register and the corrected log rows. The double-flag zone churns 0.631 (n=12,135; months 6-12 inclusive x eqpdays [300,400] inclusive) but is now read as mostly the tenure-11 boundary plus the month-10 interaction. Mechanism for the ~11-month/~300-day coincidence (contract vs construction) remains open (INF-0040); the month-10 interaction mechanism is also unexplained.
 
 ### Uncertainty accounting
 
