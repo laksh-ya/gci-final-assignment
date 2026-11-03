@@ -1,0 +1,150 @@
+{
+ "split_half": [
+  {
+   "label": "base",
+   "A": {
+    "n": 49934,
+    "churn": 0.4949
+   },
+   "B": {
+    "n": 50066,
+    "churn": 0.4963
+   }
+  },
+  {
+   "label": "double-flag zone",
+   "A": {
+    "n": 6018,
+    "churn": 0.6226
+   },
+   "B": {
+    "n": 6117,
+    "churn": 0.639
+   }
+  },
+  {
+   "label": "eqpdays 300-400",
+   "A": {
+    "n": 10446,
+    "churn": 0.5877
+   },
+   "B": {
+    "n": 10582,
+    "churn": 0.5961
+   }
+  },
+  {
+   "label": "change_* missing",
+   "A": {
+    "n": 467,
+    "churn": 0.7645
+   },
+   "B": {
+    "n": 424,
+    "churn": 0.7571
+   }
+  },
+  {
+   "label": "hnd_webcap missing",
+   "A": {
+    "n": 5002,
+    "churn": 0.588
+   },
+   "B": {
+    "n": 5187,
+    "churn": 0.5949
+   }
+  },
+  {
+   "label": "low-rev + heavy overage",
+   "A": {
+    "n": 970,
+    "churn": 0.6072
+   },
+   "B": {
+    "n": 922,
+    "churn": 0.5987
+   }
+  },
+  {
+   "label": "any completed data",
+   "A": {
+    "n": 6729,
+    "churn": 0.4533
+   },
+   "B": {
+    "n": 6664,
+    "churn": 0.467
+   }
+  },
+  {
+   "label": "zero voice activity",
+   "A": {
+    "n": 4008,
+    "churn": 0.5681
+   },
+   "B": {
+    "n": 4062,
+    "churn": 0.5798
+   }
+  }
+ ],
+ "bonferroni500": [
+  {
+   "label": "base",
+   "n": 100000,
+   "churn": 0.4956,
+   "lo": 0.4898,
+   "hi": 0.5014
+  },
+  {
+   "label": "double-flag zone",
+   "n": 12135,
+   "churn": 0.6309,
+   "lo": 0.6147,
+   "hi": 0.6468
+  },
+  {
+   "label": "eqpdays 300-400",
+   "n": 21028,
+   "churn": 0.5919,
+   "lo": 0.5794,
+   "hi": 0.6043
+  },
+  {
+   "label": "change_* missing",
+   "n": 891,
+   "churn": 0.7609,
+   "lo": 0.7049,
+   "hi": 0.8092
+  },
+  {
+   "label": "hnd_webcap missing",
+   "n": 10189,
+   "churn": 0.5915,
+   "lo": 0.5735,
+   "hi": 0.6093
+  },
+  {
+   "label": "low-rev + heavy overage",
+   "n": 1892,
+   "churn": 0.6031,
+   "lo": 0.5612,
+   "hi": 0.6435
+  },
+  {
+   "label": "any completed data",
+   "n": 13393,
+   "churn": 0.4601,
+   "lo": 0.4443,
+   "hi": 0.4759
+  },
+  {
+   "label": "zero voice activity",
+   "n": 8070,
+   "churn": 0.574,
+   "lo": 0.5537,
+   "hi": 0.594
+  }
+ ]
+}

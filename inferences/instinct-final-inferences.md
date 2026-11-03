@@ -352,6 +352,10 @@ Demographic-field missingness does not separate churn (DD-03/INF-0047: 0.489/0.5
 
 Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were selected as extremes across dozens of searched cells, so their CIs overstate confidence (exploratory selection / multiplicity). DD-38 adds a split-half replication treatment.
 
+### DD-38 (3 Nov 2026) - repeated-search robustness. Notebook: `notebooks/instinct-deep-dive-38.ipynb`
+
+**Headline cells survive both treatments.** (a) Split-half replication: all 8 headline cells agree across random halves within 1.6pp (zone 0.623/0.639, change-missing 0.765/0.757, worst overage cell 0.607/0.599). (b) Extreme-multiplicity intervals (Bonferroni-style z=3.67 for ~500 searched cells): every headline cell remains disjoint from base [0.490, 0.501] - zone [0.615, 0.647], eqpdays band [0.579, 0.604], change-missing [0.705, 0.809], low-rev+heavy-overage [0.561, 0.644], any-data [0.444, 0.476], zero-voice [0.554, 0.594]. Stated limit: split-half measures sampling stability on one generative dataset; no temporal holdout is possible (no date column), so true out-of-time generalization remains untested.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
