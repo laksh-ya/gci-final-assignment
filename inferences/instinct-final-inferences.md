@@ -443,6 +443,12 @@ Gap item (direct standardization, no model). Grid: exact months 6-23 + 24+ poole
 
 **Caveats.** Conditioning is on the tenure/equipment grid only; other confounding remains; restricted common support changes the described population. These are descriptive standardizations, not causal adjustments.
 
+### DD-62 (3 Nov 2026) - ethnic + dualband dedicated checks (the two uncovered screen leads). Notebook: `notebooks/instinct-deep-dive-62.ipynb`
+
+**dualband (5 levels):** Y 0.487 (n=72,265) vs N 0.537 (n=23,196), raw -0.050 -> standardized -0.037 over 39 common cells - a modest gap that mostly survives tenure/equipment standardization. T (n=4,316) 0.422, U (n=222) 0.347 (thin). Dualband-capable handset owners churn less; semantics unverified (dual-band radio support is the likely reading - plausible but not doc-confirmed).
+
+**ethnic (18 levels):** the DD-59 range of 0.184 was small-level noise: largest levels N 0.489 (n=33,389), H 0.508 (n=13,623), S 0.491 (n=12,747), U 0.500 (n=10,945); the extreme is Z 0.397 at n=4,425. The top-2 contrast (N vs H) is raw -0.020 -> standardized -0.029 over 37 cells - a ~2-3pp gap, not a story. The Z-level dip is the only notable cell and would need its own support check before any claim.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
