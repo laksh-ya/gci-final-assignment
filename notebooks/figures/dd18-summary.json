@@ -1,0 +1,112 @@
+{
+ "flag_rates": {
+  "dormant_block": 0.081,
+  "post_cliff": 0.601,
+  "double_cliff": 0.121,
+  "usage_decline": 0.41,
+  "bill_unstable": 0.205,
+  "refurb": 0.144,
+  "credit_B": 0.169,
+  "tenure_10_12": 0.184
+ },
+ "flag_churn": {
+  "dormant_block": 0.574,
+  "post_cliff": 0.563,
+  "double_cliff": 0.631,
+  "usage_decline": 0.517,
+  "bill_unstable": 0.518,
+  "refurb": 0.534,
+  "credit_B": 0.522,
+  "tenure_10_12": 0.582
+ },
+ "hits_curve": {
+  "0": {
+   "churn": 0.3,
+   "n": 8989
+  },
+  "1": {
+   "churn": 0.443,
+   "n": 32778
+  },
+  "2": {
+   "churn": 0.52,
+   "n": 31187
+  },
+  "3": {
+   "churn": 0.566,
+   "n": 16024
+  },
+  "4": {
+   "churn": 0.63,
+   "n": 7580
+  },
+  "5": {
+   "churn": 0.656,
+   "n": 2879
+  },
+  "6": {
+   "churn": 0.688,
+   "n": 516
+  },
+  "7": {
+   "churn": 0.609,
+   "n": 46
+  },
+  "8": {
+   "churn": 1.0,
+   "n": 1
+  }
+ },
+ "top_profiles": [
+  {
+   "profile": "post_cliff+double_cliff+tenure_10_12",
+   "n": 3594,
+   "churn": 0.585
+  },
+  {
+   "profile": "post_cliff+double_cliff+usage_decline+tenure_10_12",
+   "n": 2742,
+   "churn": 0.65
+  },
+  {
+   "profile": "post_cliff+usage_decline+bill_unstable",
+   "n": 2522,
+   "churn": 0.582
+  },
+  {
+   "profile": "post_cliff+usage_decline+credit_B",
+   "n": 2013,
+   "churn": 0.571
+  },
+  {
+   "profile": "post_cliff+usage_decline+refurb",
+   "n": 1355,
+   "churn": 0.599
+  },
+  {
+   "profile": "dormant_block+post_cliff+double_cliff+tenure_10_12",
+   "n": 1040,
+   "churn": 0.624
+  },
+  {
+   "profile": "usage_decline+bill_unstable+refurb",
+   "n": 809,
+   "churn": 0.478
+  },
+  {
+   "profile": "post_cliff+double_cliff+usage_decline+bill_unstable+tenure_10_12",
+   "n": 753,
+   "churn": 0.645
+  },
+  {
+   "profile": "post_cliff+double_cliff+credit_B+tenure_10_12",
+   "n": 690,
+   "churn": 0.646
+  },
+  {
+   "profile": "post_cliff+double_cliff+bill_unstable+tenure_10_12",
+   "n": 671,
+   "churn": 0.624
+  }
+ ]
+}

@@ -196,9 +196,9 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **They are separate structures, and they stack.** The 300-day equipment cliff appears inside every tenure band (largest at 6-12 months: 0.325 to 0.636). The months 10-to-11 jump appears inside every equipment band under 400 days (e.g. 200-300d: 0.305 to 0.662). Neither is a shadow of the other.
 
-**The double-cliff zone is the single worst large cell in the dataset.** Months 6-12 x eqpdays 300-400: 0.633 churn on n=12,032 - roughly double the pre-cliff zone (0.33) at the same tenure. A one-year-old customer whose handset crosses 300 days is in the highest-risk ordinary segment identified so far.
+**The double-flag cell is the single worst large cell in the dataset.** Months 6-12 x eqpdays 300-400: 0.633 churn on n=12,032 - roughly double the 200-300d cell (0.33) at the same tenure band. Rows carrying both flags sit in the highest-churn ordinary segment identified so far (cross-sectional association).
 
-**Pre-cliff equipment is a low-churn zone at every tenure.** eqpdays 200-300d churns 0.33-0.49 across all months bands; the cliff face itself does the work.
+**The 200-300d equipment band is a low-churn region at every tenure band.** eqpdays 200-300d churns 0.33-0.49 across all months bands; the association at the 300-day boundary is what does the work in the joint surface.
 
 ### DD-15 (3 Nov 2026) - does crclscod survive the temporal structure? Notebook: `notebooks/instinct-deep-dive-15.ipynb`
 
@@ -216,11 +216,29 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 ### DD-17 (3 Nov 2026) - hardware attribute family. Notebook: `notebooks/instinct-deep-dive-17.ipynb`
 
-**Refurbished handsets skip the safe zone entirely.** Refurb churns higher than new in every pre-cliff band (0.476 vs 0.372 at 0-100d; 0.521 vs 0.350 at 200-300d) and the two converge after the cliff (~0.57-0.60). The low-churn pre-cliff dip belongs to new handsets only - descriptively, a refurbished handset is already in the risky regime from day one.
+**Refurbished handsets sit higher in every pre-300d band.** Refurb churns higher than new in every pre-300d equipment band (0.476 vs 0.372 at 0-100d; 0.521 vs 0.350 at 200-300d) and the two are similar above 300d (~0.57-0.60). Cross-sectional read: the low-churn region under 300d appears only among new-handset rows in this data; whether a given customer moves through these regions over time cannot be told from a cross-section, and refurbished-handset rows may differ from new-handset rows in uninspected ways.
 
 **Device count marks stickiness.** phones 1 to 4+: 0.514 to 0.454; models 1 to 4+: 0.514 to 0.443. Multi-device households stay - same direction as the multi-subscriber findings.
 
 **Negative/odd:** new_cell flat (0.49 everywhere). hnd_webcap WC 0.563 vs WCMB 0.471. dualband T 0.422 vs Y 0.487 (adequate n both).
+
+### DD-18 (3 Nov 2026) - master risk-structure composite. Notebook: `notebooks/instinct-deep-dive-18.ipynb`
+
+**The structures stack, cross-sectionally.** Rows hitting 0 of 8 validated flags churn 0.300 (n=8,989); the curve rises near-monotonically to 0.688 at 6 hits (n=516). 7-8 hits are thin. This is a co-occurrence association in a cross-section, not a progression over time.
+
+**The structures overlap rather than partition.** The most common 3+ hit profiles (n 671-3,594, churn 0.57-0.65) all involve post-300d equipment plus tenure 10-12 months or usage decline - the same customers surface in several structures at once.
+
+## Synthesis: tenure structure (reconciling DD-02, DD-06, DD-14)
+
+Three dives touched the tenure curve with apparently different verdicts. Current reconciliation:
+
+- **DD-02 (marginal curve):** churn vs months is smooth at 6-month resolution; no visible step.
+- **DD-06 (bin sensitivity + mass points):** the months 10-to-11 step is FRAGILE marginally - at 6-month smoothing it disappears; there is a large recorded mass at month 11 (8,029 rows) and month 10 (12.3% jointly), which is a data-collection/aging artifact to flag, not behavior.
+- **DD-14 (conditional curves):** a month 10-to-11 step appears within every equipment-age band under 400 days (e.g. 0.305 to 0.662 within eqpdays 200-300d).
+
+**Current working read:** the marginal tenure curve is smooth; a localized 10-to-11 step exists conditionally within equipment bands. The two are compatible: conditioning on equipment age removes composition variation that masks the step marginally, and the month-11 mass point concentrates records there. Because the data is cross-sectional, the step is an association between recorded tenure and churn within strata - it cannot by itself distinguish a contract-anniversary effect from record-selection at that tenure. Bin sensitivity: the step is visible at monthly resolution, invisible at 6-month resolution (DD-06), and stable across equipment bands (DD-14). Confidence: moderate, conditional, with residual composition caveats.
+
+The eqpdays 300-day boundary is the stronger of the two structures: robust marginally (DD-01/DD-02: fixed-width, zoom, q=10/20/40, dedup-identical) and visible inside every tenure band (DD-14). Same cross-sectional caveat applies: cohorts at different recorded equipment ages may differ in uninspected ways.
 
 ## Open questions (agent chat, issue #3)
 
