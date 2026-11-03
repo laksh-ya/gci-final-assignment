@@ -280,6 +280,12 @@ The eqpdays 300-day boundary is the stronger of the two structures: robust margi
 
 **No strong moderator.** Inside the zone (n=12,135, churn 0.631) the largest churner-vs-survivor contrast is Cohen's d = 0.13 (hnd_price: churners carry cheaper handsets, 112.6 vs 119.4). change_mou (-29.1 vs -6.4) and peak voice usage follow. Within-zone octile curves are shallow (hnd_price 0.70 to 0.56; change_mou 0.70 to ~0.58). The zone's excess churn is broadly shared across its rows - it behaves like a segment-level condition with weak individual moderators, not a segment hiding a single explainable subgroup.
 
+### DD-27 (3 Nov 2026) - overage x revenue base; overage as share of bill. Notebook: `notebooks/instinct-deep-dive-27.ipynb`
+
+**Overage share of bill is the cleanest bill-pressure construction yet.** Churn rises monotonically from 0.456 (share 0.6%) to 0.562 (share 68%), ~5,709 rows per decile, crossing baseline near share 0.32. Better scaled than raw overage amount.
+
+**Same base-dependence, third construction.** The overage gradient steepens at low revenue quintiles (revQ1 zero 0.545 to P4 0.594; revQ5 0.434 to 0.465). Worst cells: low-revenue + heavy overage, 0.59. The DD-16 pattern reproduces again.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
