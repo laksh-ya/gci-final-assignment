@@ -406,6 +406,10 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Other source checks.** 133 rows have negative eqpdays (-1 to -5 days, churn 0.353) - construction artifact for newly-issued equipment, matching PROCESSED.md's documented fix. avg3mou is never NaN anywhere (its missing-looking rows are zeros). Doc semantics recorded verbatim: asl_flag = 'Account spending limit'; new_cell = 'New cell phone user' (consistent with DD-39's null result); months = 'Total number of months in service'.
 
+### DD-51 (3 Nov 2026) - the 99-cap artifact, closed. Notebook: `notebooks/instinct-deep-dive-51.ipynb`
+
+**INF-0015's suspicion is refuted.** Exact-99 counts match their neighbor bins across attempt/complete/comp_vce/peak_vce/avg3qty/avg6qty/plcd (e.g. avg3qty: 330 at 99 vs 339/355/335 at 98/100/101), column maxima reach thousands (no capping), and churn at 99 is baseline. The open observation is closed as a negative result; the earlier reading was a bin-width illusion.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
