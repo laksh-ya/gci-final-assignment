@@ -20,4 +20,6 @@ Method: git archive HEAD -> /tmp/audit-dd clean dir; jupyter nbconvert --execute
 - CSVs (4): BYTE-MATCH (dd54_screen, dd56_decisions, dd59_screen_cat, dd60_outlier_sensitivity)
 - PNGs (5): PIXEL-MATCH via PIL ImageChops (dd54_screen, dd55_vif, dd59_screen_cat, dd60_outliers, dd61_standardization)
 
-Result: 11/11 notebooks clean-dir reproducible; combined coverage now DD-01..63 (prior audit covered 52).
+Result: 11/11 notebooks clean-dir reproducible; combined coverage DD-01..63 (prior audit covered 52).
+
+DD-64 extension (21:13 IST): clean-dir EXEC PASS; dd64-summary.json + dd64_normalization.csv BYTE-MATCH; dd64_experiments.png BYTE-MATCH. Combined coverage now DD-01..64 (all 63 tracked notebooks).

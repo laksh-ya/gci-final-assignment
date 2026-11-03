@@ -8,11 +8,26 @@ One-page state of the FA deep-EDA for the 7 Nov review gate. Everything below li
 - Deep dives: DD-01..64 (61 executable notebooks + 2 doc-only) + instinct-eda base = 63 notebooks. Reproducibility: DD-01..52 from prior audit; DD-53..63 audited today (11/11 clean-dir PASS from pristine HEAD; 11 JSON summaries exact match, 4 CSVs byte-match, 5 PNGs pixel-match) - docs/audit/repro-audit-dd53-63.md. DD-64 executed in-repo (audit extension for it pending next cycle).
 - Independent auditor artifacts preserved: docs/audit/independent_recompute.py, recompute_output.txt, audit_report.md.
 
-## Inference log counts (unique rows, inferences/instinct-inference-log.csv)
-- Total: **174** unique INF rows.
-- By class: {'descriptive-finding': 124, 'hypothesis': 7, 'negative-result': 16, 'observation': 22, 'corrected': 2, 'moderation': 3}.
-- By status: {'current': 147, 'closed': 4, 'open': 2, 'corrected': 18, 'weakened': 1, 'hypothesis': 2}.
-- Corrections are first-class rows (status corrected/weakened), each pointing at the dive that corrected it.
+## Inference log reconciliation (one source: inferences/instinct-inference-log.csv, verified 21:13 IST)
+
+Denominator definitions (state which one a claim uses):
+- **Log rows = 174**: every INF entry ever written; audit history, includes superseded claims. IDs contiguous INF-0001..INF-0174, no duplicates, no gaps (computed).
+- **Standing rows = 155**: rows whose status is not corrected or weakened (174 - 19 superseded-as-stated).
+- **Currently asserted = 147** (status=current), of which standing-by-class: 108 descriptive-finding, 22 observation, 12 negative-result, 2 hypothesis, 2 moderation, plus 2 correction-notice rows (class=corrected, status=current; they assert the correction itself).
+
+Class (what kind of claim) and status (lifecycle) are independent dimensions; both sum to 174 exactly:
+
+| class | current | corrected | weakened | closed | open | hypothesis | row total |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| descriptive-finding | 108 | 15 | 0 | 0 | 0 | 1 | 124 |
+| observation | 22 | 0 | 0 | 0 | 0 | 0 | 22 |
+| negative-result | 12 | 3 | 0 | 1 | 0 | 0 | 16 |
+| hypothesis | 1 | 0 | 1 | 3 | 2 | 0 | 7 |
+| moderation | 2 | 0 | 0 | 0 | 0 | 1 | 3 |
+| corrected (notice rows) | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| column total | 147 | 18 | 1 | 4 | 2 | 2 | 174 |
+
+Supersession: 19 rows (18 corrected + 1 weakened) no longer stand as originally stated; each names its correcting dive. No duplicate claim IDs exist, so no row double-counts another's claim.
 
 ## Artifact index
 - Notebooks: notebooks/instinct-deep-dive-01..64.ipynb + instinct-eda.ipynb.
@@ -39,7 +54,7 @@ One-page state of the FA deep-EDA for the 7 Nov review gate. Everything below li
 ## Measured effort vs the 100h/1000-inference framing
 - Measured kernel time (nbconvert): ~15 min through DD-58 + ~1 min today (DD-59..64).
 - Recorded elapsed work bursts: ~165 min cumulative (commit-timestamp bursts, each <= 6 min, none spanning wake gaps; idle time never counted).
-- Unique inference rows: 174. The 100h/1000-inference targets are ambition framing from the owner, not completion criteria; at 174 rows and ~3h measured, the descriptive scope is near exhaustion - further count growth would require padding, which is excluded by instruction.
+- Unique inference rows: 174 log rows / 155 standing / 147 currently asserted (definitions above). The 100h/1000-inference targets are ambition framing from the owner, not completion criteria; at 174 rows and ~3h measured, the descriptive scope is near exhaustion - further count growth would require padding, which is excluded by instruction.
 
 ## Scope statement
 Descriptive scope is approaching genuine exhaustion without modeling: every checklist item is either done-with-evidence or explicitly modeling-stage. The remaining productive work is report synthesis (owner's stage) plus the parked owner decisions (business angle A/B/C, AI-use survey answers) which are NOT prerequisites for EDA completeness. If a reviewer finds a descriptive gap not covered here, it reopens the queue - the queue is closed only in the sense that no known descriptive item remains.
