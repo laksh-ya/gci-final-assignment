@@ -537,7 +537,7 @@ Per-month support-gated contrasts (n>=150/arm), mean gap per tenure third: care_
 
 ### DD-81 (3 Nov 2026) - inside the month-11 peak. Notebook: `notebooks/instinct-deep-dive-81.ipynb`
 
-m11 churners vs non-churners separate on the SAME axes as elsewhere, at higher level: change_mou median -15.3 vs -4.3 (declining momentum), mou_Mean median 374 vs 433, zero-usage share 2.2% vs 0.6%; equipment medians identical (320 vs 318). At calm m8 the directions match (change_mou -12.3 vs -4.5) though early-tenure churners use MORE (median 507 vs 450). Observed cell contrasts: the peak is not a different phenomenon in kind - usage-momentum decline separates churners at m11 too.
+m11 churners vs non-churners separate on the SAME axes as elsewhere, at higher level: change_mou median -15.3 vs -4.3 (declining momentum), mou_Mean median 374 vs 433, zero-usage share 2.2% vs 0.6%; equipment medians identical (320 vs 318). At calm m8 the directions match (change_mou -12.3 vs -4.5) though early-tenure churners use MORE (median 507 vs 450). Observed cell contrasts: on the axes examined, churners at m11 separate in the same directions at higher level; whether the peak is a different phenomenon in kind is NOT established by matching a few axes.
 
 ### DD-83 (3 Nov 2026) - dormancy taxonomy + hnd_price_missing profile. Notebook: `notebooks/instinct-deep-dive-83.ipynb`
 
@@ -553,7 +553,7 @@ Joint ladder (webcap x dualband, n>=200): WCMB-T 0.422 and WCMB-N/Y ~0.47 vs WC 
 
 ### DD-85 (3 Nov 2026) - the month-6 entry cohort. Notebook: `notebooks/instinct-deep-dive-85.ipynb`
 
-m6 rows (n=1,295): eqpdays max 196 days - no entry-cohort equipment is older than ~6.3 months (window-local bound confirmed at the floor). m6 churners vs non: higher usage (mou 625 vs 485), higher revenue (57.3 vs 50.4), overage median 19.5 vs 6.4, more negative change_mou (-14.5 vs -3.6), more care calls (1.0 vs 0.67). Earliest-observable exits are high-usage, high-overage, declining-momentum accounts. avg6 100% missing at m6 (window rule); new_cell flat at m6 too.
+m6 rows (n=1,295): eqpdays max 196 days - no entry-cohort equipment is older than ~6.3 months (window-local bound confirmed at the floor). m6 churners vs non: higher usage (mou 625 vs 485), higher revenue (57.3 vs 50.4), overage median 19.5 vs 6.4, more negative change_mou (-14.5 vs -3.6), more care calls (1.0 vs 0.67). Churn-labeled rows at the minimum recorded tenure are high-usage, high-overage, declining-momentum accounts. avg6 100% missing at m6 (window rule); new_cell flat at m6 too.
 
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 

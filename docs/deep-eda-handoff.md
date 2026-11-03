@@ -1,37 +1,37 @@
-# Deep-EDA handoff snapshot (canonical) - 3 Nov 2026, 21:15 IST
+# Deep-EDA handoff snapshot (canonical) - 3 Nov 2026, refreshed 21:40 IST
 
 One-page state of the FA deep-EDA for the 7 Nov review gate. Everything below links to tracked evidence; nothing here is aspirational.
 
 ## Coverage (evidence-linked)
-- Methods checklist: **44/48 ticked, 4 open** - docs/eda-methods-checklist.md. Every tick carries a DD reference; verified by re-reading each line after the auditor's false-tick finding.
-- The 4 open items are all modeling-stage by construction (shortlisted-feature VIF, leakage temporal audit, split strategy, class-imbalance handling) and each line says so explicitly. They are not EDA gaps and not owner blockers; they activate when the report/modeling stage begins.
-- Deep dives: DD-01..65 = 65 labels; labels 43 and 49 are doc-only, so 63 numbered notebooks + base instinct-eda.ipynb = 64 notebooks total. Reproducibility: DD-01..52 prior audit; DD-53..64 clean-dir PASS (11 JSON exact, 4 CSV byte-match, 5 PNG pixel-match, DD-64 byte-match) - docs/audit/repro-audit-dd53-63.md; DD-65 and the DD-60/61/64 figure revisions audited in the same pass (see audit doc addendum).
+- Methods checklist: **45/48 ticked, 3 open** - docs/eda-methods-checklist.md. Every tick carries a DD reference; verified by re-reading each line after the auditor's false-tick finding.
+- The 3 open items are all modeling-stage by construction (shortlisted-feature VIF, split strategy, class-imbalance handling) and each line says so explicitly. They are not EDA gaps and not owner blockers; they activate when the report/modeling stage begins.
+- Deep dives: DD-01..85 = 85 labels; labels 43 and 49 are doc-only, so 83 numbered notebooks + base instinct-eda.ipynb = 84 notebooks total. Reproducibility: DD-01..65 clean-dir PASS (docs/audit/repro-audit-dd53-63.md + addenda); DD-66..85 audit in progress at this refresh (see docs/audit/repro-audit-dd66-85.md when present).
 - Independent auditor artifacts preserved: docs/audit/independent_recompute.py, recompute_output.txt, audit_report.md.
 
-## Inference log reconciliation (one source: inferences/instinct-inference-log.csv, verified 21:19 IST)
+## Inference log reconciliation (one source: inferences/instinct-inference-log.csv, verified 21:38 IST)
 
 Denominator definitions (state which one a claim uses):
-- **Log rows = 177**: every INF entry ever written; audit history, includes superseded claims. IDs contiguous INF-0001..INF-0177, no duplicates, no gaps (computed).
-- **Standing rows = 158**: rows whose status is not corrected or weakened (177 - 19 superseded-as-stated).
-- **Currently asserted = 150** (status=current): 110 descriptive-finding + 22 observation + 13 negative-result + 1 hypothesis + 2 moderation + 2 corrected = 150.
+- **Log rows = 204**: every INF entry ever written; audit history, includes superseded claims. IDs contiguous INF-0001..INF-0204, no duplicates, no gaps (computed 21:38 IST).
+- **Standing rows = 185**: rows whose status is not corrected or weakened (204 - 19 superseded-as-stated).
+- **Currently asserted = 176** (status=current): 132 descriptive-finding + 24 observation + 15 negative-result + 1 hypothesis + 2 moderation + 2 corrected = 176.
 
 Class (what kind of claim) and status (lifecycle) are independent dimensions; both sum to 177 exactly:
 
 | class | current | corrected | weakened | closed | open | hypothesis | row total |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| descriptive-finding | 110 | 15 | 0 | 0 | 0 | 1 | 126 |
-| observation | 22 | 0 | 0 | 0 | 0 | 0 | 22 |
-| negative-result | 13 | 3 | 0 | 1 | 0 | 0 | 17 |
-| hypothesis | 1 | 0 | 1 | 3 | 2 | 0 | 7 |
+| descriptive-finding | 132 | 15 | 0 | 0 | 0 | 1 | 148 |
+| observation | 24 | 0 | 0 | 0 | 0 | 0 | 24 |
+| negative-result | 15 | 3 | 0 | 1 | 0 | 0 | 19 |
+| hypothesis | 1 | 0 | 1 | 3 | 3 | 0 | 8 |
 | moderation | 2 | 0 | 0 | 0 | 0 | 1 | 3 |
 | corrected | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| column total | 150 | 18 | 1 | 4 | 2 | 2 | 177 |
+| column total | 176 | 18 | 1 | 4 | 3 | 2 | 204 |
 
-Supersession: 19 rows (18 corrected + 1 weakened) no longer stand as originally stated; each names its correcting dive. ID uniqueness establishes row identity only; it does NOT prove claim-level de-duplication (two rows could state the same claim under different IDs) - no claim-level duplicate audit has been run and none is claimed.
+Supersession: 19 rows (18 corrected + 1 weakened) no longer stand as originally stated; each names its correcting dive. ID uniqueness establishes row identity only; it does NOT prove claim-level de-duplication. Claim-level audit: docs/audit/claim-dedup.md (lexical heuristic, refreshed on the 204-row log) - the only duplicate family it detects is the already-corrected equipment-cliff family; among the 185 standing rows it detects no duplicates at thresholds >= 0.3 (2 two-row pairs at 0.25). The method cannot establish semantic distinctness, so no distinct-claim count toward the 1000 target is claimed.
 
 ## Artifact index
-- Notebooks: notebooks/instinct-deep-dive-01..64.ipynb + instinct-eda.ipynb.
-- Figures/data artifacts: notebooks/figures/ - 126 PNGs, 63 summary JSONs, 5 CSVs, all notebook-named (ddNN-*). Decisive figures inspected pixel-level today: dd61_standardization.png (raw vs standardized gaps), dd64_experiments.png (4-panel experiment summary), dd60_outliers.png (trim sensitivity).
+- Notebooks: notebooks/instinct-deep-dive-01..85.ipynb (labels 43/49 doc-only) + instinct-eda.ipynb = 84 notebooks.
+- Figures/data artifacts: notebooks/figures/ - 126 PNGs, 84 summary JSONs, 6 CSVs, all notebook-named (ddNN-*). DD-66..85 are summary-only dives (20 JSON + 1 CSV, no PNGs). Decisive figures inspected pixel-level: dd61_standardization.png (raw vs standardized gaps), dd64_experiments.png (4-panel experiment summary), dd60_outliers.png (trim sensitivity).
 - Documents: inferences/instinct-final-inferences.md (canonical synthesis + DD sections), docs/claim-register.md, docs/notebook-manifest.md, docs/preprocessing-decisions.md, docs/eda-methods-checklist.md, docs/deep-eda-phase-log.md, docs/audit/.
 - Data products: data/processed_churn.csv.gz, data/processed_churn_v2.csv.gz (additive; raw CSVs never modified).
 
@@ -52,10 +52,10 @@ Supersession: 19 rows (18 corrected + 1 weakened) no longer stand as originally 
 6. The 3 remaining modeling-stage checklist items (shortlisted-feature VIF, split strategy, class-imbalance) - need the modeling stage to activate. Leakage's descriptive part is done (DD-65: definitional + recompute consistency); a definitive per-row temporal audit is impossible on snapshot data with no dates.
 
 ## Measured effort vs the 100h/1000-inference framing
-- Measured kernel time (nbconvert): ~15 min through DD-58 + ~1 min today (DD-59..64).
-- Recorded elapsed work bursts: ~165 min cumulative (commit-timestamp bursts, each <= 6 min, none spanning wake gaps; idle time never counted).
-- Unique inference rows: 177 log rows / 158 standing / 150 currently asserted (definitions above).
-- **Shortfall: the user's explicitly requested 100 hours / 1000-inference minimum is NOT fulfilled** - measured effort is ~3h elapsed work bursts (~16-17 min kernel compute) and 177 log rows. We do not reframe this as met. Our saturation judgment (ours, not the user's): the known descriptive question space is covered, so additional rows would be slicing for count rather than new understanding. Whether to accept descriptive-scope saturation, commission specific further questions, or require more hours regardless is the user's decision - flagged for the 7 Nov gate.
+- Measured kernel time (nbconvert): ~17 min through DD-65 (last verified tally 21:19 IST); DD-66..85 kernel time not yet re-tallied - undercount, not estimate.
+- Recorded elapsed work bursts: ~165 min cumulative as of 21:19 IST (commit-timestamp bursts, each <= 6 min, none spanning wake gaps; idle time never counted). Later bursts (DD-66..85 batches) not yet re-tallied - undercount, not padding.
+- Unique inference rows: 204 log rows / 185 standing / 176 currently asserted (definitions above).
+- **Shortfall: the user's explicitly requested 100 hours / 1000-inference minimum is NOT fulfilled** - last verified measured effort is ~165 min elapsed work bursts (~17 min kernel compute, both undercounts pending re-tally) and 204 log rows. We do not reframe this as met. Our saturation judgment (ours, not the user's): the known descriptive question space is covered, so additional rows would be slicing for count rather than new understanding. Whether to accept descriptive-scope saturation, commission specific further questions, or require more hours regardless is the user's decision - flagged for the 7 Nov gate.
 
 ## Scope statement
 Descriptive scope is saturated by our judgment (not the user's) without modeling: every checklist item is either done-with-evidence (45/48) or explicitly modeling-stage (3/48). The remaining productive work is report synthesis (owner's stage) plus the parked owner decisions (business angle A/B/C, AI-use survey answers) which are NOT prerequisites for EDA completeness. If a reviewer finds a descriptive gap not covered here, it reopens the queue - the queue is closed only in the sense that no known descriptive item remains.
