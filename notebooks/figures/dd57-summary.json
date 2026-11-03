@@ -1,0 +1,43 @@
+{
+ "rows": 100000,
+ "cols": 128,
+ "added_columns": [
+  "miss_change",
+  "miss_avg6_window",
+  "miss_hnd_price",
+  "miss_hnd_webcap",
+  "neg_eqpdays",
+  "tenure_ge11",
+  "eqp_ge300_m10",
+  "eqp_ge320_t24",
+  "callfwdv_used",
+  "recv_sms_used",
+  "blck_dat_used",
+  "unan_dat_used",
+  "drop_dat_used",
+  "peak_dat_used",
+  "mou_pead_used",
+  "opk_dat_used",
+  "plcd_dat_used",
+  "comp_dat_used",
+  "unan_vce_used",
+  "blck_vce_used",
+  "drop_vce_used",
+  "threeway_used",
+  "mou_opkd_used",
+  "mou_cdat_used",
+  "ovrrev_share",
+  "care_any",
+  "subs_departed",
+  "flag_avg6_block_hypothesis"
+ ],
+ "preserved": "all 100 raw columns untouched; every derived column is additive",
+ "pass1_reversals": [
+  "change_* missing kept as flag",
+  "avg6 family kept + flag",
+  "negative eqpdays raw + flag",
+  "hnd_price missing flag",
+  "crclscod untouched"
+ ],
+ "churn_check": 0.49562
+}

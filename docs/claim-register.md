@@ -31,7 +31,9 @@ Current-state claims live in the "Canonical synthesis" section of `inferences/in
 | Overage dose gradient | DD-05/24/27 (INF-0060/0117/0122/0123) | STANDING | synthesis: monotone as share-of-bill, steeper at low revenue; auditor reproduced quartiles exactly |
 | change_mou-missing 0.761 / webcap-missing 0.592 | DD-30/36 (INF-0129/0134) | STANDING | auditor reproduced exactly (891/0.7609; 10,189/0.5915) |
 | Inactive-subscriber flag 0.560 | DD-40 | STANDING | cross-sectional interpretation caveat applies |
-| One mechanism for ~300d/~11mo coincidence | INF-0040 | OPEN | no contract field exists |
+| One mechanism for ~300d/~11mo coincidence | INF-0040 | OPEN | no contract field exists; min-tenure-6 is a source-construction property (DD-58) |
+| Balanced/constructed sample | INF-0002 | SUPPORTED | DD-58: original case documents ~50% calibration construction; market calibration required |
+| Cell2Cell provenance | DD-58 | STANDING (derived) | identical tenure params + source-level negatives; NOT row-identical to public files |
 | Care self-selection | INF-0008 | OPEN | unresolvable cross-sectionally |
 
 ## Robustness-tested claims (the only ones with a dedicated check)

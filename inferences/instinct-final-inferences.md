@@ -410,6 +410,16 @@ Gap item. Spearman |rho|>=0.9 connected components and VIF (Pearson inverse, med
 
 **Decision consequence.** Univariate screening ranks (DD-54) cannot be read per-column inside a cluster; any per-column importance claim must name its cluster. For a future model (no model pivot now), each |rho|>=0.9 cluster contributes at most one representative, chosen by DD-54 decile range within the cluster.
 
+### DD-58 (3 Nov 2026) - provenance: Cell2Cell family confirmed, exact extract not identified. Notebook: `notebooks/instinct-deep-dive-58.ipynb`
+
+Verified against the original case document (Cell2Cell: The Churn Game, Fuqua/Duke 2002: 71,047 rows, 75 predictors, churn = left company TWO MONTHS after observation, calibration set deliberately built ~50% churn vs true ~2%/month) and the public reference CSV (janebunr/Cell2Cell, 51,047 rows, churn 28.8%, sha256 recorded in notebook).
+
+**Same source system (strong evidence).** Tenure (months/MonthsInService) distribution parameters are IDENTICAL: min 6 / mean 18.8 / max 61 in both. Equipment days same family (min -5 in BOTH, mean 380 vs 392, max ~1,820; negative values exist in the source extract too - so the negatives are a source-system construction artifact, not course-specific). Revenue/minutes means nearly identical (58.8/58.7; 525.7/513.6). Core column families map 1:1 conceptually (rev_Mean=MonthlyRevenue, mou_Mean=MonthlyMinutes, totmrc=TotalRecurringCharge, da=DirectorAssisted, ovrmou=OverageMinutes, change_mou=PercChangeMinutes, eqpdays=CurrentEquipmentDays, months=MonthsInService, actvsubs/uniqsubs, phones=Handsets, hnd_price=HandsetPrice, hnd_webcap=HandsetWebCapable, new_cell=NewCellphoneUser, prizm=PrizmCode, marital=MaritalStatus, age1/age2=AgeHH1/AgeHH2).
+
+**Not any public file (also strong evidence).** Ours: 100,000 rows, churn 49.56%; references: 51,047 @ 28.8% and 71,047 mixed. Encodings differ materially: new_cell is U/Y/N (67% U) vs binary No/Yes; hnd_webcap has WCMB/WC/UNKW/missing vs Yes/No; hnd_price missing 0.85% vs 57%; crclscod letter-codes (19 first-chars) vs 7 named CreditRating levels - so crclscod is NOT the public CreditRating column and its semantics stay unverified. Ours has richer schema the public files lack (avg3/avg6 windows, voice/data event splits, owylis/iwylis pairs, dwll*/HHstatin/ethnic/occupation/income/lor/adults/numbcars).
+
+**Consequences.** (1) INF-0002 (balanced/constructed sample) is now SUPPORTED by documented practice: the original case built a ~50%-churn calibration sample - ours matches that construction at 100k rows; market-rate calibration (~2%/month then) is required before any business impact sizing. (2) The min-tenure-6 property exists in the independent public extract too - it is a source-construction property, which strengthens (still does not prove) the window-rule reading of avg6 missingness (DD-50/52). (3) Public Cell2Cell EDA/modeling conclusions were computed at very different prevalence and DO NOT transfer. (4) Row-level identity with any public file is NOT established; 'Cell2Cell-derived' is the verified claim, 'is Cell2Cell' is not.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)

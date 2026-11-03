@@ -1,0 +1,117 @@
+{
+ "reference": {
+  "url": "github janebunr/Cell2Cell Data files/cell2celltrain.csv",
+  "sha256": "3f6b8ff0b8e8f5975aa0de9f1f54967e6c8cb867a9bec6cbb64f4c8990f9a645",
+  "rows": 51047,
+  "churn_rate": 0.2882
+ },
+ "ours": {
+  "rows": 100000,
+  "churn_rate": 0.49562
+ },
+ "numeric_comparison": {
+  "MonthsInService": {
+   "c2c": {
+    "min": 6.0,
+    "mean": 18.76,
+    "max": 61.0,
+    "neg": 0
+   },
+   "ours": {
+    "min": 6.0,
+    "mean": 18.83,
+    "max": 61.0,
+    "neg": 0
+   }
+  },
+  "CurrentEquipmentDays": {
+   "c2c": {
+    "min": -5.0,
+    "mean": 380.55,
+    "max": 1812.0,
+    "neg": 76
+   },
+   "ours": {
+    "min": -5.0,
+    "mean": 391.93,
+    "max": 1823.0,
+    "neg": 133
+   }
+  },
+  "MonthlyRevenue": {
+   "c2c": {
+    "min": -6.17,
+    "mean": 58.83,
+    "max": 1223.38,
+    "neg": 3
+   },
+   "ours": {
+    "min": -6.1675,
+    "mean": 58.72,
+    "max": 3843.2625,
+    "neg": 5
+   }
+  },
+  "MonthlyMinutes": {
+   "c2c": {
+    "min": 0.0,
+    "mean": 525.65,
+    "max": 7359.0,
+    "neg": 0
+   },
+   "ours": {
+    "min": 0.0,
+    "mean": 513.56,
+    "max": 12206.75,
+    "neg": 0
+   }
+  }
+ },
+ "missingness_comparison": {
+  "PercChangeMinutes/change_mou": {
+   "c2c": 0.0072,
+   "ours": 0.0089
+  },
+  "HandsetPrice/hnd_price": {
+   "c2c": 0.5678,
+   "ours": 0.0085
+  }
+ },
+ "encoding_differences": {
+  "new_cell": {
+   "c2c": {
+    "No": 41223,
+    "Yes": 9824
+   },
+   "ours": {
+    "U": 66914,
+    "Y": 19301,
+    "N": 13785
+   }
+  },
+  "hnd_webcap": {
+   "c2c": {
+    "Yes": 46046,
+    "No": 5001
+   },
+   "ours": {
+    "WCMB": 75733,
+    "WC": 13843,
+    "nan": 10189,
+    "UNKW": 235
+   }
+  },
+  "credit": {
+   "c2c_levels": [
+    "1-Highest",
+    "4-Medium",
+    "3-Good",
+    "6-VeryLow",
+    "2-High",
+    "5-Low",
+    "7-Lowest"
+   ],
+   "ours_crclscod_first_chars": 21
+  }
+ }
+}
