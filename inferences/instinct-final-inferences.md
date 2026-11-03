@@ -192,6 +192,14 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **Highest cell yet, but thin.** dormant-block AND avg6-missing = 0.764 churn at n=161 - worth flagging, too thin to stand alone.
 
+### DD-14 (3 Nov 2026) - do the two temporal cliffs stack? Notebook: `notebooks/instinct-deep-dive-14.ipynb`
+
+**They are separate structures, and they stack.** The 300-day equipment cliff appears inside every tenure band (largest at 6-12 months: 0.325 to 0.636). The months 10-to-11 jump appears inside every equipment band under 400 days (e.g. 200-300d: 0.305 to 0.662). Neither is a shadow of the other.
+
+**The double-cliff zone is the single worst large cell in the dataset.** Months 6-12 x eqpdays 300-400: 0.633 churn on n=12,032 - roughly double the pre-cliff zone (0.33) at the same tenure. A one-year-old customer whose handset crosses 300 days is in the highest-risk ordinary segment identified so far.
+
+**Pre-cliff equipment is a low-churn zone at every tenure.** eqpdays 200-300d churns 0.33-0.49 across all months bands; the cliff face itself does the work.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
