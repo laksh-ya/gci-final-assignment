@@ -122,6 +122,16 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **Usage-decline replicated independently:** avg3mou/avg6mou < 0.6 -> churn 0.592 (n=5,545), monotone toward 0.476 at stability. change_mou's signal is not an artifact of its formula.
 
+### DD-06 (3 Nov 2026) - months-cliff robustness + equipment pack. Notebook: `notebooks/instinct-deep-dive-06.ipynb`
+
+**The two cliffs are NOT equally solid.** The months 10->11 cliff is identical after dedup but only exists at 1-3 month resolution: 6-month windows smooth it away. The eqpdays 300-day cliff survived every binning. The months cliff is the fragile one. The months distribution also concentrates at the boundary: month 11 is the single largest bar (8,029 rows; months 10+11 = 12.3%). Either a real contract-term cohort or a construction stratum - the INF-0040 question stays open but the evidence leans construction-side for months specifically.
+
+**Long-tenure tail:** churn falls from ~0.50 to 0.19 by 57-60 months (with a thin-n spike back at 60+). Veterans are near-locked-in.
+
+**Equipment economics are strongly monotone:** handset price 0.575 (<$50) -> 0.346 ($200-300); refurbished handsets churn more at EVERY equipment age (0.534 vs 0.489). The 300-day cliff is invariant to equipment quality - present in both price tiers and both refurb categories, so it is not a handset-mix artifact. Delta is bigger for new handsets (+0.24) than refurbished (+0.08).
+
+**Mild/flat:** multi-device households churn less (0.514 at 1 phone -> ~0.43 at 5-7); new_cell flat.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
