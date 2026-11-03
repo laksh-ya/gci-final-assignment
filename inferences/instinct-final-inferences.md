@@ -475,6 +475,26 @@ Measures the DD-56 decision-table trade-offs instead of just recommending them. 
 
 **Remains modeling-stage.** Split-fitting leakage, target-encoding leakage, feature-selection leakage - all require the modeling stage.
 
+### DD-66 (3 Nov 2026) - data-authenticity forensics. Notebook: `notebooks/instinct-deep-dive-66.ipynb`
+
+0 duplicate Customer_IDs, 0 duplicate full rows. hnd_price is 100% X.99 (all prices end .99; three points dominate: $149.99 22.2%, $29.99 21.9%, $129.99 13.5% - real handset price points, not continuous values). mou_Mean carries quarter-minute granularity (0.25-second-level values common; 26.5% integer). rev_Mean spikes at plan rates ($29.99 2.1%, $34.99 1.5%) - plan-rate discreteness survives into mean revenue. First-digit distribution of rev_Mean does NOT follow Benford (MAD 0.054, excess 3s/5s) - expected under plan pricing; descriptive only, not a fraud signal. Customer_IDs span 1,000,001-1,100,000 with 8.3% gap share (an extract, not a full table copy).
+
+### DD-67 (3 Nov 2026) - nonlinear dependence screen. Notebook: `notebooks/instinct-deep-dive-67.ipynb`
+
+Decile-binned mutual information vs |spearman| on the 25 highest-variance numerics: ZERO non-monotone candidates. eqpdays carries the most information (0.0221 bits = 2.2% of H(churn)), consistent with its top monotone rank. All other columns' MI is proportional to their monotone correlation. Negative result: the monotone screens did not miss hidden non-monotone structure among headline numerics.
+
+### DD-68 (3 Nov 2026) - empirical feature-family structure. Notebook: `notebooks/instinct-deep-dive-68.ipynb`
+
+Rank-correlation clustering (|rho|>=0.9, connected components) over 100 numerics finds 12 multi-column clusters: a single 10-member voice-usage block (attempt/complete/comp/mou_cvce/opkv/peav/plcd/unan/peak_vce), adjmou/adjqty/totcalls/totmou, call-center (cc_mou/ccrndmou/custcare), data-usage blocks, avg3/avg6 pairs, owylis/iwylis pairs. At |rho|>=0.7 these merge into just 4 macro-clusters, one giant usage block. Empirical structure matches DD-56's assigned families at 0.9 granularity; the 17 assigned families are finer than the data's own 0.7 structure but consistent at 0.9.
+
+### DD-69 (3 Nov 2026) - subscriber decomposition + handset economics + area. Notebook: `notebooks/instinct-deep-dive-69.ipynb`
+
+**Multi-line accounts churn MORE, monotone-ish:** uniqsubs=1 0.477 (n=61,966), 2 lines 0.522, 4 0.549, 6 0.604 - opposite of the usual family-stickiness story; consistent with subs_departed (more lines = more departure exposure). **Per-subscriber revenue:** bottom quintile (<$23.26/sub) churns 0.524 vs mid 0.472 - low per-line spend elevates churn. **Handset price x age (support-gated grid):** handset value is protective WITHIN every age band (<200d: $0-30 0.528 -> $130-200 0.364), and the 300-400d age spike (0.57-0.65) persists in EVERY price band - price and age act independently; neither explains the other. **Area (19 areas):** observed conditional churn range 0.459 (Midwest) to 0.569 (NW/Rocky Mountain), all n>=3,300 - an 11pp geographic spread; month-standardization shifts are ~0, so tenure composition does not explain it.
+
+### DD-70 (3 Nov 2026) - window internal-consistency. Notebook: `notebooks/instinct-deep-dive-70.ipynb`
+
+Window columns are internally coherent where checkable: avg3/avg6/avgmou intercorrelate 0.89-0.96; avgmou x months vs totmou lifetime reconciliation: spearman 0.991, median ratio 1.08, 91.1% within 0.8-1.25x. **But trend direction disagrees between definitions:** sign(avg3mou - avg6mou) matches sign(change_mou) only 45.9% of the time - change_mou is NOT the avg3-vs-avg6 direction (consistent with DD-65's inexact recompute). change_mou appears to capture a recent-month-vs-prior-3-month move that the smoother window averages do not; the two must not be used interchangeably as 'the trend'.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)

@@ -1,0 +1,181 @@
+{
+ "HY_bits": 0.99994,
+ "screen": [
+  {
+   "col": "eqpdays",
+   "mi_bits": 0.0221,
+   "mi_share_of_HY": 0.0221,
+   "abs_spearman": 0.1281,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "adjrev",
+   "mi_bits": 0.00413,
+   "mi_share_of_HY": 0.00413,
+   "abs_spearman": 0.0347,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "mou_Mean",
+   "mi_bits": 0.00405,
+   "mi_share_of_HY": 0.00405,
+   "abs_spearman": 0.0684,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "mou_opkv_Mean",
+   "mi_bits": 0.00402,
+   "mi_share_of_HY": 0.00402,
+   "abs_spearman": 0.0715,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "totrev",
+   "mi_bits": 0.00385,
+   "mi_share_of_HY": 0.00385,
+   "abs_spearman": 0.0341,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "mou_cvce_Mean",
+   "mi_bits": 0.00381,
+   "mi_share_of_HY": 0.00381,
+   "abs_spearman": 0.0705,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "complete_Mean",
+   "mi_bits": 0.00325,
+   "mi_share_of_HY": 0.00325,
+   "abs_spearman": 0.0616,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "comp_vce_Mean",
+   "mi_bits": 0.00322,
+   "mi_share_of_HY": 0.00322,
+   "abs_spearman": 0.0614,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "mou_peav_Mean",
+   "mi_bits": 0.00319,
+   "mi_share_of_HY": 0.00319,
+   "abs_spearman": 0.0597,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "attempt_Mean",
+   "mi_bits": 0.00304,
+   "mi_share_of_HY": 0.00304,
+   "abs_spearman": 0.0582,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "avg3mou",
+   "mi_bits": 0.00304,
+   "mi_share_of_HY": 0.00304,
+   "abs_spearman": 0.0584,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "plcd_vce_Mean",
+   "mi_bits": 0.00302,
+   "mi_share_of_HY": 0.00302,
+   "abs_spearman": 0.058,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "peak_vce_Mean",
+   "mi_bits": 0.00298,
+   "mi_share_of_HY": 0.00298,
+   "abs_spearman": 0.0571,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "change_mou",
+   "mi_bits": 0.0029,
+   "mi_share_of_HY": 0.0029,
+   "abs_spearman": 0.0514,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "avg3qty",
+   "mi_bits": 0.00229,
+   "mi_share_of_HY": 0.00229,
+   "abs_spearman": 0.0481,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "mou_rvce_Mean",
+   "mi_bits": 0.00221,
+   "mi_share_of_HY": 0.00221,
+   "abs_spearman": 0.0549,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "totcalls",
+   "mi_bits": 0.002,
+   "mi_share_of_HY": 0.002,
+   "abs_spearman": 0.0194,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "adjqty",
+   "mi_bits": 0.00193,
+   "mi_share_of_HY": 0.00193,
+   "abs_spearman": 0.0185,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "avg6mou",
+   "mi_bits": 0.00164,
+   "mi_share_of_HY": 0.00164,
+   "abs_spearman": 0.045,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "totmou",
+   "mi_bits": 0.00144,
+   "mi_share_of_HY": 0.00144,
+   "abs_spearman": 0.0124,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "adjmou",
+   "mi_bits": 0.00134,
+   "mi_share_of_HY": 0.00134,
+   "abs_spearman": 0.0114,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "avg6qty",
+   "mi_bits": 0.00105,
+   "mi_share_of_HY": 0.00105,
+   "abs_spearman": 0.0349,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "avgqty",
+   "mi_bits": 0.00068,
+   "mi_share_of_HY": 0.00068,
+   "abs_spearman": 0.0096,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "ovrmou_Mean",
+   "mi_bits": 0.00064,
+   "mi_share_of_HY": 0.00064,
+   "abs_spearman": 0.0215,
+   "nonmonotone_flag": false
+  },
+  {
+   "col": "avgmou",
+   "mi_bits": 0.00048,
+   "mi_share_of_HY": 0.00048,
+   "abs_spearman": 0.0165,
+   "nonmonotone_flag": false
+  }
+ ],
+ "nonmonotone_candidates": []
+}

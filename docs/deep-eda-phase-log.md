@@ -97,3 +97,13 @@ Checked every burst row in this log: all are 1-6 minutes of elapsed time; no row
 ## Accounting integrity note (3 Nov 21:21, evening)
 
 Evening bursts (20:25-21:20 IST, post-audit-close): DD-59..65 + review-driven figure corrections + clean-dir audits. Measured kernel ~2.5 min (nbconvert per-notebook 4-8s + re-executions + audit runs). Recorded elapsed in bursts ~25 min; idle time between wakes never counted. Day totals: measured kernel ~18 min; recorded elapsed bursts ~185 min (~3.1 h). 86 commits on 2026-11-03. Elapsed is not effort; pre-12:40 analysis excluded per standing rule.
+
+| DD-66 | 3 Nov 2026 | Data-authenticity forensics (dupes, rounding, Benford, spikes, ID structure) | 0 dupes; .99 price points; quarter-minute mou; plan-rate rev spikes; non-Benford expected | INF-0178 | figures/dd66-summary.json |
+| DD-67 | 3 Nov 2026 | Nonlinear dependence screen (decile-MI vs spearman, top-25 numerics) | negative: no hidden non-monotone structure | INF-0179 | figures/dd67-summary.json, dd67_mi_screen.csv |
+| DD-68 | 3 Nov 2026 | Empirical feature families (rank-corr clustering 0.9/0.7) vs DD-56 assigned | 12 clusters @0.9, 4 macro @0.7; consistent | INF-0180 | figures/dd68-summary.json |
+| DD-69 | 3 Nov 2026 | Subscriber decomposition + handset price x age grid + area profile | multi-line churns more; price & age independent; 11pp area spread | INF-0181-0183 | figures/dd69-summary.json |
+| DD-70 | 3 Nov 2026 | Window internal-consistency (avg3/avg6/avgmou/totmou/change_mou) | lifetime reconciliation 0.991; trend definitions disagree 54% | INF-0184-0185 | figures/dd70-summary.json |
+
+## Accounting integrity note (3 Nov 21:29, night batch)
+
+Post-resume batch (21:26-21:29): DD-66..70, kernel ~25s total, elapsed ~3 min one burst. Two notebook bugfixes (dict-key serialization, same class as DD-65 fix) re-executed cleanly; bugfix iterations are not counted as findings.

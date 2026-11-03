@@ -1,0 +1,33 @@
+{
+ "n_complete_windows": 96856,
+ "corr": {
+  "avg3_vs_avg6": 0.9624,
+  "avg3_vs_avgmou": 0.8859,
+  "avg6_vs_avgmou": 0.9406,
+  "mouMean_vs_avgmou": 0.8715
+ },
+ "avgmou_outside_loose_band_share": 0.0631,
+ "trend_sign_agreement": 0.4593,
+ "trend_sign_crosstab": {
+  "-1.0": {
+   "-1.0": 0.2388,
+   "0.0": 0.0059,
+   "1.0": 0.3013
+  },
+  "0.0": {
+   "-1.0": 0.01,
+   "0.0": 0.0001,
+   "1.0": 0.0011
+  },
+  "1.0": {
+   "-1.0": 0.2176,
+   "0.0": 0.0048,
+   "1.0": 0.2203
+  }
+ },
+ "avgmou_x_months_vs_totmou": {
+  "spearman": 0.9908,
+  "median_ratio": 1.08,
+  "share_ratio_within_0.8_1.25": 0.9111
+ }
+}
