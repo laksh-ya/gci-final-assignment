@@ -350,11 +350,11 @@ Demographic-field missingness does not separate churn (DD-03/INF-0047: 0.489/0.5
 
 ### Uncertainty accounting
 
-Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were selected as extremes across dozens of searched cells, so their CIs overstate confidence (exploratory selection / multiplicity). DD-38 adds a split-half replication treatment.
+Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were selected as extremes across dozens of searched cells, so their CIs overstate confidence (exploratory selection / multiplicity). DD-38 adds split-half and wide-z SENSITIVITY checks - explicitly not independent validation, with no defensible search-family size.
 
 ### DD-38 (3 Nov 2026) - repeated-search robustness. Notebook: `notebooks/instinct-deep-dive-38.ipynb`
 
-**Headline cells survive both treatments.** (a) Split-half replication: all 8 headline cells agree across random halves within 1.6pp (zone 0.623/0.639, change-missing 0.765/0.757, worst overage cell 0.607/0.599). (b) Extreme-multiplicity intervals (Bonferroni-style z=3.67 for ~500 searched cells): every headline cell remains disjoint from base [0.490, 0.501] - zone [0.615, 0.647], eqpdays band [0.579, 0.604], change-missing [0.705, 0.809], low-rev+heavy-overage [0.561, 0.644], any-data [0.444, 0.476], zero-voice [0.554, 0.594]. Stated limit: split-half measures sampling stability on one generative dataset; no temporal holdout is possible (no date column), so true out-of-time generalization remains untested.
+**Sensitivity checks, not validation (corrected wording).** (a) Split-halves drawn AFTER signal discovery on the full data cannot be independent; the halves agree within 1.6pp on all 8 headline cells - that measures sampling stability, nothing more. (b) At z=3.67 (~500-cell family) the headline intervals stay disjoint from base, but the family size is an undefensible guess at search adaptivity, so no corrected-significance claim is made. No temporal holdout exists (no date column); out-of-time generalization remains untested.
 
 ### DD-39 (3 Nov 2026) - new_cell and multi-handset accounts. Notebook: `notebooks/instinct-deep-dive-39.ipynb`
 
@@ -382,7 +382,7 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 ### DD-45 (3 Nov 2026) - the two missing blocks + da_Mean. Notebook: `notebooks/instinct-deep-dive-45.ipynb`
 
-**Missing-data flags are not one phenomenon.** avg6-missing (2,839 rows; median tenure 7 months; 46% at <=6 months) churns 0.402 - directionally substantiating PROCESSED.md's is_new_customer hypothesis (recent customers rarely churn within 31-60 days of observation). change-missing-only (813 rows) churns 0.755; the 78-row intersection 0.821. Newness and broken-history are different rows with opposite signs.
+**Missing-data patterns are not one phenomenon - and the avg6 block is a MIXTURE (corrected wording).** On aggregate avg6-missing (2,839 rows) churns 0.402, but INF-0081 (DD-10) already established the block is two populations: a new-ish bulk (mass at 4-7 months) churning 0.38-0.40 AND an established subset (54% of the block is >6 months; at 12-48 months tenure avg6-missing churns 0.63-0.66). The aggregate direction must not be read as substantiating is_new_customer; the schema mechanism (why avg6 windows are absent for established accounts) stays unresolved. change-missing-only (813 rows) churns 0.755; the 78-row intersection 0.821. The two missing patterns are nearly disjoint rows with opposite aggregate signs.
 
 **da_Mean is dead:** 48.8% zero, mild presence gap (0.484 vs 0.507), flat positive octiles.
 
@@ -394,7 +394,7 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 ### DD-47 (3 Nov 2026) - missingness score. Notebook: `notebooks/instinct-deep-dive-47.ipynb`
 
-**Four nearly-disjoint pipeline holes, non-additive.** Max pairwise co-occurrence 0.16%. Protective-direction flags (avg6, hnd_price) lower churn only when no adverse flag is present (0.486 to 0.379); alongside an adverse flag the lift stands (0.603 to 0.708, thin n). Adverse count: 0.486 to 0.603 to 0.632. Rows with both signs (n=160) churn 0.700. Adverse dominates protective when they collide.
+**Four nearly-disjoint missingness patterns, non-additive.** Max pairwise co-occurrence 0.16%. Protective-direction flags (avg6, hnd_price) lower churn only when no adverse flag is present (0.486 to 0.379); alongside an adverse flag the lift stands (0.603 to 0.708, thin n). Adverse count: 0.486 to 0.603 to 0.632. Rows with both signs (n=160) churn 0.700. Adverse dominates protective when they collide.
 
 ### DD-48 (3 Nov 2026) - care contact x adverse segments. Notebook: `notebooks/instinct-deep-dive-48.ipynb`
 
