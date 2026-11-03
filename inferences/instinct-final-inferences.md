@@ -362,6 +362,12 @@ Wilson CIs (DD-29) quantify sampling uncertainty only. The headline cells were s
 
 **Multi-handset accounts change the shape of the equipment association.** Churn falls monotonically with handset count (1 phone 0.514, 4+ phones 0.42-0.44; models identical pattern), and the 300-350d cliff is dampened for phones >= 3 (peak 0.530 vs 0.618 for fewer). Descriptively: the equipment-window association concentrates in single/few-line accounts; multi-line households behave differently across the whole eqpdays range.
 
+### DD-40 (3 Nov 2026) - subscription structure. Notebook: `notebooks/instinct-deep-dive-40.ipynb`
+
+**Within-account attrition is a clean flag.** Accounts where actvsubs < uniqsubs (14.0% of rows) churn 0.560 vs 0.485 for fully-active accounts, flat across the sub-1 range - presence-style, not dose. Descriptively consistent with subscriber departures preceding account-level churn; cross-sectional, so direction is an interpretation.
+
+**Devices and subscriber-count diverge.** Churn rises with uniqsubs (1 sub 0.477 to 8+ 0.707) but falls with phones (0.514 to 0.42). The phones>=3 lower-churn pattern holds within every actvsubs band. per_line_mou adds nothing beyond volume (0.467-0.51, top-decile dip). actvsubs=0 is only 81 rows.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
