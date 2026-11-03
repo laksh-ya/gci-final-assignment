@@ -104,6 +104,14 @@ Ran in-notebook, output saved to `data/processed_churn.csv.gz` (100,000 x 192):
 
 **Correction to pass-1 claims:** the earlier "custcare contacts look risky" association is weakened by the tenure-split view (INF-0048); the missingness-signal hypothesis is dead (INF-0047).
 
+### DD-04 (3 Nov 2026) - construction duplicate check + behavioral structure. Notebook: `notebooks/instinct-deep-dive-04.ipynb`
+
+**The cliffs are not duplicate artifacts.** Zero exact duplicate rows, zero duplicate Customer_IDs, 9 rows sharing an identical 8-key profile; the eqpdays cliff after dedup is bit-identical (0.372/0.374 -> 0.603/0.624). This closes the construction-side robustness requirement before any mechanism claim; the mechanism itself (business vs dataset stratum) stays open (INF-0040).
+
+**Network-experience counts invert the naive story.** Zero unanswered calls -> churn 0.569, 6+ unanswered -> 0.483 (n=70,962). Zero dropped+blocked -> 0.557, 12+ -> 0.483 (n=25,226). People who use the phone more accumulate more of every event type, including bad ones; the high-churn group is the ZERO-EVENT (disengaged) group, not the network-victim group. Before any network-quality claim, these need per-call rates (drops per attempted call), not means - queued for DD-05.
+
+**Flat/negative results:** peak-voice share is flat vs churn (0.468-0.497); data share nearly flat; feature engagement is protective (call-waiting zero 0.514 vs heavy 0.463). Call completion mildly U-shaped (lowest-completion bin 0.571, n=2,237).
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
