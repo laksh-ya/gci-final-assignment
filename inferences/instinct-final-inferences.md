@@ -417,6 +417,14 @@ Gap item. Spearman |rho|>=0.9 connected components and VIF (Pearson inverse, med
 
 `data/processed_churn_v2.csv.gz` (100,000 x 128): all 100 raw columns preserved untouched + 28 additive derived columns (missing flags, boundary indicators, presence flags, ovrrev_share, care_any, subs_departed, relabeled avg6-block hypothesis flag). No imputation, no scaling, no encoding, no drops - those are fold-refit modeling steps. This is a feature-CONTEXT candidate for continued EDA, not a normalized training matrix; outlier/scaling experiments live in their own dives (DD-59+), and every original decision in docs/preprocessing-decisions.md stays revisable.
 
+### DD-59 (3 Nov 2026) - categorical screen (completes all-100-column unified coverage). Notebook: `notebooks/instinct-deep-dive-59.ipynb`
+
+All 23 object-dtype columns: level counts, churn per level, range across levels with n>=500, missing-as-level. Full table `figures/dd59_screen_cat.csv`.
+
+**Ranking:** crclscod dominates (level range 0.309, 54 levels - but DD-42/DD-58 caveats apply: nominal semantics unresolved, rare-level noise); ethnic 0.184 (18 levels, small-level noise expected); hnd_webcap 0.121 (this IS the known missing flag, 10,189 rows 0.592); dualband 0.115 (5 levels, NOT previously dived); area 0.110 (20 levels); asl_flag 0.100 (account spending limit flag, 2 levels); the rest <= 0.06.
+
+**Unified-screen summary (DD-54 + DD-59, all 100 raw columns).** Numeric side: months 0.288 / eqpdays 0.237 / hnd_price 0.214 lead, voice-volume cluster one factor. Categorical side: crclscod 0.309 / ethnic 0.184 / webcap 0.121 lead. Same caveats on both: descriptive marginals, selection across ~100 columns, unadjusted - composition can manufacture a range (DD-53 lesson). dualband and ethnic are the only top-15 entries not yet covered by a dedicated dive.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
