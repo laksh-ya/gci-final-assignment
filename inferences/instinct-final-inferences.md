@@ -359,6 +359,19 @@ Per-month (n >= 20):
 | 8 | 33 | 0.4242 |
 | 11 | 25 | 0.8000 |
 
+### Care-contact direction: consistency across definitions (DD-52 check 1)
+
+DD-48's "lower churn in 4/5 adverse segments" replicates but needs refinement on exact numbers:
+
+- By tenure band: care_yes vs care_no churn = 0.324 vs 0.310 (months 5-9, REVERSED, n_yes=7,892), 0.564 vs 0.599 (9-12), 0.494 vs 0.537 (12-24), 0.448 vs 0.520 (24+). Protective direction holds at tenure 9+ months only.
+- By missingness segment: change-missing REVERSED (0.779 vs 0.752, small n_yes=298); hnd_price-missing NULL (0.366 vs 0.368); webcap-missing lower (0.551 vs 0.609); avg6-missing lower (0.391 vs 0.419); all-present lower (0.460 vs 0.502, n_yes=40,917).
+- Current synthesis: care-contact is associated with lower churn for established-tenure and data-complete customers, but not uniformly; the short-tenure reversal and the change-missing reversal stand. Self-selection vs effect remains unresolvable cross-sectionally (INF-0008 stays open).
+
+### change_rev shape: mild U confirmed (DD-52 check 2)
+
+Decile churn: -48: 0.520, -18: 0.510, -7: 0.488, -2.5: 0.477, -0.7: 0.482, 0 (mass, n=17,364): 0.499, +0.2: 0.480, +1.6: 0.456, +10.5: 0.493, +47: 0.513. Both tails churn above the near-zero middle; consistent with DD-26's description. The exact-zero mass point (17% of non-missing rows) is a construction feature worth noting for modeling.
+
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
