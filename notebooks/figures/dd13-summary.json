@@ -1,0 +1,220 @@
+{
+ "block_n": 8063,
+ "block_churn": 0.574,
+ "profile": {
+  "mou_Mean": {
+   "block_mean": 338.13,
+   "rest_mean": 528.64,
+   "block_med": 221.75,
+   "rest_med": 368.5,
+   "block_nan_share": 0.022,
+   "rest_nan_share": 0.002
+  },
+  "rev_Mean": {
+   "block_mean": 44.27,
+   "rest_mean": 59.96,
+   "block_med": 35.69,
+   "rest_med": 49.71,
+   "block_nan_share": 0.022,
+   "rest_nan_share": 0.002
+  },
+  "totmrc_Mean": {
+   "block_mean": 40.18,
+   "rest_mean": 46.69,
+   "block_med": 39.99,
+   "rest_med": 44.99,
+   "block_nan_share": 0.022,
+   "rest_nan_share": 0.002
+  },
+  "months": {
+   "block_mean": 15.72,
+   "rest_mean": 19.11,
+   "block_med": 13.0,
+   "rest_med": 17.0,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  },
+  "eqpdays": {
+   "block_mean": 377.78,
+   "rest_mean": 393.17,
+   "block_med": 345.0,
+   "rest_med": 340.0,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  },
+  "hnd_price": {
+   "block_mean": 105.42,
+   "rest_mean": 101.56,
+   "block_med": 129.99,
+   "rest_med": 99.99,
+   "block_nan_share": 0.005,
+   "rest_nan_share": 0.009
+  },
+  "change_mou": {
+   "block_mean": -3.32,
+   "rest_mean": -14.84,
+   "block_med": 0.0,
+   "rest_med": -7.75,
+   "block_nan_share": 0.038,
+   "rest_nan_share": 0.006
+  },
+  "change_rev": {
+   "block_mean": 0.17,
+   "rest_mean": -1.12,
+   "block_med": 0.0,
+   "rest_med": -0.36,
+   "block_nan_share": 0.038,
+   "rest_nan_share": 0.006
+  },
+  "avg6mou": {
+   "block_mean": 367.74,
+   "rest_mean": 522.2,
+   "block_med": 260.0,
+   "rest_med": 374.0,
+   "block_nan_share": 0.02,
+   "rest_nan_share": 0.029
+  },
+  "avg6rev": {
+   "block_mean": 46.42,
+   "rest_mean": 59.77,
+   "block_med": 38.0,
+   "rest_med": 50.0,
+   "block_nan_share": 0.02,
+   "rest_nan_share": 0.029
+  },
+  "avg3mou": {
+   "block_mean": 353.22,
+   "rest_mean": 534.24,
+   "block_med": 234.0,
+   "rest_med": 370.0,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  },
+  "drop_blk_Mean": {
+   "block_mean": 0.0,
+   "rest_mean": 10.93,
+   "block_med": 0.0,
+   "rest_med": 6.33,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  },
+  "custcare_Mean": {
+   "block_mean": 0.0,
+   "rest_mean": 1.95,
+   "block_med": 0.0,
+   "rest_med": 0.0,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  },
+  "models": {
+   "block_mean": 1.29,
+   "rest_mean": 1.57,
+   "block_med": 1.0,
+   "rest_med": 1.0,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  },
+  "actvsubs": {
+   "block_mean": 1.4,
+   "rest_mean": 1.36,
+   "block_med": 1.0,
+   "rest_med": 1.0,
+   "block_nan_share": 0.0,
+   "rest_nan_share": 0.0
+  }
+ },
+ "overlap_avg6-missing": {
+  "block_in": 161,
+  "block_out": 7902,
+  "mask_in": 2678,
+  "neither": 89259
+ },
+ "overlap_month-11 mass": {
+  "block_in": 999,
+  "block_out": 7064,
+  "mask_in": 7030,
+  "neither": 84907
+ },
+ "cell_churn": {
+  "block AND avg6-missing": {
+   "n": 161,
+   "churn": 0.764
+  },
+  "block only": {
+   "n": 7902,
+   "churn": 0.57
+  },
+  "avg6-missing only": {
+   "n": 2678,
+   "churn": 0.381
+  },
+  "neither": {
+   "n": 89259,
+   "churn": 0.492
+  }
+ },
+ "block_mou_zero_share": 0.176,
+ "rest_mou_zero_share": 0.002,
+ "block_by_mou_decile": {
+  "0": {
+   "churn_block": 0.735,
+   "n_block": 2210,
+   "churn_rest": 0.547,
+   "n_rest": 7755
+  },
+  "1": {
+   "churn_block": 0.53,
+   "n_block": 710,
+   "churn_rest": 0.515,
+   "n_rest": 9254
+  },
+  "2": {
+   "churn_block": 0.501,
+   "n_block": 725,
+   "churn_rest": 0.512,
+   "n_rest": 9239
+  },
+  "3": {
+   "churn_block": 0.492,
+   "n_block": 712,
+   "churn_rest": 0.499,
+   "n_rest": 9252
+  },
+  "4": {
+   "churn_block": 0.482,
+   "n_block": 776,
+   "churn_rest": 0.492,
+   "n_rest": 9189
+  },
+  "5": {
+   "churn_block": 0.497,
+   "n_block": 717,
+   "churn_rest": 0.48,
+   "n_rest": 9247
+  },
+  "6": {
+   "churn_block": 0.509,
+   "n_block": 613,
+   "churn_rest": 0.482,
+   "n_rest": 9351
+  },
+  "7": {
+   "churn_block": 0.526,
+   "n_block": 549,
+   "churn_rest": 0.463,
+   "n_rest": 9415
+  },
+  "8": {
+   "churn_block": 0.527,
+   "n_block": 507,
+   "churn_rest": 0.469,
+   "n_rest": 9457
+  },
+  "9": {
+   "churn_block": 0.463,
+   "n_block": 367,
+   "churn_rest": 0.441,
+   "n_rest": 9598
+  }
+ }
+}

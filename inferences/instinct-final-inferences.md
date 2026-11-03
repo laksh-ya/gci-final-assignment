@@ -184,6 +184,14 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **The composite is nonmonotone - and the all-zero block is its own population.** Churn rises from 0.461 (0 zeros) to 0.536 (2 zeros), stays flat through 6, spikes to 0.698 at 7 zeros (n=285, wide CI), then lands at 0.574 for the all-8-zero block - which is unexpectedly large (n=8,063, 8% of rows). A smooth engagement-breadth gradient would not produce that mass; the block looks like a structurally distinct record type. DD-13 characterizes it.
 
+### DD-13 (3 Nov 2026) - characterizing the all-8-zero block. Notebook: `notebooks/instinct-deep-dive-13.ipynb`
+
+**It is a dormant-account population.** The 8,063 all-zero rows cluster at months 9-15, 17.6% have literally zero minutes of use (vs 0.2% of the rest), median change_mou is exactly 0 (no recorded usage delta, vs -7.75 for the rest), handset price median is HIGHER (129.99 vs 99.99) and totmrc lower (39.99 vs 44.99). Descriptively: people paying for a decent handset and a plan they barely use. Distinct from the avg6-missing block (only 161 rows overlap).
+
+**Dormancy carries the risk, not membership.** Within mou deciles, the block's excess churn concentrates at D0 (0.735 vs 0.547, n=2,210) with a smaller bump at D7-D8; block members with normal usage churn like everyone else. The block flag is a dormancy detector.
+
+**Highest cell yet, but thin.** dormant-block AND avg6-missing = 0.764 churn at n=161 - worth flagging, too thin to stand alone.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
