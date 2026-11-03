@@ -1,0 +1,207 @@
+{
+ "clusters_ge_0.9": [
+  {
+   "size": 10,
+   "members": [
+    "attempt_Mean",
+    "comp_vce_Mean",
+    "complete_Mean",
+    "mou_cvce_Mean",
+    "mou_opkv_Mean",
+    "mou_peav_Mean",
+    "opk_vce_Mean",
+    "peak_vce_Mean",
+    "plcd_vce_Mean",
+    "unan_vce_Mean"
+   ]
+  },
+  {
+   "size": 7,
+   "members": [
+    "avg3mou",
+    "avg3qty",
+    "avg6mou",
+    "avg6qty",
+    "avgmou",
+    "avgqty",
+    "mou_Mean"
+   ]
+  },
+  {
+   "size": 4,
+   "members": [
+    "adjmou",
+    "adjqty",
+    "totcalls",
+    "totmou"
+   ]
+  },
+  {
+   "size": 3,
+   "members": [
+    "avg3rev",
+    "avg6rev",
+    "rev_Mean"
+   ]
+  },
+  {
+   "size": 3,
+   "members": [
+    "ovrmou_Mean",
+    "ovrrev_Mean",
+    "vceovr_Mean"
+   ]
+  },
+  {
+   "size": 3,
+   "members": [
+    "comp_dat_Mean",
+    "mou_cdat_Mean",
+    "plcd_dat_Mean"
+   ]
+  },
+  {
+   "size": 3,
+   "members": [
+    "inonemin_Mean",
+    "mou_rvce_Mean",
+    "recv_vce_Mean"
+   ]
+  },
+  {
+   "size": 3,
+   "members": [
+    "cc_mou_Mean",
+    "ccrndmou_Mean",
+    "custcare_Mean"
+   ]
+  },
+  {
+   "size": 2,
+   "members": [
+    "mouowylisv_Mean",
+    "owylis_vce_Mean"
+   ]
+  },
+  {
+   "size": 2,
+   "members": [
+    "iwylis_vce_Mean",
+    "mouiwylisv_Mean"
+   ]
+  },
+  {
+   "size": 2,
+   "members": [
+    "mou_pead_Mean",
+    "peak_dat_Mean"
+   ]
+  },
+  {
+   "size": 2,
+   "members": [
+    "mou_opkd_Mean",
+    "opk_dat_Mean"
+   ]
+  },
+  {
+   "size": 2,
+   "members": [
+    "adjrev",
+    "totrev"
+   ]
+  },
+  {
+   "size": 2,
+   "members": [
+    "models",
+    "phones"
+   ]
+  }
+ ],
+ "vif_top20": [
+  {
+   "col": "plcd_dat_Mean",
+   "vif": 125150217451931.6
+  },
+  {
+   "col": "comp_dat_Mean",
+   "vif": 103539557690157.3
+  },
+  {
+   "col": "blck_dat_Mean",
+   "vif": 2902289338251.6
+  },
+  {
+   "col": "drop_dat_Mean",
+   "vif": 1005434741378.4
+  },
+  {
+   "col": "unan_dat_Mean",
+   "vif": 380782065527.7
+  },
+  {
+   "col": "opk_dat_Mean",
+   "vif": 19501590.0
+  },
+  {
+   "col": "peak_dat_Mean",
+   "vif": 14891191.2
+  },
+  {
+   "col": "ovrrev_Mean",
+   "vif": 68265.1
+  },
+  {
+   "col": "vceovr_Mean",
+   "vif": 66287.1
+  },
+  {
+   "col": "mou_cdat_Mean",
+   "vif": 35217.3
+  },
+  {
+   "col": "mou_cvce_Mean",
+   "vif": 27773.8
+  },
+  {
+   "col": "mou_opkv_Mean",
+   "vif": 22411.0
+  },
+  {
+   "col": "mou_opkd_Mean",
+   "vif": 19744.7
+  },
+  {
+   "col": "mou_peav_Mean",
+   "vif": 17120.1
+  },
+  {
+   "col": "totcalls",
+   "vif": 16383.5
+  },
+  {
+   "col": "adjqty",
+   "vif": 16338.1
+  },
+  {
+   "col": "adjmou",
+   "vif": 13407.4
+  },
+  {
+   "col": "totmou",
+   "vif": 13399.8
+  },
+  {
+   "col": "mou_rvce_Mean",
+   "vif": 10510.4
+  },
+  {
+   "col": "mou_pead_Mean",
+   "vif": 4424.8
+  }
+ ],
+ "vif_median": 38.86,
+ "vif_n_ge10": 44,
+ "vif_n_ge5": 52
+}

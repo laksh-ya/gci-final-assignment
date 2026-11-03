@@ -402,6 +402,14 @@ Gap item from the original brief. All 77 numeric columns screened with missing-a
 
 **Caveats.** 77-column screen: ranks are descriptive leads, extremes selected across a large family; decile ranges are unadjusted and inherit the DD-53 composition lesson (months/eqpdays rank 1-2 partly because they are each other's composition); categorical columns are not in this screen (covered by DD-41/42); hnd_webcap is categorical in the raw file, so its missing flag does not appear here.
 
+### DD-55 (3 Nov 2026) - collinearity clusters + VIF. Notebook: `notebooks/instinct-deep-dive-55.ipynb`
+
+Gap item. Spearman |rho|>=0.9 connected components and VIF (Pearson inverse, median-filled).
+
+**VIF is extreme across the board: 44 of 77 numeric columns >= 10, median 38.9.** The `*_dat_Mean` family reaches 10^12-10^14 - but those columns are >90% zeros, so their VIF is a near-constant-column artifact, not usable information (decision: presence flags, as pass 1 did). The informative clusters (exact members in `dd55-summary.json`): voice-volume family of 10 (attempt/comp_vce/complete/mou_cvce/mou_opkv/peak_vce/plcd_vce/mou_peav/opk_vce/...) - matches DD-54's redundant factor; avg3/avg6/avgmou family of 7; adjmou/adjqty/totcalls/totmou of 4; avg3rev/avg6rev/rev_Mean of 3; overage trio (ovrmou/ovrrev/vceovr); receive-family of 3; care trio (cc_mou/ccrndmou/custcare); both owylis/iwylis duplicate PAIRS (exactly as DD-34 found).
+
+**Decision consequence.** Univariate screening ranks (DD-54) cannot be read per-column inside a cluster; any per-column importance claim must name its cluster. For a future model (no model pivot now), each |rho|>=0.9 cluster contributes at most one representative, chosen by DD-54 decile range within the cluster.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)
