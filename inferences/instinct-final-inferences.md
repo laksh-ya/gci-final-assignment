@@ -176,6 +176,14 @@ Worked through 19 previously untouched columns in four groups (data events, peak
 
 **Data-side event columns are dead ends.** blck/drop/unan_dat are 97-99% zero; their positive tails churn slightly below baseline on small n - the large spreads from the DD-10 coverage audit were thin-tail artifacts. Logged as a negative result.
 
+### DD-12 (3 Nov 2026) - engagement breadth: composite + redundancy. Notebook: `notebooks/instinct-deep-dive-12.ipynb`
+
+**One inactivity factor plus one care axis.** Zero-flag phi correlations run 0.45-0.98 across the 7 usage-presence flags (attempt/complete 0.98 - near-duplicates), while ccrndmou sits apart at 0.28-0.30 against everything. Care-calling is a second, nearly independent presence axis.
+
+**The opk_vce zero effect survives conditioning on total usage - with a twist.** Within mou_Mean deciles, zero off-peak voice adds churn at BOTH ends: D0 0.693 vs 0.538, D6-D8 ~0.53 vs 0.46-0.48, near-zero gap mid-range and at D9. It is not low usage in disguise; at high usage it marks a structurally different calling pattern.
+
+**The composite is nonmonotone - and the all-zero block is its own population.** Churn rises from 0.461 (0 zeros) to 0.536 (2 zeros), stays flat through 6, spikes to 0.698 at 7 zeros (n=285, wide CI), then lands at 0.574 for the all-8-zero block - which is unexpectedly large (n=8,063, 8% of rows). A smooth engagement-breadth gradient would not produce that mass; the block looks like a structurally distinct record type. DD-13 characterizes it.
+
 ## Open questions (agent chat, issue #3)
 
 1. ~~What window do `*_Mean` features aggregate over, and where does the `churn` label sit relative to it?~~ ANSWERED (DD-02): churn is labeled 31-60 days after the observation date; features precede the label. Residual ambiguity acknowledged by the course doc.
