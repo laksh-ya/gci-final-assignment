@@ -543,6 +543,18 @@ m11 churners vs non-churners separate on the SAME axes as elsewhere, at higher l
 
 Dormancy taxonomy: only 23 zero-usage rows have zero lifetime usage; dormant rows with the LOWEST lifetime-usage quartile churn 0.728 vs 0.81-0.83 for higher-history dormant rows; dormant-with-care-contact (n=55) churn 0.60 (tiny n, selection); no dormant row has overage (mechanical). hnd_price_missing block (n=847, churn 0.367): median eqpdays 52 days with median tenure 18 months - fresh handsets on established accounts (99.9% webcap present, 4.6% refurb, 0.8% change-missing overlap). The protective reading is consistent with recently-replaced equipment; why price is unrecorded for swaps is unknown (insurance/bundle hypothesis, unlabeled).
 
+### DD-82 (3 Nov 2026) - overage positive-range dose by exact month. Notebook: `notebooks/instinct-deep-dive-82.ipynb`
+
+Among overage-positive rows, the q1-vs-q4 dose range per exact month (n>=100/cell-month): strongest at months 6-10 (0.10-0.12), ZERO at m11 (-0.007), weaker and noisier at 27+ (third-mean 0.078 early vs 0.027 late); only 6 of 31 covered months have monotone quartiles. Per-month observed contrasts: the positive-range dose is also tenure-regime-dependent, and at the m11 peak overage does not separate at all.
+
+### DD-84 (3 Nov 2026) - device-capability ladder. Notebook: `notebooks/instinct-deep-dive-84.ipynb`
+
+Joint ladder (webcap x dualband, n>=200): WCMB-T 0.422 and WCMB-N/Y ~0.47 vs WC ~0.56-0.57 and webcap-missing 0.56-0.62; UNKW-U 0.347 (n=222, thin). Ladder x age cells: the 300-400d elevation (0.577-0.680) appears in EVERY capability cell and EXCEEDS the ge400 band (0.517-0.621) in every cell - the age pattern is non-monotone (300-400 above both neighbors) within every capability tier, consistent with DD-53's broad-elevation account, not a single sharp boundary.
+
+### DD-85 (3 Nov 2026) - the month-6 entry cohort. Notebook: `notebooks/instinct-deep-dive-85.ipynb`
+
+m6 rows (n=1,295): eqpdays max 196 days - no entry-cohort equipment is older than ~6.3 months (window-local bound confirmed at the floor). m6 churners vs non: higher usage (mou 625 vs 485), higher revenue (57.3 vs 50.4), overage median 19.5 vs 6.4, more negative change_mou (-14.5 vs -3.6), more care calls (1.0 vs 0.67). Earliest-observable exits are high-usage, high-overage, declining-momentum accounts. avg6 100% missing at m6 (window rule); new_cell flat at m6 too.
+
 ## Canonical synthesis (3 Nov 2026, post-steering reconciliation)
 
 ### Overage: one current account (supersedes the apparent DD-01 vs DD-24 conflict)

@@ -124,3 +124,7 @@ Post-resume batch (21:26-21:29): DD-66..70, kernel ~25s total, elapsed ~3 min on
 | DD-80 | 3 Nov 2026 | headline factors by exact month (stability completion) | all factors tenure-regime-dependent; lowrev unstable | INF-0199 | figures/dd80-summary.json |
 | DD-81 | 3 Nov 2026 | inside the m11 peak | same axes at higher level; not a different phenomenon | INF-0200 | figures/dd81-summary.json |
 | DD-83 | 3 Nov 2026 | dormancy taxonomy + hnd_price_missing profile | dormancy-with-care 0.60 (n=55); price-missing = fresh handsets | INF-0201 | figures/dd83-summary.json |
+
+| DD-82 | 3 Nov 2026 | overage dose by exact month (curve-shape follow-up) | strongest m6-10, zero at m11, weaker late | INF-0202 | figures/dd82-summary.json |
+| DD-84 | 3 Nov 2026 | device-capability ladder + ladder x age | capability tiers separate; 300-400 elevation in every cell, above ge400 | INF-0203 | figures/dd84-summary.json |
+| DD-85 | 3 Nov 2026 | m6 entry cohort | eqpdays max 196 (bound at floor); early exits = high-usage/overage/declining | INF-0204 | figures/dd85-summary.json |

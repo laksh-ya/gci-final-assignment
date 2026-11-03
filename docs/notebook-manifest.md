@@ -1,6 +1,6 @@
 # Notebook manifest (3 Nov 2026, post-DD-64)
 
-83 dive labels DD-01..DD-83 (82: skipped); labels 43 and 49 are doc-only (consolidation; reproducibility-audit note) with no notebook. 81 notebooks total: 80 deep-dive + base `instinct-eda.ipynb`. All carry `../data/` relative paths and `figures/` output paths. Reproducibility: docs/reproducibility-audit-dd49.md (DD-01..52), docs/audit/repro-audit-dd53-63.md (DD-53..63 + DD-64 extension line below).
+85 dive labels DD-01..DD-85; labels 43 and 49 are doc-only (consolidation; reproducibility-audit note) with no notebook. 84 notebooks total: 83 deep-dive + base `instinct-eda.ipynb`. All carry `../data/` relative paths and `figures/` output paths. Reproducibility: docs/reproducibility-audit-dd49.md (DD-01..52), docs/audit/repro-audit-dd53-63.md (DD-53..63 + DD-64 extension line below).
 
 
 | Notebook | Cells | Stored cell errors |
@@ -85,4 +85,7 @@
 | instinct-deep-dive-80.ipynb | 2 | 0 |
 | instinct-deep-dive-81.ipynb | 2 | 0 |
 | instinct-deep-dive-83.ipynb | 2 | 0 |
+| instinct-deep-dive-82.ipynb | 2 | 0 |
+| instinct-deep-dive-84.ipynb | 2 | 0 |
+| instinct-deep-dive-85.ipynb | 2 | 0 |
 | instinct-eda.ipynb | 54 | 0 |
