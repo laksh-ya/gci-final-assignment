@@ -1,0 +1,81 @@
+{
+  "test_auc_recomputed": 0.6870906008875812,
+  "top10_churners_recomputed": 1556,
+  "split_sizes": {
+    "train": 60000,
+    "test": 20000,
+    "select": 10000,
+    "calibration": 10000
+  },
+  "notebook_error_outputs": 0,
+  "two_clean_kernel_runs_metrics_equal": true,
+  "two_clean_kernel_runs_prediction_csv_bytes_equal": true,
+  "holdout_caveat": "Earlier EDA used whole snapshot; not pristine project-level validation",
+  "review_state": "DRAFT, not submitted",
+  "original_depth_target": "100h/1000 not met",
+  "raw_hashes": {
+    "Client.csv": "264a58512dc857fff29e11ef43fd53bc4407be23aac9dcc2c0df23536c800778",
+    "Record.csv": "5bd563bb77b357920832510b78d6842060d928cb5de8c0aaf79aa2a647e2271a"
+  },
+  "second_run_cpu_wall_seconds": 22.47768783569336,
+  "robustness": {
+    "oof_rows": 70000,
+    "original_test_calibration_excluded": true,
+    "all_summary_auc_recomputed": true,
+    "notebook_error_outputs": 0,
+    "plot_visual_check": "readable, unclipped"
+  },
+  "source_dictionary_audit": {
+    "official_target_days_after_observation": [
+      31,
+      60
+    ],
+    "avg3_avg6": "previous-three/six-month averages",
+    "change_fields": "percentage change vs previous-three-month average",
+    "unspecified_explanations": [
+      "recv_sms_Mean",
+      "iwylis_vce_Mean",
+      "Customer_ID"
+    ],
+    "sampling_mechanism": "not specified in source overview",
+    "actual_row_timing_and_arrival_cutoff_compliance": "unverified",
+    "derived_subs_departed": "household subscriber-count difference, not observed departure events",
+    "numeric_outputs_changed": false,
+    "superseded_decks_excluded": true,
+    "v3_all_15_slides_visually_checked": true
+  },
+  "stability_missingness": {
+    "rows": 70000,
+    "only_original_train_select": true,
+    "all_auc_recomputed_from_saved_scores": true,
+    "original_robustness_oof_reproduced_to_1e_12": true,
+    "notebook_error_outputs": 0,
+    "plot_visual_check": "readable, no clipping, fold legend clear",
+    "caveats": "exploratory, not selection or prospective/causal validation"
+  },
+  "numeric_representation": {
+    "rows": 70000,
+    "all_auc_recomputed_from_saved_scores": true,
+    "baseline_previous_oof_reproduced_to_1e_12": true,
+    "notebook_error_outputs": 0,
+    "all_iterations_below_max": true,
+    "no_original_test_calibration_rows": true,
+    "no_model_selection_change": true
+  },
+  "readiness_audit": {
+    "model_score_and_brier_recomputed": true,
+    "capacity_economics_and_binary_power_recomputed": true,
+    "all_raw_hashes_match": true,
+    "all_five_notebooks_executed_no_errors": true,
+    "model_suitability_explanation_on_slide": "fixed in v4 slide6, pixel inspected",
+    "final_review": "student required",
+    "AI_history_reference": "unresolved",
+    "no_submission_state_check_in_this_audit": true
+  },
+  "v4_visual_audit": {
+    "only_pixel_different_page": 6,
+    "page6": "visible rationale readable after spacing correction, no overlap",
+    "all_other_pages": "pixel-identical to inspected correctedv3",
+    "slide_count": 15
+  }
+}

@@ -1,0 +1,20 @@
+Corrected v3 PDF exported from editable PowerPoint and inspected page-by-page, 18 November 2026. Source horizon correction is explicit.
+Slide 01 | slides/lakshyar-draft-v3.pdf page 1 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 02 | slides/lakshyar-draft-v3.pdf page 2 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 03 | slides/lakshyar-draft-v3.pdf page 3 | PASS | Corrected dictionary/row-timing distinction readable, no clipping; notes include exact dictionary source.
+Slide 04 | slides/lakshyar-draft-v3.pdf page 4 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 05 | slides/lakshyar-draft-v3.pdf page 5 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 06 | slides/lakshyar-draft-v3.pdf page 6 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 07 | slides/lakshyar-draft-v3.pdf page 7 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 08 | slides/lakshyar-draft-v3.pdf page 8 | PASS | Corrected dictionary/row-timing distinction readable, no clipping; notes include exact dictionary source.
+Slide 09 | slides/lakshyar-draft-v3.pdf page 9 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 10 | slides/lakshyar-draft-v3.pdf page 10 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 11 | slides/lakshyar-draft-v3.pdf page 11 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 12 | slides/lakshyar-draft-v3.pdf page 12 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 13 | slides/lakshyar-draft-v3.pdf page 13 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 14 | slides/lakshyar-draft-v3.pdf page 14 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Slide 15 | slides/lakshyar-draft-v3.pdf page 15 | PASS | Text, chart labels, margins and footer readable; no clipping observed.
+Robustness plot inspected separately: readable labels, no clipping. All charts/text editable in PowerPoint. No private build content included.
+Stability-missingness plot inspected: both axes, all group labels, legend and all policy bars readable, no clipping.
+
+Corrected v4: slide6 revised model-rationale text, initial overlap fixed and exact final page6 inspected PASS. Pages1-5 and7-15 exact rendered pixels match previously inspected correctedv3, PASS. 15slides, no changed numerical claims.

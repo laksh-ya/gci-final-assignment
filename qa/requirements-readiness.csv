@@ -1,0 +1,15 @@
+requirement,status,evidence,finding,remaining_limit
+Business proposal,PRESENT IN DRAFT,"Slides 1,10-13; docs/data-contract-and-pilot.txt","Capacity-limited service-contact pilot, not discounts or promised ROI.",Student must understand/adapt; client economics are explicit assumptions.
+Actual dataset EDA,PRESENT IN DRAFT,"Slides 3-4,9; main notebook cells; data/source-dictionary.csv",Joined 100k rows; missingness and equipment/tenure caveats.,Historical whole-snapshot EDA exposure remains.
+"Model name, metric, score",PRESENT IN DRAFT,Slide 6; results/results.json and test-predictions.csv,LightGBM15leaf ROC-AUC0.68709; logistic0.62045.,"Internal fitting-holdout, not pristine project-level validation."
+Why each model and how built,PRESENT IN V4 DRAFT,Slide6v4; notebook section3,Linear logistic reference vs nonlinear tabular tree with native missing handling; separate selection.,Student must understand/adapt. No new user delivery now.
+External evidence and citations,PRESENT WITH OPEN AI GAP,"Slides 2,15; docs/portal-references-draft.txt","T-Mobile/Verizon/Ascarza context, methods tags; no false client identity.",AI-history URL remains unresolved; notes/reference list alone do not waive it.
+Multiple purposeful visualizations,PRESENT IN DRAFT,"Slides 4,6-7,9-10; prior visual QA","EDA, comparison, capacity, importance and economics charts.",All15correctedv4pages already inspected; no new deck in this audit.
+Quantified benefit,CONDITIONAL ONLY,Slide10; results/business-sensitivity.csv,"At assumed3pp gain: +1600units/noincentive, -3400/5unit incentive.",Not measured ROI; contribution/margin/contact cost not verified.
+Power and inference,"SCOPED, NOT PILOT-READY",Slide11; docs/data-contract-and-pilot.txt,Binary10%-8% example3213/arm independently recalculated.,"Does not power primary net-contribution endpoint, clusters, strata or rare harms."
+15-slide PDF,PRESENT IN DRAFT,slides/lakshyar-draft-v4.pdf and .pptx,15pages including references.,Final filename must be verified Omnicampus account name; draft filename is not final.
+Reproducible notebook(s),PRESENT IN DRAFT,notebooks/ five executed notebooks; scripts and raw inputs,Every code cell has execution count; zeroerroroutputs; savedscores checked.,Fresh isolated full-environment rerun not newly performed in this readiness audit.
+Submission references field,NOT READY,docs/portal-references-draft.txt,Matches current slide source tags including dictionary.,User-facing AI-history source and studentreview unresolved.
+Own work and understanding,REQUIRES STUDENT,Officialbrief; slide14; notebookwarnings,AI assistance disclosed; no subjective declaration invented.,Copying AI output is not student own work; no blind submission.
+Repository collaboration publication,INCOMPLETE,Private GitHub historical EDA; owner-only current package,Historical EDA preserved; private portable work delivered.,No projectfilecommit after bounded UI failures; no rejected-credential retries.
+Original100h/1000depth,UNFULFILLED,Slide14; README; main notebook,No padding or elapsed-time-as-effort.,No waiver inferred from current full-project stage.
