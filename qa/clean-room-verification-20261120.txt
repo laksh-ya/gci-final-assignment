@@ -1,0 +1,22 @@
+CLEAN-ROOM RE-EXECUTION VERIFICATION - 20 NOVEMBER 2026
+
+Scope: fresh environment, fresh copy of the published v4 package, all five notebooks executed end to end. This closes the 18 Nov readiness-audit gap "not a new full clean-environment execution". Analytical verification only; not student review, not submission approval.
+
+Environment: python venv, exact pinned versions from requirements.txt (numpy 2.2.6, pandas 2.3.3, scipy 1.15.3, scikit-learn 1.7.2, lightgbm 4.7.0, matplotlib 3.10.9, nbformat 5.11.1, nbclient, ipykernel). Executed with nbclient, cwd = project root, kernel python3.
+
+Measured wall times (this environment):
+- lakshyar.ipynb: 27.0 s, zero cell errors
+- prior-sensitivity.ipynb: 2.2 s, zero cell errors
+- robustness-extension.ipynb: 47.3 s, zero cell errors
+- stability-missingness.ipynb: 45.0 s, zero cell errors
+- transformation-sensitivity.ipynb: 52.0 s, zero cell errors
+Total 173.5 s.
+
+Output comparison vs the published package (sha256):
+- results/: 24 of 28 files byte-identical.
+- figures/: 6 of 6 files byte-identical.
+- The 4 differing files are results.json, robustness.json, stability-missingness.json and transformation-sensitivity.json. The ONLY differing keys are runtime metadata (runtime_seconds / elapsed_job_wall_seconds), e.g. results.json runtime_seconds 22.48 (original) vs 24.49 (re-run). No numeric result, table value or figure differs.
+
+Conclusion: every reported number, table and figure reproduces exactly from a clean environment with the pinned dependencies. Runtime metadata varies as expected.
+
+Also confirmed while inspecting inputs: neither Client.csv nor Record.csv contains any date/timestamp column (only months tenure and eqpdays equipment age). The 31-60 day label horizon and row cutoff timing cannot be verified from the data files alone; this audit gate stays open by evidence, not by oversight.
