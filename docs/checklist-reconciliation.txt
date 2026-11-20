@@ -1,0 +1,13 @@
+Original EDA checklist reconciliation - 18 November 2026
+
+Compared the current private repository checklist against the executed full-project work. This is a mapping, not a claim of completing the original 100h/1000-inference target or changing historical files.
+
+Shortlisted-feature VIF: executed on only the original 60k training rows for eight selected numeric predictors. Exact values are in results/results.json under vif, with code in the main notebook. VIF is a linear redundancy diagnostic for that shortlist, not a guarantee about all nonlinear dependence or causal identification.
+
+Train/validation strategy: explicit 60/10/10/20 split separates fitting, selection, calibration and fitting-holdout evaluation. Three-fold 70k robustness excludes original test/calibration rows. ID-block stress is explicitly not chronological. Definitive business-time validation remains unresolved because row-level feature timestamps and a new prospective cohort are not supplied; the dictionary DOES define the 31-60-day target horizon. Do not mark the temporal audit complete.
+
+Imbalance handling: documented deliberate no-rebalancing policy for the near-balanced snapshot, development-fold alternatives for a verified future population, prior-odds sensitivity and newly computed label-shift-weighted population-capacity scenarios. No future prevalence is assumed as fact and no class-reweighting training run is silently chosen after seeing test results.
+
+Market prevalence context: Corrected v4 cites T-Mobile operational KPIs and warns they are not comparable to the anonymous course label share. No source sampling mechanism is inferred. GSMA scale appears only in a market supplement, not as client addressable market.
+
+Historical EDA remains the original record. New project outputs are additive. Repository file publication is still incomplete after bounded UI failures; the owner-only portable package is the delivery source for this new work.

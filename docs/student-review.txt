@@ -1,0 +1,21 @@
+Review guide - not survey answers
+
+Start with the central distinction: the model ranks observed churn risk; it cannot identify who would stay because of an offer. That second question requires randomized treatment outcomes.
+
+Be ready to explain, in your own words:
+- Why use a held-out fitting set? To avoid choosing a model on the same rows used for fitting. Why is ours only exploratory? Earlier EDA already used all rows, and there is no future cohort.
+- Why compare logistic regression and small trees? Logistic is a simpler linear baseline; small tree models can represent nonlinearities and interactions, with limited complexity. These three configurations are not an exhaustive model search.
+- What does AUC 0.687 mean? In this sample, the score tends to rank a randomly selected churner above a non-churner more often than chance. It is not accuracy, probability of retaining a customer, or campaign return.
+- What does top-10% capture 15.7% mean? Of all observed churners in the fitting holdout, 15.7% fall in a queue containing 10% of all held-out customers. It does not say 15.7% can be saved.
+- Why not call 77.8% precision live risk? The snapshot is near balanced; source sampling is unknown; the dictionary defines churn 31-60 days after observation, but row timing is unverified. Deployment prevalence can be very different.
+- Why no handset-discount recommendation? An equipment-age association can be confounded by tenure and does not estimate the effect of replacing a handset.
+- Why a pilot? Randomization lets us estimate incremental retention and contribution relative to business-as-usual. Test across risk bands because high risk is not necessarily high response.
+- Why are returns conditional? Contribution, contact cost, incentives and incremental retention are not observed in these files. Changing them can make the scenario negative.
+
+Actual student-owned work before submission:
+1. Read the notebook and deck, explain what each result means, challenge the recommended business direction, and adapt the narrative/assumptions to your own argument. Do not claim authorship by copying unchanged AI output.
+2. Resolve a compliant AI reference. The course requests a chat URL. A suitable user-facing chat URL has not been identified for this work. Do not fabricate a reference. Ask the course whether an assistance summary is acceptable if you have no appropriate existing history URL.
+3. Answer the portal's subjective understanding question and identify any tools you used outside this work. A factual assistance inventory is in ai-assistance.txt, but it is not your understanding rating.
+4. Review the final files and references together. The current names include -draft so they are not mistaken for a final accepted submission. Final submission needs lakshyar.pdf and lakshyar.ipynb/.py/.zip under the verified account name, after review.
+
+No additional business-angle-vs-analysis selection is needed just to continue. The recommendation is already concrete and reviewable. Original 100-hour / 1000-inference shortfall remains explicit and cannot be closed by this guide or by a fast model run.

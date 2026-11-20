@@ -1,0 +1,33 @@
+Reference-field preparation - DRAFT, not submitted
+
+The corrected v4 slides use source tags D,T,V,A,S1,S2,S3,L. Paste only after student review and resolving the AI-history requirement. GSMA appears only in the supplementary market note, not the slides, so it is not in this slide-reference list.
+
+D. Official course dataset and assignment README:
+https://drive.google.com/drive/folders/1ukp7rSVVg-S0BMNehL5PZniqr5qSyXZh
+
+Course dataset overview (part of D):
+https://docs.google.com/document/d/12Zqlb-YgzYhT_uY6-XMAv4wYU2tVZ4J_/edit?usp=drivesdk&ouid=110547458660387992202&rtpof=true&sd=true&authuser=lakshyarathi23%40gmail.com
+
+T. T-Mobile FY2025 operational metrics, SEC exhibit:
+https://www.sec.gov/Archives/edgar/data/1283699/000128369926000007/tmus12312025ex992.htm
+
+V. Verizon Communications, 2025 Form 10-K:
+https://www.verizon.com/about/sites/default/files/2025-Annual-Report-on-Form-10k.pdf
+
+A. Ascarza, Eva (2018). Retention Futility: Targeting High-Risk Customers Might Be Ineffective. Journal of Marketing Research.
+https://www.hbs.edu/faculty/Pages/item.aspx?num=54936
+https://evaascarza.com/papers/ascarza_18.pdf
+
+S1. scikit-learn: Common pitfalls and recommended practices:
+https://scikit-learn.org/stable/common_pitfalls.html
+
+S2. scikit-learn: Probability calibration:
+https://scikit-learn.org/stable/modules/calibration.html
+
+S3. scikit-learn: Metrics and scoring:
+https://scikit-learn.org/stable/modules/model_evaluation.html
+
+L. LightGBM parameter reference:
+https://lightgbm.readthedocs.io/en/stable/Parameters.html
+
+AI reference: UNRESOLVED. The course requests a chat-history URL. An appropriate user-facing source has not been identified. Do not submit a fabricated reference or claim this list is complete until that gap is resolved.

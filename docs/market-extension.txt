@@ -1,0 +1,34 @@
+Telecom retention market-evidence extension
+18 November 2026 - AI-assisted analytical supplement
+
+Recommendation
+Keep the business proposal as a small, measured service-retention pilot. Public evidence supports an installed-base retention opportunity and competitive switching pressure, but does not establish this anonymous client's live churn, willingness to pay or treatment effect. The 49.56% course-snapshot churn share must not be used as a market rate. The new feature-policy robustness result also makes timing verification a prerequisite to operational scoring.
+
+Options, ranked for this PoC
+1. Capacity-aware service pilot, randomized within risk bands: recommended conditional next step. Learn incremental contribution, complaints and opt-outs before scaling. Needs verified consent, data timing, outcome horizon, costs and measurement.
+2. Broad service improvement without model targeting: useful benchmark. Include a risk-agnostic randomized treatment sample so the project can learn whether targeting adds value beyond treating eligible customers at random.
+3. Blanket high-risk discounts: do not recommend on current evidence. High churn risk does not establish response to a discount; incentives can subsidize customers who would stay or fail to change those who leave.
+
+Market facts and their limits
+- GSMA's 2026 report describes 5.8 billion unique mobile subscribers and 8.8 billion wireless connections, about 70% of the global population. Subscriber and connection counts differ: people can have multiple connections. This is broad industry scale, not the client's addressable market, service revenue or potential campaign reach. [G]
+- T-Mobile's FY2025 operational table reports phone-churn KPI of 0.93%, compared with 0.86% for 2024: a calculated increase of 0.07 percentage point or 7 basis points. Q4 2025 is 1.02% vs 0.92% in Q4 2024. Its commentary attributes the quarter's year-on-year increase primarily to switching. These are reported company metrics and explanation, not independently established causality or a forecast. Do not compare them arithmetically with the course label share because definitions, periods and customer bases are not aligned. [T]
+- Verizon's 2025 filing identifies pricing, customer service and network quality/coverage as competitive factors. This supports testing helpful diagnosis and service contact, not claiming that one of those factors caused an individual course customer's departure. [V]
+- Ascarza's research distinguishes churn propensity from responsiveness to retention activity. It supports randomizing across risk strata and evaluating incremental outcomes, not using risk precision as saved customers. [A]
+
+Connection to the computed evidence
+The original 20k fitting holdout AUC is 0.6871, top-10% capture 15.7%, and sample lift 1.57. These describe risk ranking on the course snapshot, not treatment gains. Earlier whole-snapshot EDA means even the fitting holdout is not pristine project-level validation.
+
+In a separate 70k-row, three-fold post-draft robustness exercise, the fixed original model's pooled out-of-fold AUC is 0.6809, versus 0.6205 after restricting to 48 service-usage fields. This does not prove leakage, but makes handset, tenure, account-state and cumulative-history availability checks more consequential. The extension excludes original test/calibration rows and does not replace original model selection.
+
+Economic implications
+Do not import an operator's revenue per account as this client's contribution margin. Keep the draft's 120-unit contribution, 2-unit contact cost and alternative incentives explicitly as scenarios. At 3 percentage-point incremental retention, 1000 contacts imply +1600 contribution units without an incentive, or -3400 with 5 incentive units per contact. The data do not establish that incremental retention. A business-as-usual randomized control and a risk-agnostic treatment benchmark are required to test both intervention value and targeting value.
+
+What would change the recommendation
+A verified feature-availability audit, live cohort evaluation, current consent, client cost/margin ranges, and randomized response data could justify a different queue, channel or incentive. Evidence of contact harm, weak incremental contribution or unavailable features could justify no campaign. No market fact here overrides those gates.
+
+Source notes, checked 18 November 2026
+[G] GSMA, The Mobile Economy 2026: https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2026/02/The-Mobile-Economy-2026.pdf
+[T] T-Mobile FY2025 SEC operational exhibit: https://www.sec.gov/Archives/edgar/data/1283699/000128369926000007/tmus12312025ex992.htm ; release cross-check: https://investor.t-mobile.com/static-files/0e19010d-e388-4de7-81c0-f9bb87c7e4fe
+[V] Verizon 2025 Form 10-K: https://www.verizon.com/about/sites/default/files/2025-Annual-Report-on-Form-10k.pdf
+[A] Ascarza (2018), Retention Futility: https://www.hbs.edu/faculty/Pages/item.aspx?num=54936 ; paper: https://evaascarza.com/papers/ascarza_18.pdf
+Method sources and source dataset: see references.txt. Citations in the delivered first-draft slides remain unchanged; a later slide revision must add any newly used G or T facts and keep the total within 15 slides.

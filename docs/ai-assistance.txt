@@ -1,0 +1,5 @@
+Factual assistance inventory, not a student survey response
+
+This draft used AI assistance for market/context research, exploratory analysis and visualization, preprocessing and feature policy, model building and interpretation, conditional business impact, slide preparation and citations. Numerical results were computed from the provided dataset. Source documents were checked. No personal understanding rating was inferred. The student may have used other tools; that is unknown here. No chat URL is fabricated.
+
+The presentation and notebook are labeled AI-assisted drafts. The course allows generative-AI discussion and diagrams, but says copying output is not the student's own work. The student must understand, adapt and review before submission.

@@ -1,0 +1,21 @@
+FIXED-FOLD RELIANCE AND MISSINGNESS SENSITIVITY
+18 November 2026. Exploratory extension to the corrected v3 project, not new selection.
+
+Question and design
+Does broad group reliance vary across the same three folds, and does a simple numeric-imputation sensitivity remove most ranking? Uses only the original 70k train+selection rows and unchanged 15-leaf model settings. No original fitting-holdout or calibration row is fit or scored here. Groups were declared before this extension and partition all 75 included inputs; exact membership is in stability-missingness.json. Scripts/notebook retain every fold, all three group-permutation repeats, feature gains, OOF scores and missingness-stratum metrics.
+
+Findings
+Native missing handling pooled OOF AUC 0.6809281341; training-fold numeric median imputation 0.6787522704; missingness indicators only 0.5302773601. The first reproduces earlier robustness predictions with maximum absolute difference 1.11e-16. Native-minus-imputed AUC difference 0.0021759, conditional paired bootstrap 95% [0.0013374,0.0029070]. This does not quantify all fitting uncertainty and was not used for selection. Category encoding remains unchanged in native and median policies; LightGBM treats negative encoded missing categories as missing.
+
+Across the three fold-average group-permutation rankings, Spearman correlations are 0.97619, 1.00000 and 0.97619. Service usage, tenure, equipment age and recent changes occupy the top four groups; tenure/equipment swap positions. Service usage has 46 fields; it cannot be compared as a single-feature competitor or interpreted as causal service impact. Mean AUC drops are approximately service usage 0.05918; tenure 0.03948; equipment age 0.03662; recent changes 0.02922; account history 0.01398; handset 0.01191; household count gap group 0.01022; remaining included fields 0.00272. Exact fold/repeat values are retained. Between-group correlation is broken by permutation, drops are not additive, and correlated alternatives can hide reliance.
+
+Strata
+For native policy, the one-to-two-missing-input stratum has AUC 0.6464, 0.6649 and 0.6562 across folds, lower than each same-fold complete-input AUC 0.6839, 0.6750, 0.6782. Its observed churn share is about 58%, vs about 49% among complete-input rows. These are sample strata, not a causal missing-data effect, population prevalence or a fairness assessment. No confidence claim is made for these subgroup gaps. The three-or-more group is smaller (725-784 per fold), reinforcing monitoring rather than a blanket policy.
+
+Implication
+Keep explicit missingness/availability monitoring and check the data collection pipeline. The chosen imputation sensitivity slightly reduces ranking but does not erase most of it. Missingness alone has weak ranking here; that is not proof that missingness is safe, ignorable or unrelated to historical selection. Stable fold ranks are not future stability. Do not infer that changing handset age or tenure changes churn.
+
+Reproduction and limits
+Run python stability_missingness.py from project root, or execute notebooks/stability-missingness.ipynb. Two full executions completed and original-policy OOF values matched the earlier extension; latest measured CPU job wall time is in stability-missingness.json (about 38.47 seconds), not human effort. All work used the same local CPU/resources as the project, no paid service. These exploratory outputs do not satisfy the original depth request or replace prospective evaluation, student understanding/adaptation, final review or a compliant AI reference.
+
+Sources: official raw Client.csv/Record.csv and source dictionary retained in data/, fixed split manifest and robustness OOF outputs in results/. Dictionary URL: https://docs.google.com/document/d/12Zqlb-YgzYhT_uY6-XMAv4wYU2tVZ4J_/edit?usp=drivesdk&ouid=110547458660387992202&rtpof=true&sd=true&authuser=lakshyarathi23%40gmail.com . Methods context: https://scikit-learn.org/stable/modules/permutation_importance.html and https://lightgbm.readthedocs.io/en/latest/Advanced-Topics.html . The result values are independently recomputed from saved scores, not asserted from those documentation pages.

@@ -1,0 +1,13 @@
+Source-dictionary correction - 18 November 2026
+
+Affected earlier delivered draft: slides 3 and 8 and some notebook/review caveats said no target horizon was supplied. That was too strong. The official course overview defines churn as occurring 31-60 days after observation. It defines previous-three/six-month averages and percentage-change fields. Corrected successor v3 distinguishes these documented definitions from the still-unverified per-row timestamps and arrival-time cutoffs.
+
+No model values or predictions change: this is a source-grounding correction. The near-balanced snapshot still has no verified population-sampling mechanism in the overview, and modern operator KPIs still cannot be compared directly with its label share. Earlier whole-snapshot EDA still prevents pristine project-level validation. Unknown causal response, margin and consent remain limitations.
+
+The 75-input register now includes actual dictionary definitions and documented windows where available. recv_sms_Mean and iwylis_vce_Mean have unspecified explanations in the source; Customer_ID is also unspecified and is excluded from scoring. No description is invented for these. The derived subs_departed feature is only the difference uniqsubs - actvsubs, not verified departures. It is described accordingly without changing the numeric feature.
+
+Corrected v3 supersedes earlier slides; prior incorrect versions are not included in the current portable package. Student review and the AI-history reference requirement remain unresolved.
+
+Official dictionary: https://docs.google.com/document/d/12Zqlb-YgzYhT_uY6-XMAv4wYU2tVZ4J_/edit?usp=drivesdk&ouid=110547458660387992202&rtpof=true&sd=true&authuser=lakshyarathi23%40gmail.com
+
+V4 additionally clarifies model-choice rationale on slide6. Notebook distinguishes six-month hypothetical economic accounting from documented31-60day training target. Metrics unchanged; v4 is the current successor.

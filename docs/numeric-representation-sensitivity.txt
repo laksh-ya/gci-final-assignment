@@ -1,0 +1,12 @@
+NUMERIC REPRESENTATION SENSITIVITY
+18 November 2026. Exploratory supplement; no model reselection.
+
+Question: does the fixed logistic baseline depend on numeric representation, rather than merely scaling? Same original 70k train+selection rows, same three fixed folds, C=.1/max_iter400, same categorical and missing-indicator preprocessing. Original calibration/evaluation rows excluded. Policies declared before execution: standard training-fold median+scaling; sign(x)*log1p(abs(x)) followed by same imputation/scaling; training-fold .5th/99.5th percentile caps followed by same imputation/scaling. No thresholds or transform candidates searched.
+
+Pooled OOF AUC: standard 0.6166091941; signed-log1p 0.6323070933; fixed caps 0.6188137376. Standard predictions reproduce prior robustness logistic to 1.11e-16. Signed-log minus standard AUC improvement 0.0156979, conditional paired bootstrap 95% [0.0127120,0.0187434]. Capped minus standard improvement 0.0022045, interval [0.0013110,0.0032086]. Both comparisons improve all three individual folds. All fits converge in fewer than 400 iterations; detailed counts retained.
+
+Interpretation: the original linear baseline benefits from representation change in this exposed snapshot. Signed log preserves negative changes and compresses scale; it is not an error-repair claim. Caps are an explicit sensitivity, not a claim that the top/bottom .5% are erroneous. The signed-log baseline still ranks below original-policy LightGBM OOF AUC 0.680928 on the same folds. No final model or original score is changed. A further search on these folds would require its own nested selection design and new prospective evaluation.
+
+Limits: exploratory post-draft comparison after prior full-snapshot EDA; fixed-prediction bootstrap omits full fitting/exploration uncertainty. The exercise does not identify a causal churn lever or population probability. It does not resolve row timing, sampling, student-review or AI-reference gates, or fulfill the original depth target.
+
+Reproduce from project root: python transformation_sensitivity.py or execute notebooks/transformation-sensitivity.ipynb. Every OOF score, fold metric/iteration count and training-fold cap bound is retained in results/transformation-*. No raw value was overwritten. Latest measured job wall duration appears in JSON and executed notebook, 46.7563 seconds for the latest run, not human effort. Same local CPU/resources, no paid service. Source: original Client.csv and Record.csv, feature dictionary and original fixed split manifest in this package.

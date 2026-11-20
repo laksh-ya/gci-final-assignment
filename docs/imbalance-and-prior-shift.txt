@@ -1,0 +1,19 @@
+Class imbalance and prior-shift sensitivity - analytical supplement
+18 November 2026
+
+The course snapshot is nearly balanced (49.562% churn), so the original baseline deliberately uses no oversampling, synthetic minority data, undersampling or class weights. Training metrics are selected on the stated split, not on a fabricated deployment prevalence. Class weights change a fitting objective and can disrupt raw probability interpretation; they do not recover a population sampling process that is unknown. Do not add class weighting merely because churn is often rare elsewhere.
+
+If a future client's actual population is imbalanced:
+- Define capacity, false-contact costs and incremental value before choosing the training loss or threshold.
+- Compare weighted vs unweighted fitting only inside development folds. Do not select the better-looking alternative on the exposed test.
+- Fit and check probability calibration on a representative prospective validation population. Assess ranking separately from calibration and operational value.
+- Under a specific label-shift assumption that P(features|churn) is unchanged and only prevalence changes, class-prior odds correction and importance-weighted evaluation can be illustrative. If behavior, labels, timing or sampling changes within outcome classes, that assumption fails.
+- SMOTE/other synthetic examples would need within-fold application and a reason grounded in the task. None is used here. A balanced class table by itself is not a reason to synthesize data.
+
+New computation: label-shift-weighted-sensitivity.csv
+This applies hypothetical population churn priors of 5%, 10%, 20% and 50% to the saved 20k fitting-holdout predictions, using outcome-dependent weights. It then chooses a queue covering 10% of weighted population mass, not 10% of the original near-balanced rows. The exact 10% mass uses a fractional weight at the boundary; this is a reweighted expectation, not a list of real customer contacts. It recomputes weighted AP, queue precision, recall and lift, and weighted Brier after prior-odds correction. ROC-AUC is unchanged under this pure label-shift scenario. These are scenario-weighted diagnostics, not measurements on a real deployment population. Weights depend on known held-out labels and are not a prospective scoring procedure.
+
+Clarification of the earlier prior-shift-sensitivity.csv
+That table reports means of odds-adjusted scores over the original course-sample feature mixture. Those means are not population prevalence estimates, and its sample top-10% is not necessarily a population top-10% queue. The new weighted table makes that difference explicit. Neither version estimates an intervention effect, and neither repairs earlier EDA exposure or unverified row-level timing.
+
+The source of all outcomes and scores is the original official dataset and fixed first-draft model. No model is refit or reselected here. References: project references.txt, scikit-learn calibration and evaluation documentation. Deployment weighting remains a hypothetical analysis choice until the data owner verifies sampling and target definitions.

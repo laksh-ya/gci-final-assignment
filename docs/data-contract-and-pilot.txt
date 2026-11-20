@@ -1,0 +1,27 @@
+Data contract and experiment preparation
+18 November 2026 - analytical draft; no campaign is authorized or launched
+
+Feature availability
+The feature-availability-register.csv covers all 75 original model inputs. It records source file or exact derivation, snapshot missingness and dtype, membership in the 48-field service-only sensitivity policy, and the current status of definitions/timing. None is marked cleared for deployment: the supplied rows do not verify compliance with the documented windows or source-system arrival-time cutoffs. The register now includes source-dictionary definitions; event-time and arrival-time compliance remain unverified. The dictionary target is churn 31-60 days after observation. Customer_ID is never a scoring input; churn is the target. Sensitive/credit/household/geographic fields excluded from scoring remain available only for careful auditing.
+
+Before operational scoring, obtain a signed-off definition of the target event and horizon, scoring timestamp, allowed observation window, feature arrival lag, source-system correction policy, eligible population and sampling mechanism. Verify that neither source fields nor revised values use information after the decision cutoff. Check that pipeline transforms trained on the development cohort reproduce in the scoring environment. A new prospective cohort, not repeated random splits of this snapshot, is needed to test transport.
+
+Risk ranking vs intervention value
+The first stage asks whether a queue contains more observed churners than random selection at fixed capacity. It does, descriptively in this dataset. The next question is whether contact changes behavior and contribution. A treatment response label does not exist here. Do not fit an uplift model or claim that higher risk means larger retention gain from these labels alone.
+
+Draft pilot protocol
+- Population: a new, consented eligible cohort, with excluded recent contacts and shared-account spillover rules defined before randomization. Choose the randomization unit at customer or account level after checking shared households/accounts; do not assume independent records if members can affect each other.
+- Policy: freeze the feature policy and risk model after availability review. Record model/data version, scoring timestamp, eligibility and randomization assignment before any contact. Do not update scores using post-treatment activity.
+- Strata: predeclare high/middle/low risk boundaries on the prospective eligible cohort and any business-critical strata. Use a reproducible random assignment within strata. Keep some treatment capacity outside the high-risk queue to test risk-agnostic service contact.
+- Arms: standardized helpful contact vs business-as-usual control. An incentive arm is a separate decision requiring client cost, customer-harm and power review; it is not assumed in the proposed service pilot.
+- Primary estimand: intention-to-treat difference in net contribution per randomized eligible customer over a fixed horizon, including failed contacts, contact costs, incentive costs if any, complaints/remediation and observed contribution. Assignment, not contact completion, defines the comparison.
+- Secondary measures: retention at the fixed target horizon, successful contact, complaints, opt-outs, repeat contacts and predeclared access/fairness audits. Do not choose the primary endpoint after seeing results.
+- Targeting test: compare predeclared policy value of top-risk contact with risk-agnostic contact at the same capacity, using randomized outcomes and appropriate weighting. Positive overall service effect alone does not prove the model adds intervention value.
+- Inference: specify analysis unit, clustering, exclusions, attrition handling, missing outcomes, interval method and any multiple-comparison adjustment before outcomes. Analyze noncompliance under ITT. If outcomes are missing by arm, report sensitivity rather than dropping them silently.
+- Safety: record and respect opt-outs, cap frequency, avoid discriminatory offer rules, and choose explicit stop limits with the data owner. No universal numeric safety threshold is invented here.
+- Decision: scale only if the agreed lower confidence bound on incremental net contribution clears the client's hurdle while safety conditions hold. A positive point estimate alone is not enough. Keep a measurement holdout during expansion.
+
+Power caveat
+The draft 3,213 per arm example addresses a single binary retention difference (10% vs 8%, normal approximation, 80% power, two-sided alpha .05). It does not power net contribution, interaction effects, every stratum, spillovers or rare harms. Net-value sample sizing needs an estimate of its variance; none is available. Account clustering, attrition, multiple arms and multiple tests can increase the sample requirement. The client must choose an economically meaningful effect and measurement horizon before the final design.
+
+No missing data-owner fact here is presented as a question the student must somehow know. For this course, document assumptions and limitations; for a live client, the data owner must verify them.

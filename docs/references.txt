@@ -1,0 +1,44 @@
+References, checked 18 November 2026
+
+D. Official course dataset and assignment README:
+https://drive.google.com/drive/folders/1ukp7rSVVg-S0BMNehL5PZniqr5qSyXZh
+Client.csv: https://drive.google.com/file/d/1offKB41zmcBaopNIzwSnj7NJSX1LvLaT/view
+Record.csv: https://drive.google.com/file/d/1T9c2IieN7y0qLETK80jJSmqUJLiGwyi7/view
+Original README.docx: https://docs.google.com/document/d/14cuHJqz7Ao6uxE1G7aesA-N762IXNrzu/edit?usp=drivesdk&ouid=110547458660387992202&rtpof=true&sd=true&authuser=lakshyarathi23%40gmail.com
+Supports the assignment requirements and source snapshots, not a verified source license.
+
+V. Verizon Communications, 2025 Form 10-K, Competition and Related Trends:
+https://www.verizon.com/about/sites/default/files/2025-Annual-Report-on-Form-10k.pdf
+Supports market competition through pricing, customer service, network reliability and coverage. It does not identify the anonymous course client or validate current rates for this snapshot.
+
+A. Eva Ascarza (2018), Retention Futility: Targeting High-Risk Customers Might Be Ineffective. Journal of Marketing Research.
+https://www.hbs.edu/faculty/Pages/item.aspx?num=54936
+https://evaascarza.com/papers/ascarza_18.pdf
+The research finds risk targeting and treatment responsiveness need not coincide. Supports a randomized experiment, not this project's assumed economic values.
+
+S1. scikit-learn, Common pitfalls and recommended practices:
+https://scikit-learn.org/stable/common_pitfalls.html
+Supports training-only preprocessing and pipelines.
+S2. scikit-learn, Probability calibration:
+https://scikit-learn.org/stable/modules/calibration.html
+Supports separating calibration data from fitting data; sample calibration is not population validation.
+S3. scikit-learn, Metrics and scoring:
+https://scikit-learn.org/stable/modules/model_evaluation.html
+Supports ROC-AUC, average precision, Brier score and their interpretations.
+L. LightGBM, Parameters:
+https://lightgbm.readthedocs.io/en/stable/Parameters.html
+Supports parameter semantics; does not establish model suitability automatically.
+
+AI reference: UNRESOLVED. A shareable user-facing conversation-history URL has not been identified for this work. Do not invent one. The course requests a chat-history URL; the student needs an appropriate existing user-visible reference or confirmation from the course of an acceptable alternative. A summary file is not represented as satisfying that requirement.
+
+T. T-Mobile FY2025 SEC operational metrics (used in v2 slide 2):
+https://www.sec.gov/Archives/edgar/data/1283699/000128369926000007/tmus12312025ex992.htm
+Release cross-check: https://investor.t-mobile.com/static-files/0e19010d-e388-4de7-81c0-f9bb87c7e4fe
+Supports reported full-year phone-churn KPI 0.93% in 2025 vs 0.86% in 2024. Difference 7 basis points computed. Not comparable to the anonymous course label share; periods, populations and definitions are not aligned.
+
+G. GSMA The Mobile Economy 2026 (market supplement only, not used in slides):
+https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/wp-content/uploads/2026/02/The-Mobile-Economy-2026.pdf
+Supports global scale estimates: 5.8 billion unique subscribers, 8.8 billion connections, around 70% population. Does not establish the course client's addressable market.
+
+D also includes the original course dataset overview: https://docs.google.com/document/d/12Zqlb-YgzYhT_uY6-XMAv4wYU2tVZ4J_/edit?usp=drivesdk&ouid=110547458660387992202&rtpof=true&sd=true&authuser=lakshyarathi23%40gmail.com
+Defines target as churn 31-60 days after observation and previous-three/six-month averages. It does not provide row-level dates or population-sampling design.

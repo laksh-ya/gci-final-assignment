@@ -1,0 +1,20 @@
+Post-draft robustness findings - 18 November 2026
+
+Question: Does the risk-ranking result persist across folds, and how dependent is it on fields whose timing or prospective availability needs checking?
+
+Protocol: only original train+selection rows, 70,000 customers. Original test and calibration rows excluded. Three fixed shuffled stratified folds, no hyperparameter tuning or early stopping. All preprocessing fit within each fold. Fixed original 15-leaf model, conservative service-usage-only version with 48 fields, and original logistic baseline. This extension follows the first draft, is descriptive, and does not replace original model selection or test results.
+
+Pooled out-of-fold AUC / average precision:
+- Original LightGBM: 0.680928 / 0.666441.
+- Service-only LightGBM: 0.620516 / 0.619072.
+- Original logistic: 0.616609 / 0.594511.
+
+The paired bootstrap 95% interval for original minus restricted AUC is 0.056655 to 0.063991. For original minus logistic it is 0.060639 to 0.068102. Conditional on these out-of-fold predictions; not all model-fitting uncertainty.
+
+Meaning: the model's useful ranking is not confined to the original random partition, but a material share of performance depends on information outside the restricted service-usage policy. This raises the priority of verifying scoring-time availability of handset, tenure, account-state and cumulative-history inputs before deployment. It does not establish that any removed feature leaks, that any remaining feature is safe, or that a causal retention benefit exists. The restricted subset is one stated sensitivity choice, not a discovered optimal policy. All fold scores and all capacity points are retained, rather than only favorable results.
+
+Limitations: earlier EDA exposed the whole snapshot. The dictionary supplies a 31-60-day post-observation target definition, but no row-level event-time metadata or new prospective cohort has appeared. Cross-validation cannot repair those limits. Sample lift is not live customer probability or saved customers. Do not present this extension as causal validation, fairness certification, a prospective estimate or completion of the original 100h/1000-inference request.
+
+Reproduce from the project root: python robustness_extension.py, or execute notebooks/robustness-extension.ipynb with project root as working directory. Output: results/robustness-*.csv, results/robustness.json, figures/robustness.png.
+
+Measured execution: 42.175378 seconds job wall time, free local CPU. This is not human effort. No paid resources, account training jobs or competition entries changed. Original model test metrics remain unchanged. Plot visually checked; all numerical summary AUCs recomputed from saved OOF predictions; row membership checked to exclude original test/calibration rows.

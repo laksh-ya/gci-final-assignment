@@ -1,0 +1,29 @@
+FINAL-ASSIGNMENT READINESS AUDIT - 18 NOVEMBER 2026
+Analytical draft, not grade assurance and not approval to submit.
+
+Overall
+A coherent 15-slide business-proposal draft, executed main analysis and four distinct sensitivity supplements are present. Numerical checks agree with saved outputs. Final submission is NOT ready: student understanding/adaptation and a compliant AI-history reference are unresolved, final account-name filenames must be verified when preparing the reviewed submission. Repository publication and original depth requests remain unfulfilled. Detailed requirement mapping: qa/requirements-readiness.csv.
+
+What was checked now
+Re-read official Final Assignment README, its tables and FAQ. Read all corrected v3 slide text and relevant notes against the brief. Independently recalculated model ROC-AUC and calibrated Brier from saved 20k scores, top2000positives1556, excess versus random564.7, no-incentive scenario+1600, 5unit-incentive scenario-3400, break-even1.6667pp/5.8333pp, and binary-power approximation3212.9371 rounded3213. Raw data SHA256 matches recorded originals. Every codecell in five notebooks has an execution count and no error output. This is not a new full clean-environment execution or a prospective validation.
+
+Model explanation revision
+The brief explicitly asks why each model was chosen and how it was built. Slide6 names models, settings, selection procedure, metric and score but should explain suitability directly for the nontechnical reader. Suggested factual content for the next reviewed revision: logistic regression is the simple linear reference; a small boosted-tree model represents nonlinear patterns in mixed tabular data and handles missing values; the model was chosen by the separate selection split, not its reported fitting-holdout score. This is a proposed edit, not proof the student understands it. This requirement gap is now fixed in v4 slide6 and the notebook: concise model-choice rationale is visible. The rendered slide6 was inspected after an initial spacing fix, and all other v4 page pixels match the already inspected correctedv3 pages exactly. No additional user delivery is requested.
+
+Evidence-to-pilot gates
+1. Target: dictionary says churn31-60days after observation. That is documented; actual row cutoff/arrival compliance is unverified. Six-month contribution is a separate accounting assumption, not the label horizon.
+2. Sampling and transport: no source sampling mechanism established. Near-balanced labels and modern operator KPIs are not interchangeable live probabilities. Prior-shift numbers remain hypothetical.
+3. Features: source-defined windows and meanings recorded for all documented inputs, but none is deployment-cleared. Unspecified definitions remain unspecified. Derived household count difference is not confirmed departures. Policy restriction and missingness sensitivities prioritize verification, not proof of leakage or safety.
+4. Intervention response: no randomized treatment labels. Risk ranking is not incremental response, causal retention gain or optimal offer choice.
+5. Economics: explicit arbitrary units, costs and six-month accounting horizon; no observed margins or real ROI. Obtain actual costs/margins before a live decision.
+6. Experiment: freeze prospective eligibility/scoring and account spillover rules, randomize within predeclared risk strata, preserve ITT, compare targeting against risk-agnostic contact at equal capacity. Pilot protocol states net contribution as primary endpoint, so binary retention example does not power that primary endpoint. Net-value variance and clustering/attrition are needed for final power.
+7. Guardrails: consent, opt-outs, contact limits, complaint/access audits and client-chosen safety/hurdle limits remain prelaunch gates, not invented universal thresholds.
+
+Small consistency repairs
+One remaining main-notebook economics sentence could blur the documented label with the hypothetical six-month accounting period. It now explicitly distinguishes them. Reference-field/checklist v2 labels now read correctedv3. No code, numerical output, prediction or deck changed.
+
+Not claimed
+No organizer approval, grade/Outstanding guarantee, final submission, live deployment clearance, causal fairness guarantee or waiver of the original100hour/1000inference requirement. No subjective understanding response invented. No confidential build records or internal transcripts may be used as an AI-history substitute.
+
+Source evidence
+Official Final Assignment README recovered as /downloads/README.docx; source folder https://drive.google.com/drive/folders/1ukp7rSVVg-S0BMNehL5PZniqr5qSyXZh . Source dictionary link appears in data/source-dictionary.csv and docs/source-corrections.txt. Current portal specified in official brief: https://edu.omnicamp.us/en/courses/170/reports/125/ . This audit does not inspect current portal submission state or claim it remains unsubmitted solely from cached files.
