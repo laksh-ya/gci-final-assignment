@@ -1,0 +1,20 @@
+Official course telecom dataset and assignment README, accessed 18 Nov 2026. https://drive.google.com/drive/folders/1ukp7rSVVg-S0BMNehL5PZniqr5qSyXZh
+Official course dataset overview: https://docs.google.com/document/d/12Zqlb-YgzYhT_uY6-XMAv4wYU2tVZ4J_/edit?usp=drivesdk&ouid=110547458660387992202&rtpof=true&sd=true&authuser=lakshyarathi23%40gmail.com
+
+Verizon 2025 Form 10-K, Competition and Related Trends. https://www.verizon.com/about/sites/default/files/2025-Annual-Report-on-Form-10k.pdf
+
+Eva Ascarza (2018), Retention Futility. Journal of Marketing Research. https://www.hbs.edu/faculty/Pages/item.aspx?num=54936
+
+scikit-learn, Common pitfalls and recommended practices. https://scikit-learn.org/stable/common_pitfalls.html
+
+scikit-learn, Probability calibration. https://scikit-learn.org/stable/modules/calibration.html
+
+scikit-learn, Metrics and scoring. https://scikit-learn.org/stable/modules/model_evaluation.html
+
+LightGBM, Parameters. https://lightgbm.readthedocs.io/en/stable/Parameters.html
+Accessed 18 November 2026. Market claims are not treated as dataset provenance. Course project, not brand-specific. Default editorial design, no client logo invented. Native editable charts and text throughout; original matplotlib charts remain separately in figures/.
+T-Mobile FY2025 operational metrics: https://www.sec.gov/Archives/edgar/data/1283699/000128369926000007/tmus12312025ex992.htm
+Slide 2: 2024 0.86%, 2025 0.93%, computed difference 7 bps, not directly comparable to course label share.
+Slide 12: own fixed 3-fold robustness values from results/robustness.json, verified against saved OOF scores.
+
+V4 slide6 model rationale: logistic is a deliberately simple linear reference, original fixed small boosted trees test nonlinear tabular fit; native missing handling supported by LightGBM Advanced Topics https://lightgbm.readthedocs.io/en/latest/Advanced-Topics.html . Selection rule remains results/selection.csv maximum selection AUC, not holdout score.
