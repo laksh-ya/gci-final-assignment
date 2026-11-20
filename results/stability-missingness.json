@@ -1,0 +1,140 @@
+{
+  "rows": 70000,
+  "fold_seed": 20261119,
+  "folds": 3,
+  "summary": [
+    {
+      "policy": "native-missing",
+      "oof_auc": 0.680928134118949,
+      "oof_ap": 0.6664409560736093
+    },
+    {
+      "policy": "median-imputed",
+      "oof_auc": 0.6787522703859032,
+      "oof_ap": 0.6634276496486045
+    },
+    {
+      "policy": "missingness-only",
+      "oof_auc": 0.5302773600905396,
+      "oof_ap": 0.5242877254800362
+    }
+  ],
+  "original_oof_max_absolute_difference": 1.1102230246251565e-16,
+  "auc_difference_95_conditional_bootstrap_native_minus_policy": {
+    "median-imputed": [
+      0.001337397360262771,
+      0.002907025069606949
+    ],
+    "missingness-only": [
+      0.14618297947047418,
+      0.15580786126593474
+    ]
+  },
+  "group_definitions": {
+    "tenure": [
+      "months"
+    ],
+    "equipment_age": [
+      "eqpdays"
+    ],
+    "handset": [
+      "hnd_price",
+      "models",
+      "phones",
+      "refurb_new",
+      "hnd_webcap"
+    ],
+    "account_history": [
+      "totrev",
+      "totmou",
+      "avgrev",
+      "avgmou",
+      "avgqty",
+      "avg3rev",
+      "avg3mou",
+      "avg3qty",
+      "avg6rev",
+      "avg6mou",
+      "avg6qty"
+    ],
+    "household_subscriber_counts": [
+      "uniqsubs",
+      "actvsubs",
+      "subs_departed"
+    ],
+    "recent_change": [
+      "change_mou",
+      "change_rev"
+    ],
+    "service_usage": [
+      "rev_Mean",
+      "mou_Mean",
+      "totmrc_Mean",
+      "da_Mean",
+      "ovrmou_Mean",
+      "ovrrev_Mean",
+      "vceovr_Mean",
+      "datovr_Mean",
+      "roam_Mean",
+      "drop_vce_Mean",
+      "drop_dat_Mean",
+      "blck_vce_Mean",
+      "blck_dat_Mean",
+      "unan_vce_Mean",
+      "unan_dat_Mean",
+      "plcd_vce_Mean",
+      "plcd_dat_Mean",
+      "recv_vce_Mean",
+      "recv_sms_Mean",
+      "comp_vce_Mean",
+      "comp_dat_Mean",
+      "custcare_Mean",
+      "ccrndmou_Mean",
+      "cc_mou_Mean",
+      "inonemin_Mean",
+      "threeway_Mean",
+      "mou_cvce_Mean",
+      "mou_cdat_Mean",
+      "mou_rvce_Mean",
+      "owylis_vce_Mean",
+      "mouowylisv_Mean",
+      "iwylis_vce_Mean",
+      "mouiwylisv_Mean",
+      "peak_vce_Mean",
+      "peak_dat_Mean",
+      "mou_peav_Mean",
+      "mou_pead_Mean",
+      "opk_vce_Mean",
+      "opk_dat_Mean",
+      "mou_opkv_Mean",
+      "mou_opkd_Mean",
+      "drop_blk_Mean",
+      "attempt_Mean",
+      "complete_Mean",
+      "callfwdv_Mean",
+      "callwait_Mean"
+    ],
+    "other_included": [
+      "new_cell",
+      "totcalls",
+      "adjrev",
+      "adjmou",
+      "adjqty",
+      "dualband"
+    ]
+  },
+  "fold_group_rank_spearman": {
+    "1_2": 0.9761904761904762,
+    "1_3": 1.0,
+    "2_3": 0.9761904761904762
+  },
+  "elapsed_job_wall_seconds": 38.471657823999976,
+  "limitations": [
+    "Exploratory post-draft analysis on exposed snapshot; not new selection or prospective validation.",
+    "No original test/calibration rows in fitting or scoring.",
+    "Numeric median imputation fits only each fold training rows; categorical missing handling unchanged.",
+    "Group permutation can break between-group correlations and describes reliance, not causal effect.",
+    "Missingness-only fit describes collection-pattern association, not its mechanism or future stability.",
+    "Intervals resample fixed OOF predictions, conditional on folds/models; not full fitting uncertainty."
+  ]
+}

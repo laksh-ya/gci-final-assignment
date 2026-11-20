@@ -1,0 +1,5 @@
+split,n,churn_share
+train,60000,0.49561666666666665
+select,10000,0.4956
+calibration,10000,0.4956
+test,20000,0.49565

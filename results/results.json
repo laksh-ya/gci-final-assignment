@@ -1,0 +1,302 @@
+{
+  "selected_model": "LightGBM 15 leaves",
+  "uncalibrated": {
+    "auc": 0.6870906008875812,
+    "average_precision": 0.6718345436099769,
+    "brier": 0.223304801069572,
+    "log_loss": 0.6370276508082496
+  },
+  "calibrated": {
+    "auc": 0.6870906008875812,
+    "average_precision": 0.6718345436099769,
+    "brier": 0.22290036279603245,
+    "log_loss": 0.6360195592660871
+  },
+  "logistic_test": {
+    "auc": 0.6204510119370935,
+    "average_precision": 0.598051811558551,
+    "brier": 0.23947085549438488,
+    "log_loss": 0.6722615722435941
+  },
+  "constant_test": {
+    "auc": 0.5,
+    "average_precision": 0.49565,
+    "brier": 0.2499810786111112,
+    "log_loss": 0.6931093373049082
+  },
+  "top10": {
+    "n": 2000,
+    "positives": 1556,
+    "precision": 0.778,
+    "recall": 0.156965600726319,
+    "lift": 1.5696560072631898,
+    "random_expected_positives": 991.3
+  },
+  "bootstrap_95": {
+    "auc": [
+      0.6794721241500081,
+      0.6939537460908751
+    ],
+    "precision_top10": [
+      0.75645,
+      0.795
+    ],
+    "recall_top10": [
+      0.15326755224709537,
+      0.1608930736878732
+    ]
+  },
+  "id_block_stress": {
+    "auc": 0.7124960986503213,
+    "test_churn_share": 0.4161,
+    "note": "ID block, NOT chronological validation"
+  },
+  "pilot_power_assumptions": {
+    "0.1": {
+      "control_churn_assumed": 0.1,
+      "detectable_absolute_reduction": 0.02,
+      "n_per_arm_approx": 3213
+    },
+    "0.2": {
+      "control_churn_assumed": 0.2,
+      "detectable_absolute_reduction": 0.03,
+      "n_per_arm_approx": 2629
+    },
+    "0.5": {
+      "control_churn_assumed": 0.5,
+      "detectable_absolute_reduction": 0.03,
+      "n_per_arm_approx": 4356
+    }
+  },
+  "runtime_seconds": 22.47768783569336,
+  "versions": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "lightgbm": "4.7.0"
+  },
+  "data_summary": {
+    "rows": 100000,
+    "columns": 100,
+    "churn_rate": 0.49562,
+    "missing_cells": 342969,
+    "duplicate_full_rows_without_id": 0,
+    "raw_hashes": {
+      "Client.csv": "264a58512dc857fff29e11ef43fd53bc4407be23aac9dcc2c0df23536c800778",
+      "Record.csv": "5bd563bb77b357920832510b78d6842060d928cb5de8c0aaf79aa2a647e2271a"
+    }
+  },
+  "selection": [
+    {
+      "model": "Logistic regression",
+      "auc": 0.622948921164455,
+      "ap": 0.5996699139544382
+    },
+    {
+      "model": "LightGBM 7 leaves",
+      "auc": 0.6734321905888392,
+      "ap": 0.661426088562363
+    },
+    {
+      "model": "LightGBM 15 leaves",
+      "auc": 0.6824506889813547,
+      "ap": 0.6707545968723873
+    }
+  ],
+  "vif": {
+    "months": 1.3234777812718397,
+    "eqpdays": 1.45906189984556,
+    "rev_Mean": 3.916890857172989,
+    "mou_Mean": 2.3907862792409986,
+    "ovrmou_Mean": 2.853412066236986,
+    "custcare_Mean": 1.1479310590804448,
+    "change_mou": 1.0024435844704582,
+    "subs_departed": 1.0013898600423987
+  },
+  "feature_policy": {
+    "included": [
+      "uniqsubs",
+      "actvsubs",
+      "new_cell",
+      "totcalls",
+      "totmou",
+      "totrev",
+      "adjrev",
+      "adjmou",
+      "adjqty",
+      "avgrev",
+      "avgmou",
+      "avgqty",
+      "avg3mou",
+      "avg3qty",
+      "avg3rev",
+      "avg6mou",
+      "avg6qty",
+      "avg6rev",
+      "dualband",
+      "refurb_new",
+      "hnd_price",
+      "phones",
+      "models",
+      "hnd_webcap",
+      "eqpdays",
+      "rev_Mean",
+      "mou_Mean",
+      "totmrc_Mean",
+      "da_Mean",
+      "ovrmou_Mean",
+      "ovrrev_Mean",
+      "vceovr_Mean",
+      "datovr_Mean",
+      "roam_Mean",
+      "change_mou",
+      "change_rev",
+      "drop_vce_Mean",
+      "drop_dat_Mean",
+      "blck_vce_Mean",
+      "blck_dat_Mean",
+      "unan_vce_Mean",
+      "unan_dat_Mean",
+      "plcd_vce_Mean",
+      "plcd_dat_Mean",
+      "recv_vce_Mean",
+      "recv_sms_Mean",
+      "comp_vce_Mean",
+      "comp_dat_Mean",
+      "custcare_Mean",
+      "ccrndmou_Mean",
+      "cc_mou_Mean",
+      "inonemin_Mean",
+      "threeway_Mean",
+      "mou_cvce_Mean",
+      "mou_cdat_Mean",
+      "mou_rvce_Mean",
+      "owylis_vce_Mean",
+      "mouowylisv_Mean",
+      "iwylis_vce_Mean",
+      "mouiwylisv_Mean",
+      "peak_vce_Mean",
+      "peak_dat_Mean",
+      "mou_peav_Mean",
+      "mou_pead_Mean",
+      "opk_vce_Mean",
+      "opk_dat_Mean",
+      "mou_opkv_Mean",
+      "mou_opkd_Mean",
+      "drop_blk_Mean",
+      "attempt_Mean",
+      "complete_Mean",
+      "callfwdv_Mean",
+      "callwait_Mean",
+      "months",
+      "subs_departed"
+    ],
+    "excluded": [
+      "Customer_ID",
+      "churn",
+      "crclscod",
+      "asl_flag",
+      "prizm_social_one",
+      "area",
+      "truck",
+      "rv",
+      "ownrent",
+      "lor",
+      "dwlltype",
+      "marital",
+      "adults",
+      "infobase",
+      "income",
+      "numbcars",
+      "HHstatin",
+      "dwllsize",
+      "forgntvl",
+      "ethnic",
+      "kid0_2",
+      "kid3_5",
+      "kid6_10",
+      "kid11_15",
+      "kid16_17",
+      "creditcd"
+    ]
+  },
+  "eda": {
+    "tenure": [
+      {
+        "months": "(-0.001, 6.0]",
+        "size": 1295,
+        "mean": 0.3837837837837838
+      },
+      {
+        "months": "(6.0, 12.0]",
+        "size": 31148,
+        "mean": 0.47126621291896753
+      },
+      {
+        "months": "(12.0, 24.0]",
+        "size": 42868,
+        "mean": 0.5177988242978445
+      },
+      {
+        "months": "(24.0, 36.0]",
+        "size": 19024,
+        "mean": 0.49989486963835156
+      },
+      {
+        "months": "(36.0, 100.0]",
+        "size": 5665,
+        "mean": 0.4729037952338923
+      }
+    ],
+    "equipment": [
+      {
+        "eqpdays": "(-1.001, 90.0]",
+        "size": 9556,
+        "mean": 0.3990163248221013
+      },
+      {
+        "eqpdays": "(90.0, 180.0]",
+        "size": 8672,
+        "mean": 0.4381918819188192
+      },
+      {
+        "eqpdays": "(180.0, 300.0]",
+        "size": 21761,
+        "mean": 0.37530444372960803
+      },
+      {
+        "eqpdays": "(300.0, 600.0]",
+        "size": 40700,
+        "mean": 0.5634152334152334
+      },
+      {
+        "eqpdays": "(600.0, 10000.0]",
+        "size": 19211,
+        "mean": 0.5629587215657696
+      }
+    ],
+    "overage": [
+      {
+        "ovrmou_Mean": "(-1.001, 0.0]",
+        "size": 42603,
+        "mean": 0.49017674811632983
+      },
+      {
+        "ovrmou_Mean": "(0.0, 30.0]",
+        "size": 27304,
+        "mean": 0.4792704365660709
+      },
+      {
+        "ovrmou_Mean": "(30.0, 100.0]",
+        "size": 17548,
+        "mean": 0.5083200364713928
+      },
+      {
+        "ovrmou_Mean": "(100.0, 10000.0]",
+        "size": 12188,
+        "mean": 0.5274040039383
+      }
+    ]
+  }
+}

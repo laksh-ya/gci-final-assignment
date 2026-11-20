@@ -1,0 +1,42 @@
+{
+  "rows": 70000,
+  "folds": 3,
+  "fold_seed": 20261119,
+  "summary": [
+    {
+      "policy": "standard-logistic",
+      "oof_auc": 0.6166091941223975,
+      "oof_ap": 0.5945112404536341
+    },
+    {
+      "policy": "signed-log1p-logistic",
+      "oof_auc": 0.6323070933152961,
+      "oof_ap": 0.6199782706725788
+    },
+    {
+      "policy": "winsorized-logistic",
+      "oof_auc": 0.6188137376130256,
+      "oof_ap": 0.5982416392586694
+    }
+  ],
+  "baseline_previous_oof_max_difference": 1.1102230246251565e-16,
+  "auc_difference_95_conditional_bootstrap_policy_minus_standard": {
+    "signed-log1p-logistic": [
+      0.012711977037937541,
+      0.018743367723007703
+    ],
+    "winsorized-logistic": [
+      0.0013109528630489337,
+      0.0032085729030620234
+    ]
+  },
+  "elapsed_job_wall_seconds": 46.756299596999725,
+  "limits": [
+    "Post-draft exploratory analysis on exposed snapshot; no new selection or prospective validation.",
+    "All policies use original fixed C=.1 and 400 iterations. No transform, cap, feature or regularization search.",
+    "Winsor bounds .5th/99.5th percentiles fixed before this run and fit on each training fold only; indicators and scaler fit on same training fold.",
+    "Signed log1p preserves numeric sign; it is a representation choice, not proof observations are errors.",
+    "Intervals conditional on saved OOF predictions and fixed folds; not full fitting uncertainty.",
+    "Original calibration and fitting-holdout rows excluded."
+  ]
+}
