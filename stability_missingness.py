@@ -54,3 +54,26 @@ ci={n:np.quantile(np.array(deltas)[:,k],[.025,.975]).tolist() for k,n in enumera
 importance=pd.DataFrame(imp);foldimp=importance.groupby(['fold','group'],as_index=False).auc_drop.mean();ranks=foldimp.pivot(index='group',columns='fold',values='auc_drop').rank(ascending=False);rankcorr=ranks.corr(method='spearman')
 res={'rows':len(d),'fold_seed':SEED,'folds':3,'summary':summary,'original_oof_max_absolute_difference':maxdiff,'auc_difference_95_conditional_bootstrap_native_minus_policy':ci,'group_definitions':groups,'fold_group_rank_spearman':{f'{a}_{b}':float(rankcorr.loc[a,b]) for a,b in itertools.combinations(rankcorr.columns,2)},'elapsed_job_wall_seconds':time.perf_counter()-START,'limitations':['Exploratory post-draft analysis on exposed snapshot; not new selection or prospective validation.','No original test/calibration rows in fitting or scoring.','Numeric median imputation fits only each fold training rows; categorical missing handling unchanged.','Group permutation can break between-group correlations and describes reliance, not causal effect.','Missingness-only fit describes collection-pattern association, not its mechanism or future stability.','Intervals resample fixed OOF predictions, conditional on folds/models; not full fitting uncertainty.']}
 pd.DataFrame(metrics).to_csv(O/'missingness-folds.csv',index=False);pd.DataFrame(strata).to_csv(O/'missingness-strata.csv',index=False);pd.DataFrame(gains).to_csv(O/'importance-gain-by-fold.csv',index=False);importance.to_csv(O/'importance-group-permutations.csv',index=False);foldimp.to_csv(O/'importance-group-by-fold.csv',index=False);pd.DataFrame({'Customer_ID':d.Customer_ID,'fold':fold_col,'y':y,**pred}).to_csv(O/'missingness-oof.csv',index=False);(O/'stability-missingness.json').write_text(json.dumps(res,indent=2));print(json.dumps(res,indent=2))
+
+# Figure: regenerate figures/stability-missingness.png from the artifacts computed above.
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+COLORS=['#214d45','#c47c4e','#617d99']
+FIG=P/'figures';FIG.mkdir(exist_ok=True)
+order=foldimp.groupby('group').auc_drop.mean().sort_values().index.tolist()
+labels={'service_usage':'service usage','tenure':'tenure','equipment_age':'equipment age','recent_change':'recent change','account_history':'account history','handset':'handset','household_subscriber_counts':'household subscriber counts','other_included':'other included'}
+fig,axes=plt.subplots(1,2,figsize=(12,5))
+for k,fold in enumerate([1,2,3]):
+ sub=foldimp[foldimp.fold==fold].set_index('group')
+ axes[0].scatter([sub.loc[g,'auc_drop'] for g in order],list(range(len(order))),color=COLORS[k],label=f'Fold {fold}',s=26)
+axes[0].set_yticks(range(len(order)));axes[0].set_yticklabels([labels[g] for g in order],fontsize=9)
+axes[0].set(xlabel='ROC-AUC decrease after group permutation',title='Similar group reliance across three folds');axes[0].legend(fontsize=8)
+auc={s['policy']:s['oof_auc'] for s in summary}
+pols=['native-missing','median-imputed','missingness-only']
+axes[1].barh(range(3),[auc[p] for p in pols],color=COLORS)
+axes[1].set_yticks(range(3));axes[1].set_yticklabels(pols,fontsize=9)
+axes[1].axvline(.5,ls=':',color='gray');axes[1].set_xlim(.47,.71);axes[1].set(xlabel='Pooled out-of-fold ROC-AUC',title='Native vs numeric imputation vs indicators')
+fig.suptitle('Exploratory train+selection diagnostics, not causal or prospective validation')
+fig.tight_layout();fig.savefig(FIG/'stability-missingness.png',dpi=160);plt.close(fig)
+print('figure written:',FIG/'stability-missingness.png',flush=True)
