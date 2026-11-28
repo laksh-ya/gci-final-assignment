@@ -6,8 +6,8 @@ Private repository. It holds the course data files, so keep it private.
 
 | File | What it is |
 |---|---|
-| [`final/lakshyar.pdf`](final/lakshyar.pdf) | 14-slide business-proposal deck (PDF) |
-| [`final/lakshyar.pptx`](final/lakshyar.pptx) | Editable source of the same deck |
+| `lakshyar.pdf` (Drive copy, owner-only: https://drive.google.com/file/d/1dYHA5h8DsWwjEP4V54vGmIm57vP-Wrn2/view) | 14-slide business-proposal deck (PDF). Not in this repo: the binary upload failed |
+| `lakshyar.pptx` (Drive copy, owner-only: https://docs.google.com/presentation/d/1E4K8aP6980doMb2iGx-7KuBIfRmVqB8f/edit) | Editable source of the same deck. Not in this repo: the binary upload failed |
 | [`final/lakshyar.ipynb`](final/lakshyar.ipynb) | One self-contained notebook, executed, with outputs |
 | [`final/deck-source/`](final/deck-source) | Scripts that draw the charts and build the deck from the notebook's `results/` files |
 | [`docs/CONTEXT.md`](docs/CONTEXT.md) | Everything a new collaborator needs: brief, data, results, file map, status |
