@@ -1,5 +1,62 @@
 # GCI Final Assignment - Telecom Churn
 
+Private repository. It holds the course data files, so keep it private.
+
+## Final deliverables (28 Nov 2026 build)
+
+| File | What it is |
+|---|---|
+| [`final/lakshyar.pdf`](final/lakshyar.pdf) | 14-slide business-proposal deck (PDF) |
+| [`final/lakshyar.pptx`](final/lakshyar.pptx) | Editable source of the same deck |
+| [`final/lakshyar.ipynb`](final/lakshyar.ipynb) | One self-contained notebook, executed, with outputs |
+| [`final/deck-source/`](final/deck-source) | Scripts that draw the charts and build the deck from the notebook's `results/` files |
+| [`docs/CONTEXT.md`](docs/CONTEXT.md) | Everything a new collaborator needs: brief, data, results, file map, status |
+
+Status: **not submitted.** The portal row reads "Not Submitted" and the form is empty. See "Unresolved before submission" below.
+
+## Requirements
+
+### 1. Official course requirements (from the Final Assignment brief on OmniCampus)
+Source: the course portal form `https://edu.omnicamp.us/en/courses/170/reports/125/` and the brief; read 3 Nov and 28 Nov 2026.
+- A business proposal as a PDF presentation, at most 15 slides including title and references, at most 10 MB.
+- A reference list; the reference URLs entered in the portal must match the citations on the slides.
+- A reproducible notebook (`.ipynb` or `.py`; ZIP if several files).
+- Slide and notebook filenames must be the OmniCampus account name.
+- If AI was used: chat-history URLs and four AI-use questions (Q1 to Q4, 500 characters each, 2,000 in total).
+- Any target variable is allowed, with EDA and market justification.
+- Deadline: **28 Nov 2026, 17:00 IST**.
+- Not found in the brief or course messages: which runtime, if any, executes the notebook, and any version or platform limits. Treat "reproducible" as unspecified.
+
+### 2. Deliverable requirements from the owner
+- One self-contained notebook (not a ZIP). Data loading and setup are inside it. The course data is a documented input and is not embedded.
+- A separate PDF that reads as a presentation: a story of problem, what the analysis showed and the business action, with charts supporting it.
+- Verified in a clean top-to-bottom run before delivery.
+- Repository stays private. Raw chat logs, transcripts and tool artifacts are never published.
+
+### 3. Run setup
+- Python 3.10. numpy 2.2.6, pandas 2.3.3, scipy 1.15.3, scikit-learn 1.7.2, lightgbm 4.7.0, matplotlib 3.10.9. The first cell installs these pinned versions if an import fails.
+- Put `Client.csv` and `Record.csv` (course Drive folder, Final Assignment) in `./data`. The notebook also looks in the working directory, `..`, `/kaggle/input` and `/content`.
+- Run all cells top to bottom: about 65 seconds on 2 CPUs. It writes a `results/` folder (17 files) next to the notebook.
+- Deck rebuild (optional): from a folder holding data/ and results/ plus fig/ and fonts/ (the two .ttf files), run figs2.py then build.py. Needs matplotlib, python-pptx, Faculty Glyphic and Hanken Grotesk (Google Fonts).
+
+### 4. Verification state
+- Clean run: the notebook executed from an empty folder holding only `data/Client.csv` and `data/Record.csv`, no errors, 66 s. All 14 result CSVs are byte-identical to the earlier consolidated run; `results.json` differs only in the runtime field.
+- Part 12 of the notebook asserts every figure quoted in the deck.
+- The deck was exported to PDF with LibreOffice and inspected slide by slide.
+- **Not verified:** a run on any GCI-provided environment. Local success is not a GCI run.
+
+### 5. Unresolved before submission
+- Account name for filenames: the files use `lakshyar`; the portal does not display the account name, so the owner must confirm.
+- AI-history requirement: the course TA accepts only a complete, unedited chat-history link. No shareable history is provided and none is published. Whether a missing-history note is accepted is unknown. Not claimed as met.
+- Q1 to Q4 and any own-work or AI declarations are the owner's own answers. None has been written for or entered on his behalf.
+- Teammate Harsh Tripathi's separate private repository is not incorporated; see `docs/CONTEXT.md`.
+- Submission itself has not been authorised or done.
+
+---
+
+## Earlier README (3 Nov 2026), kept as written
+
+
 Collaborative workspace for the GCI Final Assignment: a business proposal on telecom churn, built on real analysis of the course dataset. This repo is where we (lakshya + AI agents) understand the data first, keep every insight, and only then pick methods.
 
 - Course portal: https://www.omnicampus.net (GCI course)
