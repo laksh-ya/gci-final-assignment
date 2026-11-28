@@ -24,7 +24,7 @@ GCI World 2026, final assignment: a business proposal on telecom churn from the 
 - The proposal: target the top 10% by risk, match the offer to the reason (handset or usage), keep a random holdout, scale only on measured uplift. Risk is not treatment response.
 
 ## 4. File map
-- `final/lakshyar.pdf`, `lakshyar.pptx`: the deck (14 slides). `final/lakshyar.ipynb`: the notebook. `final/deck-source/`: chart and deck scripts.
+- `lakshyar.pdf`, `lakshyar.pptx`: the deck (14 slides). Not in the repo (binary upload failed); owner-only copies are on Drive, linked in the README. `final/lakshyar.ipynb`: the notebook. `final/deck-source/`: chart and deck scripts.
 - `README.md`: requirements and status. This file: context.
 - Earlier work from 3 to 22 Nov (`notebooks/`, `inferences/`, `docs/eda-methods-checklist.md`, `qa/`, `slides/` v4 deck, project package files) is retained as history. The v4 to v7 decks and the first consolidated notebook are superseded by `final/`.
 
